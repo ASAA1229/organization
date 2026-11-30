@@ -20,7 +20,7 @@ work branch ──PR──> new ──promotion PR (owner-authorized)──> dev
 
 Promotion timing belongs to the owner. It is not a blocker for you: finish your work on `new`, and do not ask the owner to promote on your behalf.
 
-## 1. Create a work branch (no upstream, on purpose)
+## 1. Branching: create a work branch (no upstream, on purpose)
 
 A branch created from `origin/new` normally tracks `new`. Then a plain `git push`, or an editor's "create pull request" shortcut, can push your commits straight onto `new`. Avoid that by creating the branch without tracking and always pushing with an explicit refspec.
 

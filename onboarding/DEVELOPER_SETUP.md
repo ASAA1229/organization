@@ -2,7 +2,11 @@
 
 Everything runs locally on one Windows 11 machine, bound to loopback, at zero cost. Commands are PowerShell. Where a version matters it is taken from the repositories' own manifests (checked on `new`, 2026-11-29).
 
-## 1. Install the tools
+## Purpose
+
+Get a Windows 11 machine ready to build and run any ASAA repository.
+
+## 1. Prerequisites: install the tools
 
 | Tool | Needed for | Version to use | Install |
 |---|---|---|---|
@@ -23,10 +27,10 @@ Everything runs locally on one Windows 11 machine, bound to loopback, at zero co
 
 Check your tools:
 
-```powershell
+```powershell setup
 git --version; gh --version; pwsh --version
 node --version      # v24.x
-npm --version       # 11 or newer
+npm -v              # 11 or newer
 python --version    # 3.12.x
 docker --version
 ```
@@ -117,7 +121,7 @@ Recommended: the ESLint, Prettier, Python and PowerShell extensions. Open the re
 
 Run the organization checks; they need nothing but Node and Git:
 
-```powershell
+```powershell setup
 cd C:\ASAA\organization
 node scripts/validate-governance.mjs
 node --test scripts/*.test.mjs

@@ -11,3 +11,5 @@ The content that lived here was merged into the canonical files (see [../organiz
 | Dated reports and audits | `../reports/history/` |
 
 Two pointer files remain because the governance registry cites their paths.
+
+Pointer files: [architecture](architecture/ECOSYSTEM_ARCHITECTURE.md), [branching policy](policies/BRANCHING_AND_CHANGE_CONTROL.md).

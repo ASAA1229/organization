@@ -22,12 +22,12 @@ It holds documentation and governance tooling only. No product code lives here.
 | Path | Contents |
 |---|---|
 | `ORGANIZATION_OVERVIEW.md` | Identity, purpose, the six repositories, constraints |
-| `organization/` | `STRUCTURE.md` (how the docs are laid out), `OPERATING_MODEL.md`, `GOVERNANCE.md`, `CHARTER.md` |
+| `organization/` | [STRUCTURE](organization/STRUCTURE.md), [OPERATING_MODEL](organization/OPERATING_MODEL.md), [GOVERNANCE](organization/GOVERNANCE.md), [CHARTER](organization/CHARTER.md) |
 | `projects/` | One profile per repository: ASAA, JARVIS, Templates, Portfolio, Configuration, Organization |
 | `onboarding/` | Fresher guide, developer setup, contribution guide, development workflow |
 | `architecture/` | Ecosystem architecture, shared data architecture, project integrations |
-| `governance/` | `POLICIES.md`, `DECISIONS.md`, `STANDARDS.md`, `REQUIREMENTS_BASELINE.md`, and the machine-readable `registry/` and `evidence/` |
-| `reports/` | Current status, project status, dependency register, development checkpoints, open questions; dated older reports live in `reports/history/` |
+| `governance/` | [POLICIES](governance/POLICIES.md), [DECISIONS](governance/DECISIONS.md), [STANDARDS](governance/STANDARDS.md), [REQUIREMENTS_BASELINE](governance/REQUIREMENTS_BASELINE.md), and the machine-readable `registry/` and `evidence/` |
+| `reports/` | [ORGANIZATION_STATUS](reports/ORGANIZATION_STATUS.md), [PROJECT_STATUS](reports/PROJECT_STATUS.md), [DEPENDENCY_REGISTER](reports/DEPENDENCY_REGISTER.md), [DEVELOPMENT_CHECKPOINTS](reports/DEVELOPMENT_CHECKPOINTS.md), [OPEN_QUESTIONS_AND_VALIDATION](reports/OPEN_QUESTIONS_AND_VALIDATION.md); dated older reports are in `reports/history/` |
 | `scripts/` | Governance tooling (`governance.mjs`, `validate-governance.mjs`, dashboard) |
 | `docs/` | Legacy tree, now an index plus two pointer files (see [docs/README.md](docs/README.md)) |
 

@@ -4,6 +4,10 @@ Welcome to ASAA. This guide takes a new team member from "I just got access" to 
 
 Companion guides: [DEVELOPER_SETUP.md](DEVELOPER_SETUP.md), [DEVELOPMENT_WORKFLOW.md](DEVELOPMENT_WORKFLOW.md), [CONTRIBUTION_GUIDE.md](CONTRIBUTION_GUIDE.md).
 
+## Welcome and overview
+
+This guide is for new team members; the sections below are the introduction to the organization.
+
 ## 1. The organization in five minutes
 
 ASAA is a small technology organization (GitHub organization `ASAA1229`) building software products and the shared foundations under them. There are **six repositories**:
@@ -134,6 +138,8 @@ Ongoing:
 
 ## 8. FAQ
 
+Further reading is in the last section.
+
 **Which Node version do I install?** Node 24. Templates' `engines` range is `>=24.0.0 <25` and `.nvmrc` pins 24.16.0. A newer Node such as 26 is outside that range; switch versions per repository with `fnm`.
 
 **Do I need Docker?** Only to run the local Keycloak identity server (Configuration). Templates does not need it.
@@ -159,3 +165,7 @@ Ongoing:
 **I found a possible security problem or exposed secret.** Stop, do not discuss it publicly, tell the owner immediately with where you saw it (without repeating the secret).
 
 **I am blocked.** Record what is blocked, the impact, what you need and from whom, then move to other work you are authorized to do. Do not wait idle.
+
+## 9. Next steps and further reading
+
+Set up your machine ([DEVELOPER_SETUP.md](DEVELOPER_SETUP.md)), learn the branch rules ([DEVELOPMENT_WORKFLOW.md](DEVELOPMENT_WORKFLOW.md)), then take your first task ([CONTRIBUTION_GUIDE.md](CONTRIBUTION_GUIDE.md)). Project details: [../projects/README.md](../projects/README.md). Architecture: [../architecture/ECOSYSTEM_ARCHITECTURE.md](../architecture/ECOSYSTEM_ARCHITECTURE.md).

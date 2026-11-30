@@ -2,6 +2,10 @@
 
 Standards, testing, debugging and your first task. Branch and pull request mechanics are in [DEVELOPMENT_WORKFLOW.md](DEVELOPMENT_WORKFLOW.md); setup is in [DEVELOPER_SETUP.md](DEVELOPER_SETUP.md).
 
+## Purpose
+
+Standards, testing and your first task; use it with the branching rules in the workflow guide.
+
 ## 1. Before you write code
 
 Answer these before you start. If you cannot, ask the project owner.
@@ -13,6 +17,10 @@ Answer these before you start. If you cannot, ask the project owner.
 5. Which branch? Always a work branch from `origin/new`, pull request back to `new`.
 
 Do not take on work in these areas without explicit authorization: real banking or payment actions, enabling live Jenkins or Nexus, real remote Git credentials, production deployment, real personal data, JARVIS payment-app automation (excluded), anything that bypasses an approval gate.
+
+## Branching
+
+Always branch from `origin/new` without tracking and open the pull request to `new`; see [DEVELOPMENT_WORKFLOW.md](DEVELOPMENT_WORKFLOW.md).
 
 ## 2. Engineering standards
 
