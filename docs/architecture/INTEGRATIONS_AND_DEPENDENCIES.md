@@ -2,6 +2,8 @@
 
 Source of truth: `governance/registry/dependencies.json`, `contracts.json`, `identity.json`, `shared-tooling.json`. Generated tables (every row): [GENERATED_REGISTRY_TABLES.md](../registers/GENERATED_REGISTRY_TABLES.md). This page explains them.
 
+State as of `origin/new` heads on 2026-11-30: Configuration `f5612e7`, ASAA `5b934f1`, JARVIS `682d32b`, Templates `a770600`, Portfolio `c43783b`, organization `41cefc4`. Integration status below is development evidence only; no live cross-project integration, deployment or owner acceptance is recorded.
+
 ## Cross-project dependencies
 
 | ID | Provider to consumers | Interface | Status |
@@ -29,6 +31,9 @@ Owners are roles, not named people; several roles have no named holder yet (risk
 
 ## Shared infrastructure
 
+- Configuration also hosts the endpoint-platform backend (`platform/server`, SQLite, loopback) and web admin/portal; it consumes Keycloak but live end-to-end is Pending.
+- ASAA banking is a dummy-mode adapter only (no real bank connection; payment functions remain excluded per owner rules).
+- JARVIS has a Jenkins REST provider (disabled by default) and a free local artifact repository; Portfolio calls the JARVIS gateway only through a mock-server-tested contract.
 - Keycloak identity (Configuration), local and loopback only; external identity providers disabled by policy.
 - PostgreSQL: ASAA (16) and Templates (local private cluster).
 - CI: GitHub Actions for validation; Jenkinsfiles exist in each product repo; paid Nexus paused (zero-cost rule).

@@ -1,7 +1,5 @@
-# Governance
+# Governance (moved)
 
-Detailed governance processes, decision‑making workflow and documentation standards for the ASAA1229 ecosystem.
+This short document duplicated and drifted from the maintained documentation and has been replaced by a pointer (history is kept in git).
 
-- **Decision register** – `governance/DECISIONS.md`.
-- **Policy enforcement** – see `governance/POLICIES.md`.
-- **Standards** – see `governance/STANDARDS.md`.
+Maintained document: [docs/governance/GOVERNANCE.md](../docs/governance/GOVERNANCE.md)

@@ -5,12 +5,13 @@ Status words: Completed (merged to `new`, evidence cited), Partial, Pending, NOT
 | Epic | Features | Status | Evidence |
 |---|---|---|---|
 | CFG-E01..E04 policy foundation (schemas, dependency approval, secrets, locality, drift) | `checks/*`, `environments/*` | Completed foundation; fresh run on current head Pending | Configuration `docs/EPIC_REGISTER.md` (2026-11-25 run is dated evidence) |
-| CFG-E05 identity | Keycloak realm, TOTP policy, scripts | Partial: startup, local login, backup/restore verification Pending | `identity/` at `bfaa1b1` |
-| Platform core | policy engine, catalog, packages, rollout, audit | Completed (merged) | `2fdd586`, PR 21 |
+| CFG-E05 identity | Keycloak realm, TOTP policy, scripts | Partial: startup, local login, backup/restore verification Pending | `identity/` at `f5612e7` |
+| Platform core | policy engine, catalog, packages, rollout, audit | Completed (merged, local tests) | PR 21 |
 | Windows endpoint agent | inventory, compliance, app policy, signing, tamper, update | Completed (merged), device acceptance Pending | `dc6c3b2`, PR 22 |
-| Backend API | device and policy services | In progress (branch only) | `feature/cfg-backend` `a9b7233` |
-| Web admin and portal | admin console, company app portal | In progress (branch only) | `feature/cfg-web` `089ead0` |
-| Employee MFA onboarding | Google Authenticator enrolment flow | Pending | none |
+| Backend API | device, policy, package, audit services; signed contract fixtures; emergency overrides | Completed (merged, local tests) | PRs 23, 26, 27 |
+| Web admin and portal | admin console, company app portal, MFA enrolment and recovery | Completed (merged, local tests; browser acceptance Pending) | PRs 24, 28 |
+| Employee MFA lifecycle | TOTP, recovery and reset, onboard/offboard, idle expiry, package revocation | Completed in code (merged, local tests); live Keycloak and authenticator end-to-end Pending | PRs 27, 28 |
+| Endpoint architecture | architecture doc and contract | Completed | PR 25 |
 | Production hardening | backup/restore, operations runbook | Pending | none |
 
-Task-level status for the 30 registered Configuration tasks: [task register](../../docs/registers/TASK_REGISTER.md).
+Evidence head `f5612e7` (2026-11-30). Development, testing, DevOps and release are tracked separately in the [profile](README.md#status-by-dimension). Task-level status for the 30 registered Configuration tasks: [task register](../../docs/registers/TASK_REGISTER.md).

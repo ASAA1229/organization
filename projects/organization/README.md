@@ -1,6 +1,6 @@
 # organization — Profile
 
-Evidence base: this repository, `origin/new` at `6af1dc2` (2026-11-30).
+Evidence base: this repository, `origin/new` at `41cefc4` (2026-11-30).
 
 ## Purpose
 

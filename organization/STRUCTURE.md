@@ -1,10 +1,5 @@
-## Structure
+# Structure (moved)
 
-- **Organization Overview** – high‑level purpose and ecosystem description (`ORGANIZATION_OVERVIEW.md`).
-- **Governance** – policies, decision registers and standards.
-- **Architecture** – ecosystem, shared data and integration diagrams.
-- **Projects** – individual profiles for each of the six repositories.
-- **Onboarding** – guides for new contributors.
-- **Reports** – status and checkpoint documents.
+This short document duplicated and drifted from the maintained documentation and has been replaced by a pointer (history is kept in git).
 
-This file defines the logical layout used throughout the repository.
+Maintained document: [documentation index](../docs/INDEX.md)

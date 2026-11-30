@@ -1,6 +1,6 @@
 # Developer Setup
 
-Verified against `package.json` and README files on each repository's `origin/new` on 2026-11-30 (organization `6af1dc2`, Configuration `bfaa1b1`, ASAA `2025125`, JARVIS `634663c`, Templates `515e5ce`, Portfolio `8da0b90`). If a command here fails, the repository README wins; then correct this page by PR.
+Verified against `package.json` and README files on each repository's `origin/new` on 2026-11-30 (organization `41cefc4`, Configuration `f5612e7`, ASAA `5b934f1`, JARVIS `682d32b`, Templates `a770600`, Portfolio `c43783b`), and by a fresh-clone run on 2026-11-30. If a command here fails, the repository README wins; then correct this page by PR.
 
 ## Prerequisites
 
@@ -40,6 +40,7 @@ Exact commands per project, with troubleshooting and FAQs, are in [Project setup
 ## Common failures
 
 - `npm` or `node` not found: install Node 24 (nvm-windows or the official installer) and reopen the shell.
+- `npm ci` fails with a missing lockfile on ASAA, JARVIS, Templates or Portfolio: lockfiles are git-ignored there; run `npm install`.
 - `engines` error on Templates: switch to Node 24.x.
 - Docker daemon not running: start Docker Desktop before `identity/scripts/start.ps1`.
 - `.env` missing: copy the project's `.env.example`; never commit the result.

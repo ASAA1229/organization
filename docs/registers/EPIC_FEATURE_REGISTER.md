@@ -4,11 +4,11 @@ Rollup of each repository's own epic register (the source of truth) at the `orig
 
 Status vocabulary: Completed (implemented, local evidence cited), Partial, Pending, Blocked, NOT_YET_AVAILABLE.
 
-## Configuration (`bfaa1b1`)
+## Configuration (`f5612e7`)
 
-See [Configuration features](../../projects/Configuration/FEATURES.md). Completed foundation: policy checks, environments, Keycloak realm with TOTP policy, core libraries, Windows agent. Partial: identity acceptance. Pending: backend API (branch `feature/cfg-backend`), web portal (branch `feature/cfg-web`), employee MFA onboarding, device management console, production hardening.
+See [Configuration features](../../projects/Configuration/FEATURES.md). Completed (merged to `new`, local tests): policy checks, environments, Keycloak realm with TOTP policy, core libraries, Windows agent, backend API, MFA lifecycle, web admin and portal, endpoint architecture. Partial: identity acceptance. Pending: live Keycloak end-to-end, production hardening. NOT_YET_AVAILABLE: Windows enforcement and real-device evidence.
 
-## ASAA (`2025125`, source `docs/EPIC_REGISTER.md`)
+## ASAA (`5b934f1`, source `docs/EPIC_REGISTER.md`)
 
 | Epic | Status |
 |---|---|
@@ -25,7 +25,7 @@ See [Configuration features](../../projects/Configuration/FEATURES.md). Complete
 | E11 Backup, recovery, continuity | Partial; RPO/RTO approval Pending |
 | E12 Shared ecosystem and data integration | Pending / partial; contracts pending |
 
-## JARVIS (`634663c`, source `docs/EPIC_REGISTER.md`)
+## JARVIS (`682d32b`, source `docs/EPIC_REGISTER.md`)
 
 | Epic | Status (repository wording) |
 |---|---|
@@ -40,7 +40,7 @@ See [Configuration features](../../projects/Configuration/FEATURES.md). Complete
 | E09 CI/CD, Jenkins, Nexus | Partial; live providers disabled |
 | E10 Monitoring, audit, recovery | Partial |
 
-## Templates (`515e5ce`, source `docs/EPIC_REGISTER.md`)
+## Templates (`a770600`, source `docs/EPIC_REGISTER.md`)
 
 | Epic | Status |
 |---|---|
@@ -56,7 +56,7 @@ See [Configuration features](../../projects/Configuration/FEATURES.md). Complete
 | E10 Offline Linux/AIX snapshot | In development |
 | E11 Operations, monitoring, connectors | Partial; live Jenkins/Nexus Pending |
 
-## Portfolio (`8da0b90`, source `EPIC_REGISTER.md`)
+## Portfolio (`c43783b`, source `EPIC_REGISTER.md`)
 
 | Epic | Status |
 |---|---|

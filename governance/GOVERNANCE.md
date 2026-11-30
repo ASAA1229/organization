@@ -1,3 +1,5 @@
-# Governance
+# Governance (moved)
 
-This folder contains the governance artifacts for the ASAA1229 ecosystem: policies, decisions, and standards.
+This short document duplicated and drifted from the maintained documentation and has been replaced by a pointer (history is kept in git).
+
+Maintained document: [docs/governance/GOVERNANCE.md](../docs/governance/GOVERNANCE.md)
