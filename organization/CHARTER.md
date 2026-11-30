@@ -1,6 +1,6 @@
 # ASAA Organization Charter
 
-**Version:** 1.0 — initial baseline  
+**Version:** 1.1 (project list updated to six repositories on 2026-11-29)  
 **As of:** 2026-11-14  
 **Approval status:** Organizational planning baseline; owner confirmation of open items is pending.
 
@@ -48,10 +48,14 @@ Classification must be recorded for each project or engagement. Do not infer tha
 
 ## 6. Ecosystem portfolio
 
-- **ASAA:** organization governance and an enterprise project integration platform concept, alongside a broader organizational operations vision that still requires product-boundary confirmation.
-- **Portfolio:** multi-profile portfolio and presentation product.
-- **JARVIS:** personal AI assistant, developer assistant, and automation product with a longer-term personal AI operating-system direction.
-- **Templates:** internal platform for reusable software templates, development assets, and related workflows.
+Six repositories, described in [ORGANIZATION_OVERVIEW.md](../ORGANIZATION_OVERVIEW.md) and [projects/README.md](../projects/README.md):
+
+- **ASAA:** enterprise operating platform (governance, people, finance and workforce workflows). The wider organizational-operations vision still needs product-boundary confirmation.
+- **Portfolio:** multi-profile portfolio and presentation product with an owner-only admin CMS.
+- **JARVIS:** local-first personal AI assistant, developer assistant and automation product, with a longer-term personal AI operating-system direction.
+- **Templates:** internal platform for reusable software templates, development assets and project generation.
+- **Configuration:** shared policy, dependency-approval, data-locality and local identity (Keycloak) foundation.
+- **organization:** this repository, the governance and documentation home.
 
 These projects have distinct product boundaries and repositories. Shared policies do not imply shared databases, deployment environments, or unrestricted data access.
 

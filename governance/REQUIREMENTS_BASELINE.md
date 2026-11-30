@@ -71,7 +71,7 @@ The exact question-level source mapping, applicability decisions, named RACI, co
 
 The owner has now explicitly authorized independent continuation of remaining work within the existing project scope. This updates the earlier statement in section 1: the 2026-11-14 approval alone was planning-only, but the 2026-11-25 instruction authorizes engineering, documentation, local setup, testing and scope-safe remediation on working branches. It does not authorize merges/promotions to `dev` or `main`, paid services, production release, or actions requiring unavailable owner credentials.
 
-The authoritative owner decisions are recorded in [OWNER_DECISIONS_AND_EXECUTION_BASELINE.md](../OWNER_DECISIONS_AND_EXECUTION_BASELINE.md). Key constraints:
+The authoritative owner decisions are recorded in [OWNER_DECISIONS_AND_EXECUTION_BASELINE.md](../reports/history/OWNER_DECISIONS_AND_EXECUTION_BASELINE_2026-11-27.md). Key constraints:
 - Prioritize all six repositories by dependencies, urgency and risk; continue unblocked work when the owner is unavailable.
 - Strict ₹0 operating cost until investment is explicitly authorized; prefer free/local services and use dummy/mock data for unavailable integrations.
 - Identify missing credentials only when required. Maintain each project's `.env.example` with safe placeholders and never commit actual secrets.

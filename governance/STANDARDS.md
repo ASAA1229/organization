@@ -1,4 +1,4 @@
-# Engineering, Quality and Delivery Standards
+# Engineering, quality and delivery standards
 
 ## 1. Lifecycle state definitions
 
@@ -58,3 +58,16 @@ Use risk-based testing. Cover happy paths, negative paths, permissions, edge cas
 ## 7. Release readiness
 
 Release requires approved scope, reviewed change, passing checks, QA evidence, security/privacy assessment, user acceptance as applicable, migration and rollback plan, monitoring, support ownership, and explicit release authorization.
+
+## 8. How the governance tooling reports these states
+
+`node scripts/governance.mjs progress` reports two separate things per task.
+
+- **Development status** (from the latest development evidence record): NOT STARTED, IN PROGRESS, IMPLEMENTED, BLOCKED (owner or external dependency), DEFERRED (testing), OUT OF SCOPE. A record only counts when its commit or merged pull request is verified in the repository.
+- **Delivery lifecycle**: `not-started`, `in-development`, `implemented-unverified`, `integrated` (implementing commit is on `origin/new`), `tested` (a passing test record), `accepted` (acceptance record from an authorized role holder), `released` (release record with a commit on `main`).
+
+"IMPLEMENTED" therefore means source exists and is evidenced, and "integrated" means it is on `new`. Neither means tested. Test, acceptance and release records are added with `node scripts/governance.mjs evidence add --kind test|acceptance|release`.
+
+## 9. Evidence hierarchy
+
+Prefer the most direct, current evidence: deployed behavior and telemetry; acceptance records; automated test results tied to a commit and environment; integration evidence; source, configuration and schemas; project documentation and plans. A statement without evidence is "unverified". Local test results are not CI results, and a CI run is specific to its commit; a missing run is not a pass.
