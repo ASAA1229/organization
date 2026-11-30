@@ -1,16 +1,15 @@
-# ASAA EPICS
+# ASAA Epics
 
-## EPIC‑01: Employee Lifecycle
+Evidence: `ASAA1229/ASAA` `origin/new` at `5b934f1` (2026-11-30). The repository's own epic register is the source of truth: `docs/EPIC_REGISTER.md` and `docs/EPIC_STATUS.md` in that repository. The table groups the merged pull requests by area; status words as in [Features](FEATURES.md).
 
-- **Task 01**: Create employee CRUD API (implemented).
-- **Task 02**: Add status transition logic (in progress).
+| Area | Merged pull requests | Status |
+|---|---|---|
+| Identity, scoped authorization, demo organization, security fixes | 27, 29, 31 | Merged; provider activation Pending |
+| HR, payroll rules, leave, workforce sync, AR adjustments | 25 | Merged |
+| Ecosystem events (retry outbox, delegation expiry), integration review | 20, 23, 37 | Merged; no live cross-project run |
+| Developer experience (single-command start, demo data) | 30, 32 | Merged |
+| Banking dummy mode, procurement close, engagement time | 34, 35 | Merged; banking Partial |
+| Reports and readiness alert | 36 | Merged |
+| PostgreSQL migration and integration tests | 7, 38 | Merged; production provisioning Pending |
 
-## EPIC‑02: Timesheet Management
-
-- **Task 01**: Timesheet entry endpoint (implemented).
-- **Task 02**: Approval workflow (partial).
-
-## EPIC‑03: Payroll Engine
-
-- **Task 01**: Basic payroll calculation (prototype).
-- **Task 02**: Tax handling (planned).
+Task-level status: [task register](../../docs/registers/TASK_REGISTER.md).

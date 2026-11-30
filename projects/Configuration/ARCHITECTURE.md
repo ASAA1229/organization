@@ -1,6 +1,6 @@
 # Configuration — Architecture
 
-Evidence: `ASAA1229/Configuration` `origin/new` `f5612e7` (design baseline: `docs/ARCHITECTURE-endpoint.md`, machine-readable `platform/contracts/architecture.v1.json`). Components marked Pending or NOT_YET_AVAILABLE are not built or not exercised.
+Evidence: `ASAA1229/Configuration` `origin/new` `b161b9d` (design baseline: `docs/ARCHITECTURE-endpoint.md`, machine-readable `platform/contracts/architecture.v1.json`). Components marked Pending or NOT_YET_AVAILABLE are not built or not exercised.
 
 ```text
 Employee --TOTP (Google Authenticator)--> Keycloak realm (identity/)         [foundation, local, loopback]

@@ -1,5 +1,7 @@
 # Freshers Guide
 
+## Welcome
+
 Welcome to ASAA1229. This guide takes a new developer from repository access to a first contribution.
 
 ## 1. Understand the organization
@@ -30,3 +32,10 @@ Follow [Developer Setup](DEVELOPER_SETUP.md) and [Project setup and FAQ](PROJECT
 ## 5. Contribute
 
 Follow the [Contribution Guide](CONTRIBUTION_GUIDE.md): branch from `new`, PR to `new`; promotion to `dev` and `main` needs owner approval.
+
+## Next steps
+
+- Set up your workstation: [Developer setup](DEVELOPER_SETUP.md).
+- Learn the day-to-day process: [Development workflow](DEVELOPMENT_WORKFLOW.md).
+- Make your first change: [Contribution guide](CONTRIBUTION_GUIDE.md).
+- Project commands and troubleshooting: [Project setup and FAQ](PROJECT_SETUP_AND_FAQ.md).

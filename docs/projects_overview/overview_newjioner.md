@@ -112,7 +112,7 @@ These products have different purposes. A shared organization does not mean they
 
 ---
 
-# PART I - PROJECT DETAILS
+## PART I - PROJECT DETAILS
 
 ## 5. Project 1: ASAA
 
@@ -456,7 +456,7 @@ Understand the existing platform before adding another template category or buil
 
 ---
 
-# PART II - SHARED POLICIES AND HOW TO WORK
+## PART II - SHARED POLICIES AND HOW TO WORK
 
 ## 9. Repository and branch standards
 
