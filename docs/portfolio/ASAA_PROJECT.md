@@ -1,6 +1,6 @@
 # Project Profile — ASAA
 
-**Repository:** https://github.com/ASAA1229/ASAA  
+**Repository:** <https://github.com/ASAA1229/ASAA>  
 **Product description:** Enterprise Project Integration Platform (working description); broader ASAA organization-operations vision requires boundary confirmation.
 
 ## Purpose and intended outcomes

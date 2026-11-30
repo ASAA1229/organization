@@ -37,7 +37,6 @@ Risk ID, description, category, probability, impact, score, trigger, owner, miti
 
 Dependency ID, provider, consumer, contract, owner, readiness, required-by date, failure impact, fallback, version, test evidence, status.
 
-
 ## Risk and dependency update — 2026-11-20
 
 | Risk | Severity | Current evidence | Required response |

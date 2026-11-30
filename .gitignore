@@ -35,3 +35,6 @@ customer-release-report.json
 
 # Generated governance reports
 governance-report.json
+
+# Dependencies
+node_modules/

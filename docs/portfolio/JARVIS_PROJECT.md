@@ -1,6 +1,6 @@
 # Project Profile — JARVIS
 
-**Repository:** https://github.com/ASAA1229/JARVIS  
+**Repository:** <https://github.com/ASAA1229/JARVIS>  
 **Product direction:** Personal AI assistant, developer assistant, and automation platform, with a longer-term personal AI operating-system vision.
 
 ## Purpose and target environment

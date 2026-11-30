@@ -24,23 +24,27 @@ The organization is not represented as production-ready merely because requireme
 ## Project snapshots
 
 ### ASAA
+
 - Scope: enterprise project integration/governance platform; broader business-operations scope needs boundary decision.
 - Prior assessment reported local API/UI/E2E/security/database evidence but production NO-GO.
 - Production gates previously identified: provider activation, production DB/hosting, UAT, independent assurance, RPO/RTO, live monitoring, release readiness.
 - Revalidate all gates before current status is asserted.
 
 ### Portfolio
+
 - Multi-profile portfolio experience for four profiles.
 - Historical status included development and a testing/validation pause.
 - Existing source is not proof of current test pass, user acceptance, or production operation.
 
 ### JARVIS
+
 - Significant implementation is reported; continue from existing code.
 - DAG/CI work and PRs #61/#65 were reported merged.
 - Physical wake word, Android workflows, safety scenarios, user acceptance, and operations require direct evidence.
 - Jenkins/Nexus were previously inactive/disabled; current status must be checked.
 
 ### Templates
+
 - Owner reports basic platform built.
 - React/Vite/TypeScript, Node/Express, PostgreSQL/Prisma, Tailwind/shadcn direction.
 - Verify build, test, security, access control, export, deployment and acceptance status feature by feature.

@@ -101,7 +101,6 @@ The project status documents and CI references currently available are mostly da
 
 **No owner action is required to begin steps 1–5 unless a specific permission, credential or approval is encountered.**
 
-
 ## Fresh branch comparison — 2026-11-25
 
 GitHub compare was run on 2026-11-25 for each repository. These counts are a fresh snapshot and supersede older 2026-11-19/20 divergence counts where they conflict. They are not merge approvals.
@@ -130,7 +129,6 @@ GitHub compare was run on 2026-11-25 for each repository. These counts are a fre
 
 **Interpretation:** all six repositories have branch divergence that requires review. ASAA's new branch is currently behind dev by three commits and has no new-only commits relative to dev. The other five repositories have commits on both sides. Do not merge or bulk-sync. Inspect the exact differing commits and file patches, then continue changes on the approved working branch without promoting to dev/main. Owner PR authorization remains deferred.
 
-
 ## Fresh CI diagnosis — 2026-11-25
 
 The following exact workflow records were inspected after the owner-baseline documentation changes:
@@ -157,7 +155,6 @@ The following exact workflow records were inspected after the owner-baseline doc
 
 All workflow conclusions are scoped to their exact SHA and run. A green CI workflow is not production acceptance.
 
-
 ## Configuration policy gate resolution — 2026-11-25
 
 The prior dependency approval blocker CFG-P0-01 is **resolved for the exact Configuration commit** df123c82a762c9c9617dc4371b3193bfa381a7d3.
@@ -172,13 +169,11 @@ Latest policy CI run 45567561374 (run 39) passed. Its log confirms:
 
 Do not keep the old 22-finding / 187-vs-192 snapshot mismatch as a current blocker. Preserve the 2026-11-20 report as historical evidence. The separate policy-design question about future optional external identity-provider support remains: keep external providers disabled by default and do not enable or transmit identity data externally without a concrete owner-approved configuration.
 
-
 ## Branch-protection verification attempt — 2026-11-25
 
 A fresh GET of the main-branch protection endpoint for all six repositories returned HTTP 403 (Resource not accessible by integration). The connected GitHub integration cannot verify or administer branch-protection settings. The 2026-11-20 audit had recorded standard branch records as unprotected, but that historical observation is not a fresh confirmation.
 
 **Status:** branch protection remains UNVERIFIED. Do not state that it is currently enabled. When owner availability permits, an organization/repository administrator must inspect GitHub Settings → Rules → Rulesets / Branch protection and confirm pull-request requirements, required checks, deletion and force-push restrictions. This does not block independent work on new; it is a governance gate before branch promotion.
-
 
 ## Execution work completed in this session — 2026-11-25
 
@@ -192,7 +187,6 @@ A fresh GET of the main-branch protection endpoint for all six repositories retu
 | JARVIS | No source change in this increment. Latest observed CI run 45564959956 passed. | SHA 3bd49d11. | CI passed; physical device validation remains. |
 
 No merge, PR promotion, paid-service activation, production deployment or release was performed.
-
 
 ## Owner blocker and decision reconciliation — 2026-11-27
 

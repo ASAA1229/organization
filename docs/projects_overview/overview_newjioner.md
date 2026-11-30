@@ -1,9 +1,10 @@
 # ASAA Organization and Project Overview
+
 ## New Team Member Handbook
 
 **Organization:** ASAA  
-**GitHub organization:** https://github.com/ASAA1229  
-**Canonical documentation repository:** https://github.com/ASAA1229/organization  
+**GitHub organization:** <https://github.com/ASAA1229>  
+**Canonical documentation repository:** <https://github.com/ASAA1229/organization>  
 **Version:** 1.0  
 **Prepared:** 14 November 2026  
 **Audience:** New employees, collaborators, contractors, contributors and authorized stakeholders  
@@ -32,12 +33,12 @@ This handbook is designed to answer ordinary orientation questions. It does not 
 
 - Organization name: **ASAA**
 - GitHub organization: **ASAA1229**
-- Organization repository: https://github.com/ASAA1229/organization
+- Organization repository: <https://github.com/ASAA1229/organization>
 - Current project repositories:
-  - https://github.com/ASAA1229/ASAA
-  - https://github.com/ASAA1229/Portfolio
-  - https://github.com/ASAA1229/JARVIS
-  - https://github.com/ASAA1229/Templates
+  - <https://github.com/ASAA1229/ASAA>
+  - <https://github.com/ASAA1229/Portfolio>
+  - <https://github.com/ASAA1229/JARVIS>
+  - <https://github.com/ASAA1229/Templates>
 
 Use ASAA as the current organization identity. Do not introduce a former organization or company name into new documentation unless the owner explicitly reintroduces it.
 
@@ -115,7 +116,7 @@ These products have different purposes. A shared organization does not mean they
 
 ## 5. Project 1: ASAA
 
-**Repository:** https://github.com/ASAA1229/ASAA  
+**Repository:** <https://github.com/ASAA1229/ASAA>  
 **Working product description:** Enterprise Project Integration Platform  
 **Status:** Product boundary and current implementation maturity require validation against the live repository and evidence.
 
@@ -197,7 +198,7 @@ Read the ASAA repository README, POC, requirements, architecture, status and ope
 
 ## 6. Project 2: Portfolio
 
-**Repository:** https://github.com/ASAA1229/Portfolio  
+**Repository:** <https://github.com/ASAA1229/Portfolio>  
 **Product type:** Multi-profile portfolio and presentation experience  
 **Status:** Design direction and feature scope are recorded; current completion, testing and publishing state require revalidation.
 
@@ -274,7 +275,7 @@ Understand the shared profile architecture before changing a profile-specific fe
 
 ## 7. Project 3: JARVIS
 
-**Repository:** https://github.com/ASAA1229/JARVIS  
+**Repository:** <https://github.com/ASAA1229/JARVIS>  
 **Product type:** Personal AI assistant, developer assistant and automation platform  
 **Long-term direction:** Personal AI operating-system-style environment  
 **Status:** Significant existing work has been reported; continue from current implementation and verify feature-by-feature rather than restarting from basics.
@@ -363,7 +364,7 @@ Start with a code and test inventory. Understand current agent/runtime and workf
 
 ## 8. Project 4: Templates
 
-**Repository:** https://github.com/ASAA1229/Templates  
+**Repository:** <https://github.com/ASAA1229/Templates>  
 **Product type:** Internal reusable software-template and development platform  
 **Primary audience:** ASAA employees, management and authorized contributors  
 **Status:** The owner reports that the basic platform is built. Feature-level implementation, test, security and acceptance evidence must be revalidated.
@@ -757,3 +758,5 @@ You are encouraged to identify gaps, suggest improvements and ask questions. The
 ---
 
 **Document maintenance:** The organization owner or explicitly delegated documentation owner should update this handbook when projects, repositories, scope, policies, architecture, owners or status materially change. Update the Markdown and Word-compatible copies together. Record the change date and summarize significant changes in the repository decision/change history.
+
+> Note 2026-11-30: "four projects" in this handbook means the four product projects (ASAA, Portfolio, JARVIS, Templates). The ecosystem also includes the shared-foundation repositories Configuration and organization; see the [documentation index](../INDEX.md).

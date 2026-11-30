@@ -1,21 +1,45 @@
 # Developer Setup
 
+Verified against `package.json` and README files on each repository's `origin/new` on 2026-11-30 (organization `6af1dc2`, Configuration `bfaa1b1`, ASAA `2025125`, JARVIS `634663c`, Templates `515e5ce`, Portfolio `8da0b90`). If a command here fails, the repository README wins; then correct this page by PR.
+
 ## Prerequisites
-- **PowerShell 7+** (installed by default on Windows 10+).
-- **Node.js 20.x** (for JavaScript repos) – install via `nvm` or the official installer.
-- **Python 3.12** (for automation scripts).
-- **Docker Desktop** (for containerised services).
-- **Git** (latest version).
-- **GitHub CLI (`gh`)** – already authenticated via `Token.txt`.
 
-## Steps
-1. Clone the `organization` repo and run `git checkout -b new`.
-2. Run `npm install` in any JavaScript sub‑repo you work on.
-3. Run `python -m venv .venv && .\.venv\Scripts\activate && pip install -r requirements.txt` for Python parts.
-4. Start Docker services with `docker compose -f docker-compose.yml up -d` (see each repo's `docker-compose.yml`).
-5. Verify the documentation build with `mkdocs serve` (requires `mkdocs`).
+| Tool | Version | Needed for |
+|---|---|---|
+| Git | current | all repos |
+| GitHub CLI (`gh`) | current, signed in with your own account | PRs |
+| Node.js | 24 (Templates pins `>=24 <25`, `.nvmrc` 24.16.0; JARVIS and Portfolio need 24; ASAA needs 22 or newer; organization CI uses 24) | all JavaScript repos |
+| npm | 11 or newer | all JavaScript repos |
+| Python | 3.11 or newer | ASAA API (`apps/ap-api`) |
+| PostgreSQL tools (`initdb`, `pg_ctl`, `psql`) on PATH | server 16 family | Templates local database |
+| Docker Desktop | current | Configuration local Keycloak |
+| Ollama with `llama3.2:latest` | current | JARVIS local model |
+| .NET SDK | see `agent/windows/src/CfgAgent/CfgAgent.csproj` | Configuration Windows agent |
 
-## Common failures & resolutions
-- **`npm` not found** – add Node to PATH or reinstall.
-- **Docker daemon not running** – start Docker Desktop.
-- **Python package errors** – ensure the correct Python version is active.
+Shells: examples use PowerShell on Windows. Never paste tokens or passwords into docs, commits, issues or chat. Do not copy another person's `.env`; create your own from `.env.example`.
+
+## Clone layout
+
+Clone every repository as a sibling folder, because the governance report reads sibling checkouts:
+
+```powershell
+git clone https://github.com/ASAA1229/organization
+git clone https://github.com/ASAA1229/Configuration
+git clone https://github.com/ASAA1229/ASAA
+git clone https://github.com/ASAA1229/JARVIS
+git clone https://github.com/ASAA1229/Templates
+git clone https://github.com/ASAA1229/Portfolio portfolio
+```
+
+Then in each repository: `git fetch origin`, then follow the [branch workflow](CONTRIBUTION_GUIDE.md#branch-workflow).
+
+## Per-project install and run
+
+Exact commands per project, with troubleshooting and FAQs, are in [Project setup and FAQ](PROJECT_SETUP_AND_FAQ.md).
+
+## Common failures
+
+- `npm` or `node` not found: install Node 24 (nvm-windows or the official installer) and reopen the shell.
+- `engines` error on Templates: switch to Node 24.x.
+- Docker daemon not running: start Docker Desktop before `identity/scripts/start.ps1`.
+- `.env` missing: copy the project's `.env.example`; never commit the result.

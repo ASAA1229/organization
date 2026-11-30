@@ -5,6 +5,14 @@
   "scripts": {
     "test": "node --test scripts/*.test.mjs",
     "dashboard": "node scripts/dashboard.mjs",
-    "validate": "node scripts/validate-governance.mjs && node --test scripts/*.test.mjs && node scripts/governance.mjs model"
+    "validate": "node scripts/validate-governance.mjs && node --test scripts/*.test.mjs && node scripts/governance.mjs model",
+    "lint:md": "markdownlint-cli2",
+    "check:links": "node scripts/check-links.mjs",
+    "validate:registry": "node --test scripts/registry.test.mjs && node scripts/governance.mjs model",
+    "docs:check": "npm run lint:md && npm run check:links",
+    "register:generate": "node scripts/generate-registers.mjs"
+  },
+  "devDependencies": {
+    "markdownlint-cli2": "^0.18.1"
   }
 }

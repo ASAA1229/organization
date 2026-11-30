@@ -1,6 +1,6 @@
 # Project Profile — Templates
 
-**Repository:** https://github.com/ASAA1229/Templates  
+**Repository:** <https://github.com/ASAA1229/Templates>  
 **Purpose:** Internal reusable software template and development platform for ASAA employees and management.
 
 ## Product intent

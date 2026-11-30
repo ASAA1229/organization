@@ -66,7 +66,6 @@ Record evidence date, commit/build, environment, scope, result, and limitations.
 
 The exact question-level source mapping, applicability decisions, named RACI, complete dependency graph, acceptance criteria, evidence verification, gap scoring, estimates, and target dates are not yet fully reconciled in this repository. These must remain visible as pending rather than being invented.
 
-
 ## 8. Owner execution decisions — 2026-11-25
 
 The owner has now explicitly authorized independent continuation of remaining work within the existing project scope. This updates the earlier statement in section 1: the 2026-11-14 approval alone was planning-only, but the 2026-11-25 instruction authorizes engineering, documentation, local setup, testing and scope-safe remediation on working branches. It does not authorize merges/promotions to `dev` or `main`, paid services, production release, or actions requiring unavailable owner credentials.
@@ -80,7 +79,6 @@ The authoritative owner decisions are recorded in [OWNER_DECISIONS_AND_EXECUTION
 - Repository promotions into `dev` and `main` are postponed until explicit owner authorization.
 
 These decisions are implementation constraints and do not assert that the corresponding capabilities are already implemented or verified.
-
 
 ## Owner decisions and execution constraints — 2026-11-27
 
