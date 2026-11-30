@@ -35,3 +35,7 @@ This is a requirements/documentation reconciliation, not a fresh code or CI audi
 - Jenkins is in use; paid Nexus integration is paused.
 - Systems remain locally deployed until the business is ready for production.
 - The owner controls development, testing, fixes and branch promotion timing.
+
+## Sync note 2026-11-30
+
+This report is dated history. Current head commits on `origin/new` at 2026-11-30: Configuration `bfaa1b1` (endpoint agent and platform core merged since this report), ASAA `2025125`, JARVIS `634663c`, Templates `515e5ce`, Portfolio `8da0b90`, organization `6af1dc2`. Current task-level status is in [docs/registers/TASK_REGISTER.md](../docs/registers/TASK_REGISTER.md); the commit list above (Portfolio `ee770c9`, JARVIS `b1c313c`) is superseded where it differs.

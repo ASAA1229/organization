@@ -758,3 +758,5 @@ You are encouraged to identify gaps, suggest improvements and ask questions. The
 ---
 
 **Document maintenance:** The organization owner or explicitly delegated documentation owner should update this handbook when projects, repositories, scope, policies, architecture, owners or status materially change. Update the Markdown and Word-compatible copies together. Record the change date and summarize significant changes in the repository decision/change history.
+
+> Note 2026-11-30: "four projects" in this handbook means the four product projects (ASAA, Portfolio, JARVIS, Templates). The ecosystem also includes the shared-foundation repositories Configuration and organization; see the [documentation index](../INDEX.md).

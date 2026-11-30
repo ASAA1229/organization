@@ -2,7 +2,7 @@
 
 ## Welcome
 
-This guide is the starting point for understanding ASAA, its governance, and its four current projects. Read it with the linked project repositories; this repository is the organization-level overview, not a substitute for project-specific technical documentation.
+This guide is the starting point for understanding ASAA, its governance, and its four current projects. (Note 2026-11-30: four product projects plus the shared-foundation repositories Configuration and organization; see the [documentation index](../INDEX.md).) Read it with the linked project repositories; this repository is the organization-level overview, not a substitute for project-specific technical documentation.
 
 ## 1. Understand the organization
 

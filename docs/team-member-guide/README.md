@@ -31,3 +31,5 @@ The companion DOCX handbook is intended to be downloaded, shared, printed, and r
 This guide is detailed orientation, not proof that every described capability is built. It separates intended scope, known decisions, candidate work breakdown, reported progress, and evidence still required. Unknowns are marked rather than invented.
 
 The organization repository governs cross-project context and policies. Each project repository is authoritative for current code, technical implementation, tests, deployment, and release evidence. If this summary conflicts with current project evidence, ask the project owner.
+
+> Note 2026-11-30: "four current projects" means the four product projects. The ecosystem also includes the shared-foundation repositories Configuration and organization; see the [documentation index](../INDEX.md).
