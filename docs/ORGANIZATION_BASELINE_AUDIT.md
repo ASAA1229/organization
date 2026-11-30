@@ -39,18 +39,21 @@ Important branch-specific evidence:
 ## 3. Evidence-based project assessment
 
 ### Portfolio
+
 - The default branch contains a substantial React/Vite application; `new` contains a larger current application tree and a project status document.
 - `AGENTS.md` explicitly warns against rewriting published history because the repository is connected to Lovable.
 - The `new` status document records a provisional 6.1/10 engineering maturity and **NO-GO**, with flaky Vitest reruns, unobserved CI for its current commits and no hosted-environment evidence.
 - Roadmap items and release claims must be reconciled against exact current branch/commit evidence.
 
 ### JARVIS
+
 - `new` contains application source, Android app, schemas, tests, deployment assets, Jenkinsfile and CI workflows.
 - `docs/PROJECT_STATUS.md` on `new` records **NO-GO** and a provisional 6.1/10 maturity score as of 2026-11-14.
 - Recorded blockers include exact-head GitHub CI confirmation, physical Windows voice acceptance, two-Android-device acceptance, live Jenkins/Nexus integration and owner acceptance.
 - Historical/local test results do not replace fresh exact-head CI or physical-device acceptance.
 
 ### Templates
+
 - `main` is documentation/taxonomy-focused and its status file still describes the 2026-11-09 initialization as having no application runtime.
 - `new` is substantially more advanced: README documents a React/Vite web app, Node/Express API, PostgreSQL/Prisma, shared contracts, auth/audit foundations, project/requirements management, private catalog, template packages, blueprint/generation, local workspace and 25 website demo packages.
 - `new` `docs/PROJECT_STATUS.md` reports local verification on Windows 11 / Node 24.16 / PostgreSQL 18: format, lint, typecheck, unit/integration tests, build, smoke and 27 Playwright E2E tests passed; 29/29 template certification passed. It explicitly does **not** claim CI VERIFIED because GitHub Actions could not be observed for those commits.
@@ -59,16 +62,19 @@ Important branch-specific evidence:
 - PR #1 from `new` to `dev` is documented as open and unmerged. The current `dev`, `test` and `main` branches therefore do not reflect the full `new` implementation.
 
 ### ASAA
+
 - `new` contains the executable client/API, migrations, tests, workflows and operations tooling.
 - Its POC describes governance, people, AP/AR, payroll/workforce and identity foundations, while production and operational dependencies remain open.
 - `docs/PROJECT_STATUS.md` and `docs/RELEASE_READINESS.md` record **NO-GO** for production. The status document reports 5.9/10 provisional repository maturity as of its current documented increment.
 - The status document's branch inventory is stale and should be refreshed against current GitHub evidence before relying on it.
 
 ### organization
+
 - `main` contains `description.doc` and `descriptive.md`; both returned empty content during review.
 - A first organization-wide audit record has been created on `new`; the central repository purpose and full governance model still require reconciliation with the approved ASAA requirements baseline.
 
 ### Configuration
+
 - `main` contains an empty `README.md`.
 - Purpose, configuration ownership, schemas, validation, secrets policy and consumers remain unestablished by inspected repository content.
 
@@ -99,7 +105,6 @@ Important branch-specific evidence:
 
 This first pass inspected repository inventory, selected branch trees, top-level contents, selected project documents and recent commit history. It did not complete a source-code security review, run application test suites, inspect every workflow execution, validate deployments, exercise physical devices, or verify all repository rulesets and secrets. Those items remain unverified, not implicitly passed.
 
-
 ## 7. Follow-up: configuration branch and current CI evidence (2026-11-19)
 
 ### Configuration repository branch reconciliation
@@ -116,7 +121,6 @@ A follow-up inspection found that `Configuration:new` contains 23 tracked files:
 | ASAA | [Run 44501324951](https://github.com/ASAA1229/ASAA/actions/runs/44501324951) | `2c6e39a2` | Failed: 623 passed, 1 failed in PostgreSQL backup/restore due to PostgreSQL 18 client output targeting PostgreSQL 16. Compatibility fix and regression test were committed; replacement run [44524049465](https://github.com/ASAA1229/ASAA/actions/runs/44524049465) on `new` SHA `71fb683d` was in progress. ASAA web build and dependency audit succeeded in [run 44524049436](https://github.com/ASAA1229/ASAA/actions/runs/44524049436); web E2E was still running. Local-load/smoke and Python dependency-audit jobs succeeded in [run 44524049350](https://github.com/ASAA1229/ASAA/actions/runs/44524049350). |
 
 The replacement CI runs had not completed when this audit addendum was written. Their final conclusions must be checked before treating either fix as verified. CI success on Portfolio or JARVIS does not imply device acceptance or release GO.
-
 
 ## 8. Branch integration and follow-up CI snapshot (2026-11-19)
 
@@ -155,7 +159,6 @@ The six repositories had **no open pull requests** in their GitHub open-PR listi
 
 A successful workflow is scoped to its exact commit and jobs. It does not close device, owner, production or release gates.
 
-
 ## 9. Branch protection and ruleset enforcement (2026-11-19)
 
 The branch API reported `protected: false` for every listed branch in all six repositories, including `main`, `dev`, `new`, `fix` and `test`. Ruleset inspection returned:
@@ -172,7 +175,6 @@ The branch API reported `protected: false` for every listed branch in all six re
 For Portfolio, JARVIS, Templates, ASAA and Configuration, branch-protection/ruleset administration was not available through the connected GitHub integration. The existing disabled rulesets were not activated and no new rulesets were created. The active Configuration ruleset is not proof of required PR reviews or CI checks. This is a material governance risk because current project policy says `main` and `dev` are protected integration/release branches.
 
 **Required follow-up:** obtain an authorized administrator path to configure and verify rulesets/branch protection, including pull-request-only promotion, appropriate status checks and deletion/force-push controls. For the private `organization` repository, confirm the plan limitation and choose a zero-cost-compatible governance approach rather than assuming protection is active.
-
 
 ## Governance and delivery verification — 2026-11-20
 

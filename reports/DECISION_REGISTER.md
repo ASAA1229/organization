@@ -15,6 +15,7 @@ This register starts with decisions known from the organization planning context
 ## Decision template
 
 ### DEC/ADR-ID — Short title
+
 - Date:
 - Status: Proposed / Approved / Rejected / Superseded / Withdrawn
 - Decision owner and approver:

@@ -25,7 +25,6 @@ No unanswered owner decision from the current decision batch is confirmed. Branc
 - Templates: 515e5cec2b7ab8acdf6d5b678c36d35bc45a1fdb
 - Portfolio: ee770c953238abd69769d5f6dd3ef282e8b06775
 
-
 ## Status and evidence boundary
 
 This is a requirements/documentation reconciliation, not a fresh code or CI audit. No implementation, test, integration, owner acceptance or production status is promoted by this report. Claude remains responsible for implementation. ChatGPT will not change code, workflows, branch promotion or PR state without separate explicit authorization.

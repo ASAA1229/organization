@@ -49,6 +49,7 @@ Approved direction:
 ## 5. Project-specific owner decisions
 
 ### ASAA
+
 - Build complete supplier, procurement and banking workflows, adapters, scripts, functions and tests now using free/local tooling and dummy data by default.
 - Keep real banking connections and real transactions disabled until investment and explicit owner activation. Activation requires owner authentication, MFA, separate transaction approval, emergency disable, complete audit logs and transaction safeguards.
 - Keep dummy and real data strictly separated; support generated/manual dummy data, reset and cleanup.
@@ -60,6 +61,7 @@ Approved direction:
 - Maintain local backups, encrypted offline copies, point-in-time recovery, periodic restore tests, configurable retention and disaster-recovery procedures; recovery targets vary by service criticality.
 
 ### JARVIS
+
 - Android phones are available. Inspect the laptop development environment and configure free Android tooling where possible.
 - Physical MSI voice/wake-word acceptance and two-phone acceptance remain real-world validation tasks; ask for owner/device access only when necessary.
 - Continue all non-device work while physical validation is unavailable.
@@ -67,12 +69,14 @@ Approved direction:
 - Jenkins is in use. Nexus is paid and intentionally paused until investment; it is not a blocker. Do not request Nexus credentials.
 
 ### Templates
+
 - Keep access internal to authorized management and employees.
 - Use local/free execution and storage where possible; keep untrusted code isolated from the trusted API process.
 - Continue template, generation, export, certification, offline environment-snapshot and documentation work with dummy data when integrations are unavailable.
 - Jenkins is in use. Paid Nexus integration is intentionally paused until investment and is not a blocker. Real remote Git credentials and production deployment remain deferred until available and authorized.
 
 ### Portfolio
+
 - Owner has full administrator access.
 - Other administrators have restricted permissions.
 - Each profile owner can manage only their own profile and permitted content.
@@ -81,11 +85,13 @@ Approved direction:
 - Do not convert the product into a multi-tenant SaaS or add paid AI/infrastructure without approval.
 
 ### Configuration
+
 - Keep configuration and policy checks local-first and secret-free.
 - Reconcile the older blanket external-identity-provider-disabled statement with the latest decision: local authentication first; optional free external identity providers may be supported when explicitly configured.
 - Preserve dependency approval evidence and do not silently weaken security or data-locality checks.
 
 ### Organization
+
 - Maintain a consolidated cross-project dashboard/register for project status, completed/pending/blocked/untested work, dependencies, risks, checkpoints, ownership and evidence.
 - Maintain one owner-blocker register with priority, impact, exact requested action and affected project.
 - Critical owner blockers are reported immediately; non-critical items are consolidated into weekly reporting.
@@ -119,7 +125,6 @@ Only request owner input when a concrete task requires one of these:
 7. Final production release approval.
 
 Do not treat these as reasons to pause other work.
-
 
 ## Owner clarification — 2026-11-27
 

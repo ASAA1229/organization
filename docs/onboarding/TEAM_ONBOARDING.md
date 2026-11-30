@@ -47,22 +47,26 @@ Use lifecycle states defined in the engineering standards. “Implemented” is 
 ## 5. First 30 days (suggested)
 
 ### Days 1–5: Orientation
+
 - Read organization charter, policies, and project scope.
 - Meet the owner/project lead and confirm responsibilities.
 - Obtain only required access and complete security orientation.
 
 ### Days 6–10: Product understanding
+
 - Review current backlog, architecture, open decisions, risks, and dependencies.
 - Inspect repository history and current branch workflow.
 - Identify the source of truth for requirements and test evidence.
 
 ### Days 11–20: Supervised contribution
+
 - Select a bounded, approved work item.
 - Confirm acceptance criteria and dependencies.
 - Work through a branch/PR targeting `new`.
 - Add tests and documentation appropriate to the change.
 
 ### Days 21–30: Demonstrate ownership
+
 - Deliver a reviewed contribution.
 - Present evidence, limitations, and remaining risks.
 - Agree on next responsibilities and development goals.

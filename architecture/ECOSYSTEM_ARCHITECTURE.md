@@ -2,7 +2,7 @@
 
 ## Ecosystem Architecture
 
-![Ecosystem Diagram](../architecture/ECOSYSTEM_ARCHITECTURE.png)
+The ecosystem diagram image is not stored in this repository (NOT_YET_AVAILABLE). See [docs/architecture/ECOSYSTEM_ARCHITECTURE.md](../docs/architecture/ECOSYSTEM_ARCHITECTURE.md) for the maintained architecture.
 
 *The diagram (to be added) shows the six repositories, shared services (Identity, API Gateway, Event Bus) and the native client layer.*
 

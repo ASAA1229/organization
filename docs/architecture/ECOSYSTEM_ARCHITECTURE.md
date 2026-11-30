@@ -63,7 +63,6 @@ For each integration document:
 
 Select canonical identity approach, shared API gateway strategy (if any), event transport, secrets management, observability stack, artifact registry, environment strategy, data classification, and integration ownership. Keep the zero-cost default and avoid selecting paid infrastructure without approval.
 
-
 ## 7. Owner-approved database and cross-project data direction — 2026-11-25
 
 The following direction supersedes the open design questions in this document where they conflict:

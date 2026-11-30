@@ -203,12 +203,14 @@ Percentages are evidence-based implementation estimates, not owner acceptance or
 # Organization And Configuration Consolidated Checkpoint
 
 ## Organization foundation gaps
+
 - Complete a machine-readable project registry with named owners and evidence links.
 - Establish branch/ruleset verification and required-check policy.
 - Add audit, permissions, dashboard and approval-workflow implementations without relying on paid services.
 - Reconcile governance code/configuration claims to exact commits.
 
 ## Configuration foundation gaps
+
 - Fresh exact-head policy checks are required.
 - Dependency snapshot drift is resolved and documented only after line-by-line owner review.
 - Identity startup/login/MFA and drift/rollback operational procedures require local verification.
@@ -228,6 +230,7 @@ The 17-commit claim remains **UNRESOLVED**, not approved or rejected. Individual
 # Consolidated Development Checklist
 
 ## P0
+
 1. Verify branch protection and required checks for all six projects.
 2. Resolve ASAA `dev`/`main` API/PostgreSQL failures.
 3. Resolve Templates and Portfolio `dev` failures.
@@ -237,6 +240,7 @@ The 17-commit claim remains **UNRESOLVED**, not approved or rejected. Individual
 7. Identify and individually review the 17 pending commits.
 
 ## P1
+
 1. Complete Templates container isolation, Linux/AIX Environment Snapshot and manual accessibility.
 2. Stabilize Portfolio Vitest and INP; verify hosted R2 and AI or record deferral.
 3. Complete organization registry/dashboards/audit/approval automation.
@@ -244,6 +248,7 @@ The 17-commit claim remains **UNRESOLVED**, not approved or rejected. Individual
 5. Complete ASAA cross-project integration and independent security review.
 
 ## P2
+
 1. Expand template coverage and authoring/collaboration features.
 2. Expand JARVIS iOS only if separately approved.
 3. Expand analytics/reporting and production operational tooling.

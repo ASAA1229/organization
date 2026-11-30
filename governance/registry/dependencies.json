@@ -39,7 +39,7 @@
     },
     {
       "id": "DEP-CI-ARTIFACTS", "contractIds": [], "provider": "organization", "consumers": ["asaa", "jarvis", "templates", "portfolio"],
-      "contract": "Pipeline conventions, credentials, artifact provenance. Provider interfaces with mock implementations exist; live Jenkins/Nexus stay disabled until owner approval", "owner": null, "status": "active-in-code",
+      "contract": "Pipeline conventions, credentials, artifact provenance. Provider interfaces with mock implementations exist; live Jenkins/Nexus stay disabled until owner approval. Status planned (2026-11-30): no cross-project contract is defined yet; mock provider interfaces exist per the evidence paths but are not a registered contract", "owner": null, "status": "planned",
       "evidence": [{ "project": "jarvis", "path": "src/release/releasePipeline.ts" }, { "project": "templates", "path": "apps/api/src/modules/connectors/connectors.ts" }], "fallback": "GitHub Actions only", "failureImpact": "artifact provenance not uniform"
     },
     {

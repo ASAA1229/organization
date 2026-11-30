@@ -27,6 +27,26 @@ jobs:
         run: node --test scripts/validate-governance.test.mjs
       - name: Validate governance data model
         run: node scripts/governance.mjs model
+      - name: Validate registry data
+        run: npm run validate:registry
+
+  docs-quality:
+    name: Markdown lint and link check
+    if: github.event_name != 'pull_request' || contains(fromJSON('["opened", "synchronize", "reopened"]'), github.event.action)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install documentation tooling (free, local; no secrets)
+        run: npm ci
+      - name: Markdown lint
+        run: npm run lint:md
+      - name: Relative link and anchor check
+        run: npm run check:links
 
   change-control:
     name: Change control
