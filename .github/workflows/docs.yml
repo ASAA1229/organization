@@ -1,0 +1,109 @@
+name: Documentation checks
+
+# Documentation validation and DevOps tooling (ORG-DOC-CI). Node standard library only, GitHub-hosted runners, no cost.
+# Only errors fail the run: broken links in README, onboarding and project profiles, failed --run setup commands, stale
+# generated status documents. Pre-existing formatting and consistency findings are reported as annotations (warnings).
+#
+# The same commands run locally (see package.json "docs:*" scripts):
+#   node scripts/docs/validate.mjs --only format,references      formatting, required structure, duplicates
+#   node scripts/docs/validate.mjs --only links                  links, anchors, images, cross-repository references
+#   node scripts/docs/validate.mjs --only consistency --progress registry names, slugs, statuses
+#   node scripts/docs/validate.mjs --only onboarding             onboarding completeness
+#   node scripts/docs/generate-status.mjs --check                generated status documents are current
+#   node scripts/docs/validate-setup.mjs                         setup blocks (static; --run executes, opt-in)
+#   node --test test/docs/*.test.mjs                             tooling tests
+
+on:
+  pull_request:
+    branches: [new, dev, main]
+    paths:
+      - '**/*.md'
+      - 'scripts/docs/**'
+      - 'test/docs/**'
+      - 'governance/registry/**'
+      - '.github/workflows/docs*.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  docs:
+    name: Validate documentation
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          path: organization
+          fetch-depth: 0
+      # Sibling clones make cross-repository references and governance progress verifiable. They are optional: when a
+      # clone is unavailable the dependent checks report "skipped" instead of failing.
+      - uses: actions/checkout@v5
+        continue-on-error: true
+        with: { repository: ASAA1229/Configuration, ref: new, path: Configuration, fetch-depth: 0 }
+      - uses: actions/checkout@v5
+        continue-on-error: true
+        with: { repository: ASAA1229/ASAA, ref: new, path: ASAA, fetch-depth: 0 }
+      - uses: actions/checkout@v5
+        continue-on-error: true
+        with: { repository: ASAA1229/JARVIS, ref: new, path: JARVIS, fetch-depth: 0 }
+      - uses: actions/checkout@v5
+        continue-on-error: true
+        with: { repository: ASAA1229/Templates, ref: new, path: Templates, fetch-depth: 0 }
+      - uses: actions/checkout@v5
+        continue-on-error: true
+        with: { repository: ASAA1229/Portfolio, ref: new, path: portfolio, fetch-depth: 0 }
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Documentation tooling tests
+        working-directory: organization
+        run: node --test test/docs/*.test.mjs
+      - name: Markdown formatting, required structure and duplicates
+        working-directory: organization
+        run: node scripts/docs/validate.mjs --only format,references --format github
+      - name: Links, anchors, images and cross-repository references
+        working-directory: organization
+        run: node scripts/docs/validate.mjs --only links --format github
+      - name: Consistency with the governance registry and progress
+        working-directory: organization
+        env:
+          ASAA_WORKSPACE_ROOT: ${{ github.workspace }}
+        run: node scripts/docs/validate.mjs --only consistency --progress --format github
+      - name: Onboarding completeness
+        working-directory: organization
+        run: node scripts/docs/validate.mjs --only onboarding --format github
+      - name: Generated status documents are current
+        working-directory: organization
+        env:
+          ASAA_WORKSPACE_ROOT: ${{ github.workspace }}
+        # Skips itself (exit 0, noted in the log) when a sibling clone could not be checked out.
+        run: node scripts/docs/generate-status.mjs --check
+      - name: Setup blocks (static)
+        working-directory: organization
+        env:
+          ASAA_WORKSPACE_ROOT: ${{ github.workspace }}
+        run: node scripts/docs/validate-setup.mjs
+
+  setup-static:
+    name: Setup blocks, static (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Validate setup blocks (static mode, nothing is executed)
+        run: node scripts/docs/validate-setup.mjs
+      - name: Documentation tooling tests
+        run: node --test test/docs/*.test.mjs
