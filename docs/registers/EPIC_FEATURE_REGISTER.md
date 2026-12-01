@@ -77,3 +77,5 @@ Governance engine, registry, validation and change control: 39 of 55 tasks IMPLE
 ## Staleness
 
 Repository registers carry 2026-11-14 to 2026-11-27 dates. Re-read them before quoting status; this page is a rollup, not fresh test evidence.
+
+Current monitoring reference — 2026-12-02: organization documentation/governance readiness estimate 68.0%; governance CI passed on new. Product project estimates and outstanding gates are maintained in the [current monitoring report](../../reports/ORGANIZATION_MONITORING_2026-12-02.md). The organization repository is documentation/governance-only, not a product-code repository.
