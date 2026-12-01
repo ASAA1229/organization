@@ -13,3 +13,5 @@ Evidence: `ASAA1229/ASAA` `origin/new` at `5b934f1` (2026-11-30). The repository
 | PostgreSQL migration and integration tests | 7, 38 | Merged; production provisioning Pending |
 
 Task-level status: [task register](../../docs/registers/TASK_REGISTER.md).
+
+Current monitoring reference — 2026-12-02: ASAA progress estimate 47.9%; main monitoring/Web/API/PostgreSQL CI passed, dev Organization gates failed. This aggregate estimate does not upgrade individual epic acceptance. See the [ASAA epic status register](https://github.com/ASAA1229/ASAA/blob/new/docs/EPIC_STATUS.md) and [organization monitoring report](../../reports/ORGANIZATION_MONITORING_2026-12-02.md).
