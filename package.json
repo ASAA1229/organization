@@ -10,7 +10,18 @@
     "check:links": "node scripts/check-links.mjs",
     "validate:registry": "node --test scripts/registry.test.mjs && node scripts/governance.mjs model",
     "docs:check": "npm run lint:md && npm run check:links",
-    "register:generate": "node scripts/generate-registers.mjs"
+    "register:generate": "node scripts/generate-registers.mjs",
+    "docs:validate": "node scripts/docs/validate.mjs",
+    "docs:links": "node scripts/docs/validate.mjs --only links",
+    "docs:consistency": "node scripts/docs/validate.mjs --only consistency --progress",
+    "docs:onboarding": "node scripts/docs/validate.mjs --only onboarding",
+    "docs:status": "node scripts/docs/generate-status.mjs",
+    "docs:status:check": "node scripts/docs/generate-status.mjs --check",
+    "docs:setup": "node scripts/docs/validate-setup.mjs",
+    "docs:changelog": "node scripts/docs/changelog.mjs",
+    "docs:backup": "node scripts/docs/backup.mjs create",
+    "docs:test": "node --test test/docs/*.test.mjs",
+    "docs:progress": "node scripts/docs/progress.mjs"
   },
   "devDependencies": {
     "markdownlint-cli2": "^0.18.1"

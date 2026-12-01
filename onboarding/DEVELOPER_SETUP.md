@@ -1,5 +1,9 @@
 # Developer Setup
 
+## Purpose
+
+Get a workstation ready to build, run and test every ASAA1229 repository.
+
 Verified against `package.json` and README files on each repository's `origin/new` on 2026-11-30 (organization `41cefc4`, Configuration `f5612e7`, ASAA `5b934f1`, JARVIS `682d32b`, Templates `a770600`, Portfolio `c43783b`), and by a fresh-clone run on 2026-11-30. If a command here fails, the repository README wins; then correct this page by PR.
 
 ## Prerequisites

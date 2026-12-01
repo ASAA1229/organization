@@ -2,7 +2,9 @@
 
 Source of truth: `governance/registry/dependencies.json`, `contracts.json`, `identity.json`, `shared-tooling.json`. Generated tables (every row): [GENERATED_REGISTRY_TABLES.md](../registers/GENERATED_REGISTRY_TABLES.md). This page explains them.
 
-State as of `origin/new` heads on 2026-11-30: Configuration `f5612e7`, ASAA `5b934f1`, JARVIS `682d32b`, Templates `a770600`, Portfolio `c43783b`, organization `41cefc4`. Integration status below is development evidence only; no live cross-project integration, deployment or owner acceptance is recorded.
+State as of `origin/new` heads on 2026-11-30: Configuration `b161b9d`, ASAA `5b934f1`, JARVIS `9e28ac9`, Templates `a770600`, Portfolio `c43783b`, organization `41cefc4`. Integration status below is development evidence only; no live cross-project integration, deployment or owner acceptance is recorded.
+
+Per-integration consumer and implementation evidence (file paths) for the five requested integrations is in the [project integration register](../../architecture/PROJECT_INTEGRATIONS.md). It found two differences from the registry below: Templates is not listed as a consumer of `DEP-IDENTITY` although it has optional single sign-on against the same realm, and no dependency records Configuration reading ASAA employees and departments (a call ASAA does not serve on `new`).
 
 ## Cross-project dependencies
 

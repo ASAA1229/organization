@@ -200,7 +200,7 @@ Percentages are evidence-based implementation estimates, not owner acceptance or
 
 **Recommended next action:** continue source/test hardening within local scope; no staging deployment or release.
 
-# Organization And Configuration Consolidated Checkpoint
+## Organization And Configuration Consolidated Checkpoint
 
 ## Organization foundation gaps
 
@@ -216,7 +216,7 @@ Percentages are evidence-based implementation estimates, not owner acceptance or
 - Identity startup/login/MFA and drift/rollback operational procedures require local verification.
 - Consumer projects need policy integration evidence.
 
-# 17 Pending Commit Review
+## 17 Pending Commit Review
 
 No verifiable 17-commit pending set is present in the local repositories:
 
@@ -227,7 +227,7 @@ No verifiable 17-commit pending set is present in the local repositories:
 
 The 17-commit claim remains **UNRESOLVED**, not approved or rejected. Individual review cannot be performed until commit hashes or the branch/PR set are identified. This checkpoint must not be represented as completion.
 
-# Consolidated Development Checklist
+## Consolidated Development Checklist
 
 ## P0
 
@@ -253,21 +253,21 @@ The 17-commit claim remains **UNRESOLVED**, not approved or rejected. Individual
 2. Expand JARVIS iOS only if separately approved.
 3. Expand analytics/reporting and production operational tooling.
 
-# Testing Readiness
+## Testing Readiness
 
 - **Verified locally / exact-head limitation:** only results tied to a specific commit can be counted as passed.
 - **Verified by observed CI:** ASAA JARVIS Templates and Portfolio `new` runs at dated historical SHAs/runs.
 - **Unverified / not tested:** current `dev`/`main` exact heads, hosted R2, live AI/provider, physical devices, live Jenkins, native AIX/Linux snapshot, production rollback and owner UAT.
 - **Failing/non-passing branch evidence:** ASAA and Templates/Portfolio `dev` records require current-head reruns.
 
-# Shared CI/CD And Integration
+## Shared CI/CD And Integration
 
 - Jenkins is used in the JARVIS/organization direction, but live Jenkins evidence is incomplete.
 - Nexus is intentionally paused under the ₹0 constraint.
 - Branch protection/required-check configuration is not verified across all repositories.
 - Cross-project integration contracts exist in documents and some code; live end-to-end integration remains unverified.
 
-# Immediate Owner Decisions Still Required
+## Immediate Owner Decisions Still Required
 
 - Identify the 17 pending commit hashes or PR/branch set.
 - Explicitly authorize protected-branch promotion or release.

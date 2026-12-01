@@ -1,3 +1,5 @@
+# PR permission test
+
 Organization: ASAA1229
 Repository: organization
 Test purpose: Verify fine-grained GitHub PAT pull request permissions.

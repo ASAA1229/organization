@@ -1,5 +1,9 @@
 # Contribution Guide
 
+## Purpose
+
+How to make a change in any ASAA1229 repository: branch, commit, pull request and review.
+
 Policy sources: [Branching and change control](../docs/policies/BRANCHING_AND_CHANGE_CONTROL.md), [Engineering standards](../docs/engineering/ENGINEERING_STANDARDS.md), [Security and data policy](../docs/policies/SECURITY_PRIVACY_AND_DATA_POLICY.md).
 
 ## Branch workflow
@@ -16,9 +20,13 @@ gh pr create --base new --head docs/short-topic
 
 `--no-track` and the explicit refspec stop the new branch from pushing to `new`.
 
-## Pull request body
+## Pull request and review
 
 State purpose, scope, validation evidence (command and result) and limitations. Reference the task id (for example `D0.4`) in the commit message so progress tracking links the commit to the task.
+
+## Pull request body
+
+Pull request bodies follow the repository template; end them with the generated-with line when an agent prepared them.
 
 ## Coding and documentation standards
 
