@@ -7,7 +7,7 @@
 | ID | Risk | Impact | Initial response | Owner |
 |---|---|---|---|---|
 | ORG-R01 | Requirements are broad but not fully normalized or traceable | Scope gaps, duplication, rework | Reconcile source answers; assign IDs and acceptance criteria | To assign |
-| ORG-R02 | Project scope boundaries are ambiguous, especially ASAA enterprise platform vs broader operations vision | Scope creep and architecture overload | Owner decision on product boundary | To assign |
+| ORG-R02 | Project scope boundaries are ambiguous, especially ASAA enterprise platform vs broader operations vision | Scope creep and architecture overload | Owner decision on product boundary | Organization owner (role, per `governance/registry/risks.json`) |
 | ORG-R03 | Status may be overstated without current evidence | Incorrect planning/release decisions | Evidence-based lifecycle states and dated links | Project owners |
 | ORG-R04 | Branch protection may exist only as written policy | Accidental direct changes to protected branches | Verify and configure GitHub rulesets | Repository admins |
 | ORG-R05 | Shared capabilities may create coupling or data leakage | Security and reliability impact | Define ownership, contracts, access, and isolation | Architecture/security |
@@ -47,3 +47,23 @@ Dependency ID, provider, consumer, contract, owner, readiness, required-by date,
 | Missing organization CI | Medium | No workflow runs found | Add meaningful checks for actual policy artifacts, not placeholder jobs |
 | Physical-device/live-integration gaps | High | JARVIS devices, Templates native AIX/container/Jenkins/Nexus, Portfolio runtime acceptance remain open | Execute environment-specific validation and record evidence |
 | Production acceptance gaps | Critical | ASAA external identity/database/security/recovery/UAT gates remain open | Close P0 gates and obtain owner acceptance before release |
+
+## Owner assignment status
+
+ORG-D07. Checked 2026-12-01 against `governance/registry/risks.json`, `dependencies.json`, `organization.json` and [the decision register](DECISION_REGISTER.md). An owner is recorded only where an existing record names it; role names are not people. The registry holds one confirmed holder: role `organization-owner`, holder "ASAA1229 owner" (`organization.json`). No named person is recorded for any other role.
+
+| Item | Marked "To assign" | Owner on record | Outcome |
+|---|---|---|---|
+| ORG-R01 | yes (register and `ownerNote` in `risks.json`) | none | Unresolved owner decision: the owner names who is accountable for requirements normalization and traceability |
+| ORG-R02 | yes in this register until now | `organization-owner` in `risks.json` | Resolved from the existing record; this register updated |
+| ORG-R03, R08 | no (role "Project owners") | role `project-owner`, holder not recorded | Role only; holder is an unresolved owner decision |
+| ORG-R04 | no (role "Repository admins") | role `repository-admin`, holder not recorded | Role only; holder is an unresolved owner decision |
+| ORG-R05 | no | role `architecture-security`, holder not recorded | Role only |
+| ORG-R06, R10 | no | `organization-owner` | Confirmed role and holder |
+| ORG-R07 | no | role `security-ai-owner`, holder not recorded | Role only |
+| ORG-R09 | no | role `operations-data-owner`, holder not recorded | Role only |
+| DEP-SHARED-ASSETS, DEP-CI-ARTIFACTS, DEP-CONFIG-ASAA-SYNC | owner field empty | none | Unresolved owner decision |
+| Other dependencies (DEP-POLICY-GATE, DEP-IDENTITY, DEP-EVENTS, DEP-SERVICE-MANIFEST, DEP-AI-GATEWAY, DEP-JARVIS-TEMPLATES, DEP-GOVERNANCE-REPORT) | no | roles from `dependencies.json` | Roles only; holders not recorded |
+| ADR-ORG-001, DEC-ORG-002 to DEC-ORG-007 | no owner or approver column | none | The decision register records status but no decision owner or approver; naming them is an unresolved owner decision. DEC-ORG-002 to DEC-ORG-006 appear in `organization.json` with an approved-direction or required-policy status and no named approver |
+
+Owner action: name the holders of `project-owner`, `repository-admin`, `architecture-security`, `security-ai-owner` and `operations-data-owner`, the owner of ORG-R01, the owners of the three unowned dependencies, and decision owners/approvers. Until then ORG-D07 stays Partial.

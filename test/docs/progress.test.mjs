@@ -1,7 +1,7 @@
 // Tests for the requirement-based progress model. All fixtures are TEMPORARY / TEST DATA.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { computeProgress, creditFor, parseEvidence, renderMarkdown, validateRegister } from '../../scripts/docs/progress.mjs';
+import { auditRegister, ciOnHead, computeProgress, creditFor, parseEvidence, refreshCi, renderMarkdown, validateRegister } from '../../scripts/docs/progress.mjs';
 import { applyGenerated } from '../../scripts/docs/generate-status.mjs';
 
 const base = () => ({
@@ -86,4 +86,60 @@ test('markdown shows previous estimate beside the recalculated value and applies
   const file = applyGenerated(null, { name: 'progress-model', title: 'Project Status', intro: 'x' }, md);
   assert.match(file, /BEGIN GENERATED:progress-model/);
   assert.match(file, /END GENERATED:progress-model/);
+});
+
+// ORG-I02 / ORG-I03: CI evidence is tied to a workflow run id and the head SHA of new.
+const FULL = 'a'.repeat(40);
+const OTHER = 'b'.repeat(40);
+
+test('refreshCi keeps the newest completed run per workflow, with run id and full SHA, even for same-day runs', () => {
+  const projects = [{ name: 'A', repository: { slug: 'o/A' } }];
+  const runs = [
+    { databaseId: 3, workflowName: 'CI', conclusion: 'success', headSha: FULL, createdAt: '2026-01-01T12:00:00Z' },
+    { databaseId: 2, workflowName: 'CI', conclusion: 'cancelled', headSha: OTHER, createdAt: '2026-01-01T11:00:00Z' },
+    { databaseId: 1, workflowName: 'CI', conclusion: 'failure', headSha: OTHER, createdAt: '2026-01-01T09:00:00Z' },
+  ];
+  const out = refreshCi(base(), projects, { runList: () => runs, headOf: () => FULL, now: () => '2026-01-02T00:00:00Z' });
+  assert.deepEqual(out.ciSnapshot.A.CI, { conclusion: 'success', sha: 'aaaaaaa', date: '2026-01-01', runId: 3, headSha: FULL });
+  assert.deepEqual(out.ciHeads.A, { sha: FULL, checkedAt: '2026-01-02T00:00:00Z' });
+  assert.equal(ciOnHead(out, 'A', out.ciSnapshot.A.CI), 'yes');
+  assert.match(ciOnHead({ ciHeads: { A: { sha: OTHER } } }, 'A', out.ciSnapshot.A.CI), /^no \(head/);
+});
+
+test('auditRegister rejects duplicate ids, promoted states, missing run ids and CI evidence for files absent from the tested commit', async () => {
+  const { mkWorkspace, writeFiles, gitInit } = await import('./helpers.mjs');
+  const { execFileSync } = await import('node:child_process');
+  const { join } = await import('node:path');
+  const ws = mkWorkspace();
+  try {
+    const repo = join(ws.dir, 'A');
+    writeFiles(repo, { 'a.ts': 'x', 'a.test.ts': 'y' });
+    gitInit(repo);
+    const sha = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: repo, encoding: 'utf8' }).trim();
+    const projects = [{ name: 'A', repository: { slug: 'o/A', localDir: 'A' } }];
+    const good = () => ({
+      ...base(), ciHeads: { A: { sha } },
+      ciSnapshot: { A: { CI: { conclusion: 'success', sha: sha.slice(0, 7), date: '2026-01-01', runId: 7, headSha: sha } } },
+      requirements: [req({ id: 'A-1', state: 'tested', evidence: ['file:A:a.ts', 'test:A:a.test.ts', 'ci:A:CI'] })],
+    });
+    assert.deepEqual(auditRegister(good(), projects, ws.dir).problems, []);
+
+    const dup = good(); dup.requirements.push({ ...dup.requirements[0] });
+    assert.match(auditRegister(dup, projects, ws.dir).problems.join('\n'), /duplicate id A-1/);
+
+    const promoted = good(); promoted.ciSnapshot.A.CI.conclusion = 'failure';
+    assert.match(auditRegister(promoted, projects, ws.dir).problems.join('\n'), /declared tested but evidence supports only implemented-untested/);
+
+    const noRun = good(); delete noRun.ciSnapshot.A.CI.runId;
+    assert.match(auditRegister(noRun, projects, ws.dir).problems.join('\n'), /run id not recorded/);
+
+    const absent = good(); absent.requirements[0].evidence.push('test:A:later.test.ts');
+    assert.match(auditRegister(absent, projects, ws.dir).problems.join('\n'), /later.test.ts is not in commit/);
+
+    const foreign = good(); foreign.ciSnapshot.A.CI.headSha = OTHER; foreign.ciSnapshot.A.CI.sha = 'bbbbbbb';
+    assert.match(auditRegister(foreign, projects, ws.dir).problems.join('\n'), /is not on origin\/new/);
+
+    const badDim = good(); badDim.requirements[0].dimension = 'x';
+    assert.match(auditRegister(badDim, projects, ws.dir).problems.join('\n'), /invalid dimension/);
+  } finally { ws.cleanup(); }
 });

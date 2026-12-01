@@ -62,7 +62,7 @@ export function applyGenerated(existing, section, body) {
   return replaceSection(existing ?? '', section.name, body, preamble);
 }
 
-function runGovernance(root, workspace, args) {
+export function runGovernance(root, workspace, args) {
   const opts = {
     cwd: root, encoding: 'utf8', maxBuffer: 128 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'],
     env: { ...process.env, ASAA_WORKSPACE_ROOT: workspace },

@@ -61,7 +61,7 @@ Epics 3–6 are a broad capability register and must not be treated as confirmed
 
 ## Architecture notes
 
-Historical context described a web UI/API and PostgreSQL-backed data/migration direction, including React/Vite and FastAPI/SQLAlchemy. This is not verified current architecture. Inspect the current repository, active branch, manifests, API, schemas, migrations, tests, and deployment configuration before treating the stack as current.
+Verified 2026-12-01 against `ASAA1229/ASAA` `origin/new` at `5b934f1`: a React 18 / Vite web client (`package.json`), a Python FastAPI API with SQLAlchemy and Alembic in `apps/ap-api` (`pyproject.toml`), SQLite locally and PostgreSQL 16 in production mode. The earlier Node.js/Express description is not supported by any file on `new`. Detail: [ASAA architecture](../../projects/ASAA/ARCHITECTURE.md).
 
 ## Reported progress and remaining work
 

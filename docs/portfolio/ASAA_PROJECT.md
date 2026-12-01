@@ -15,7 +15,7 @@ Organization owner/administrators, managers, project/product owners, technical l
 
 ## Architecture notes
 
-Historical repository context described a web UI/API and PostgreSQL-backed data/migration direction, including React/Vite and FastAPI/SQLAlchemy. Treat this as repository-described historical context, not a verified current architecture. Re-inspect the current branch and code before making implementation claims.
+Verified 2026-12-01 against `ASAA1229/ASAA` `origin/new` at `5b934f1`: a React 18 / Vite web client (`package.json`), a Python FastAPI API with SQLAlchemy and Alembic in `apps/ap-api` (`pyproject.toml`), SQLite locally and PostgreSQL 16 in production mode. The earlier Node.js/Express description is not supported by any file on `new`. Detail: [ASAA architecture](../../projects/ASAA/ARCHITECTURE.md).
 
 ## Epic register (12 epics)
 

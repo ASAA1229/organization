@@ -49,7 +49,7 @@ Assist the owner with voice interaction, software development, desktop workflows
 
 ## Existing work and evidence cautions
 
-Prior context reports substantial existing implementation and merged work related to DAG/CI, including PRs #61 and #65. This is not evidence that physical voice wake-up, Android workflows, all automation scenarios, user acceptance, or production operations are complete.
+Merged pull requests 61 and 65 (2026-11-14, DAG and CI hardening) are on JARVIS `origin/new`. They are not evidence that physical voice wake-up, Android workflows, all automation scenarios, user acceptance, or production operations are complete; see the [JARVIS profile](../../projects/JARVIS/README.md).
 
 Jenkins/Nexus were previously noted as disabled or inactive. Re-enable only after credentials, infrastructure, security review, tests, rollback, and explicit approval are available.
 
