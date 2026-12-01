@@ -8,9 +8,9 @@
       "evidence": [{ "project": "configuration", "path": "checks/check-all.mjs" }], "fallback": null, "failureImpact": "unapproved dependencies or data-locality violations reach project branches"
     },
     {
-      "id": "DEP-IDENTITY", "contractIds": ["oidc-issuer"], "provider": "configuration", "consumers": ["asaa", "jarvis", "portfolio"],
+      "id": "DEP-IDENTITY", "contractIds": ["oidc-issuer"], "provider": "configuration", "consumers": ["asaa", "jarvis", "portfolio", "templates"],
       "contract": "OIDC issuer http://127.0.0.1:8280/realms/asaa (identity/realm/asaa-realm.json)", "owner": "architecture-security", "status": "active-in-code",
-      "evidence": [{ "project": "configuration", "path": "identity/realm/asaa-realm.json" }, { "project": "asaa", "path": "apps/ap-api/src/asaa_identity/keycloak.py" }, { "project": "jarvis", "path": "src/identity/ssoOidc.ts" }, { "project": "portfolio", "path": "src/lib/oidc.ts" }], "fallback": null, "failureImpact": "single sign-on unavailable across products"
+      "evidence": [{ "project": "configuration", "path": "identity/realm/asaa-realm.json" }, { "project": "asaa", "path": "apps/ap-api/src/asaa_identity/keycloak.py" }, { "project": "jarvis", "path": "src/identity/ssoOidc.ts" }, { "project": "portfolio", "path": "src/lib/oidc.ts" }, { "project": "templates", "path": "apps/api/src/modules/auth/oidc.ts" }], "fallback": "Templates local sign-in (OIDC is optional there)", "failureImpact": "single sign-on unavailable across products"
     },
     {
       "id": "DEP-EVENTS", "contractIds": ["event-envelope.v1"], "provider": "asaa", "consumers": ["jarvis", "templates", "portfolio"],
@@ -31,6 +31,11 @@
       "id": "DEP-JARVIS-TEMPLATES", "contractIds": ["ai-gateway.v1"], "provider": "jarvis", "consumers": ["templates"],
       "contract": "JARVIS mini-features (summarize, classify, review-assist) through a disabled-by-default client: GET /v1/health, POST /v1/chat/completions with the site key (JARVIS_FEATURES_ENABLED=false by default)", "owner": "security-ai-owner", "status": "active-in-code",
       "evidence": [{ "project": "templates", "path": "apps/api/src/integrations/jarvis.ts" }], "fallback": "Templates works without JARVIS", "failureImpact": "AI-assisted template features unavailable"
+    },
+    {
+      "id": "DEP-CONFIG-ASAA-SYNC", "contractIds": [], "provider": "asaa", "consumers": ["configuration"],
+      "contract": "Read-only employee and department sync. Configuration platform/server/asaa-client.mjs calls ASAA /api/v1/employees and /api/v1/departments, which ASAA on new does not serve; Configuration open PR #39 repoints it to ASAA GET /api/v1/hr/employees, /api/v1/hr/employees/{id}/employment-records and /api/v1/administration/units (permissions hr:employee:read and organization:structure:read). Status planned until PR #39 is merged: no contract is registered and no live run exists", "owner": null, "status": "planned",
+      "evidence": [{ "project": "configuration", "path": "platform/server/asaa-client.mjs" }, { "project": "configuration", "path": "platform/server/services/asaa-sync.mjs" }, { "project": "asaa", "path": "apps/ap-api/src/asaa_people/api.py" }, { "project": "asaa", "path": "apps/ap-api/src/asaa_governance/administration.py" }], "fallback": "Configuration sync stays disabled without ASAA_API_BASE_URL and ASAA_SERVICE_TOKEN", "failureImpact": "employee and department records are not synchronized into the Configuration endpoint platform"
     },
     {
       "id": "DEP-SHARED-ASSETS", "contractIds": [], "provider": "organization", "consumers": ["portfolio", "templates"],

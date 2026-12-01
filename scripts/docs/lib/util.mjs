@@ -1,7 +1,7 @@
 // Shared helpers for the documentation tooling. Node standard library only.
 import { execFileSync } from 'node:child_process';
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
-import { dirname, join, relative, resolve, sep } from 'node:path';
+import { existsSync, readdirSync, readFileSync, realpathSync, statSync } from 'node:fs';
+import { basename, dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const DEFAULT_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
@@ -92,7 +92,13 @@ export function existsExact(path) {
       try { names = new Set(readdirSync(cur)); } catch { return false; }
       dirCache.set(cur, names);
     }
-    if (!names.has(parts[i])) return false;
+    if (!names.has(parts[i])) {
+      // A Windows 8.3 alias (RUNNER~1 for runneradmin) is the same directory under another name; a name that differs only by case is a real mismatch.
+      let real;
+      try { real = realpathSync.native(join(cur, parts[i])); } catch { return false; }
+      if (basename(real).toLowerCase() === parts[i].toLowerCase()) return false;
+      if (!/~[0-9]/.test(parts[i])) return false;
+    }
     cur = join(cur, parts[i]);
   }
   return existsSync(abs);

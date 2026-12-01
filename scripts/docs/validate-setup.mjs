@@ -16,7 +16,7 @@ import { pathToFileURL } from 'node:url';
 import { DEFAULT_ROOT, existsExact, findWorkspace, git, loadConfig, loadProjects, makeReporter, matchesAny, parseArgs, walk } from './lib/util.mjs';
 import { analyzeCommand, parseSetupBlocks } from './lib/setup-parse.mjs';
 
-const DENY = /\b(rm\s+-[a-z]*r|Remove-Item|sudo|git\s+push|npm\s+publish|mkfs|format-volume|Invoke-Expression|iex)\b|(curl|wget|iwr|Invoke-WebRequest)[^|]*\|\s*(ba)?sh|\|\s*iex/i;
+export const DENY = /\b(rm\s+(-[a-z]*r[a-z]*|--recursive)|Remove-Item|sudo|git\s+push|npm\s+publish|mkfs|format-volume|Invoke-Expression|iex)\b|(curl|wget|iwr|Invoke-WebRequest)[^|]*\|\s*(ba)?sh|\|\s*iex/i;
 
 export function resolveRepo(name, projects, workspace) {
   const key = String(name).toLowerCase().replace(/^.*\//, '').replace(/\.git$/, '');

@@ -32,7 +32,7 @@ async function run(files, { critical = true, git = false, ws } = {}) {
   try { return await validate(w.dir, { only: ['links'] }); } finally { if (!ws) w.cleanup(); }
 }
 
-test('internal links, anchors and images are checked; broken links in non-critical files warn', async () => {
+test('internal links, anchors and images are checked; broken internal links fail the run in every file (ORG-D05)', async () => {
   const r = await run({
     'docs/a.md': '# A\n\n## Real Heading\n\n[ok](b.md) [bad](missing.md) [anchor ok](b.md#target-heading) [anchor bad](b.md#nope) [self](#real-heading) [selfbad](#nope-self)\n\n![pic](img/x.png) ![alt-less]()\n',
     'docs/b.md': '# B\n\n## Target Heading\n',
@@ -40,11 +40,11 @@ test('internal links, anchors and images are checked; broken links in non-critic
   assert.strictEqual(rules(r, 'link-broken').length, 1);
   assert.strictEqual(rules(r, 'anchor-broken').length, 2);
   assert.strictEqual(rules(r, 'image-missing').length, 1);
-  assert.ok(r.findings.every((f) => f.severity !== 'error'));
-  assert.strictEqual(r.counts.error, 0);
+  assert.ok(r.findings.filter((f) => ['link-broken', 'anchor-broken', 'image-missing'].includes(f.rule)).every((f) => f.severity === 'error'));
+  assert.strictEqual(r.counts.error, 4);
 });
 
-test('broken links in README, onboarding and project profiles are errors', async () => {
+test('broken links are errors in README, onboarding, project profiles and other documents', async () => {
   const r = await run({
     'README.md': '# R\n\n[gone](nope.md)\n',
     'onboarding/GUIDE.md': '# G\n\n[gone](nope.md#x)\n',
@@ -52,8 +52,7 @@ test('broken links in README, onboarding and project profiles are errors', async
     'docs/other.md': '# O\n\n[gone](nope.md)\n',
   });
   const errors = r.findings.filter((f) => f.severity === 'error').map((f) => f.file).sort();
-  assert.deepStrictEqual(errors, ['README.md', 'onboarding/GUIDE.md', 'projects/ASAA/README.md']);
-  assert.strictEqual(r.findings.find((f) => f.file === 'docs/other.md').severity, 'warn');
+  assert.deepStrictEqual(errors, ['README.md', 'docs/other.md', 'onboarding/GUIDE.md', 'projects/ASAA/README.md']);
 });
 
 test('anchors are case-exact on file names and tolerate encoded paths', async () => {
@@ -101,5 +100,29 @@ test('cross-repo references: skipped without a sibling clone, verified against o
     assert.strictEqual(rules(full, 'cross-repo-skipped').length, 0);
     assert.strictEqual(rules(full, 'cross-repo-broken').length, 2);
     assert.ok(rules(full, 'cross-repo-broken').every((f) => f.severity === 'error')); // README is critical
+  } finally { ws.cleanup(); }
+});
+
+// ORG-D05 / ORG-T02: the GitHub Windows runner's temp directory uses an 8.3 alias (C:\Users\RUNNER~1\...). Existence checks must accept it
+// and still reject a name that differs only by case.
+test('existsExact accepts 8.3 aliases and rejects case mismatches', async () => {
+  const { existsExact, clearExistsCache } = await import('../../scripts/docs/lib/util.mjs');
+  const { mkdirSync, writeFileSync } = await import('node:fs');
+  const { execFileSync } = await import('node:child_process');
+  const ws = mkWorkspace();
+  try {
+    mkdirSync(join(ws.dir, 'Docs'), { recursive: true });
+    writeFileSync(join(ws.dir, 'Docs', 'Real File.md'), '# x\n');
+    clearExistsCache();
+    assert.ok(existsExact(join(ws.dir, 'Docs', 'Real File.md')));
+    assert.ok(!existsExact(join(ws.dir, 'docs', 'Real File.md')));
+    assert.ok(!existsExact(join(ws.dir, 'Docs', 'real file.md')));
+    if (process.platform === 'win32') {
+      const short = execFileSync('powershell', ['-NoProfile', '-Command', `(New-Object -ComObject Scripting.FileSystemObject).GetFolder('${ws.dir}').ShortPath`], { encoding: 'utf8' }).trim();
+      clearExistsCache();
+      if (short.toLowerCase() === ws.dir.toLowerCase()) return; // 8.3 names are disabled on this volume
+      assert.ok(existsExact(join(short, 'Docs', 'Real File.md')), `short path ${short}`);
+      assert.ok(!existsExact(join(short, 'docs', 'Real File.md')));
+    }
   } finally { ws.cleanup(); }
 });

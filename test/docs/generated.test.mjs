@@ -83,3 +83,20 @@ test('changelog: generated from git history of Markdown paths with a version sta
     check();
   } finally { ws.cleanup(); }
 });
+
+// ORG-D05/ORG-T02: `governance.mjs report` exits 1 when a gate is not passing but still prints the JSON body.
+test('runGovernance accepts exit 1 with a JSON body and rejects exit 1 without one', async () => {
+  const { runGovernance } = await import('../../scripts/docs/generate-status.mjs');
+  const { mkdirSync, writeFileSync } = await import('node:fs');
+  const { join } = await import('node:path');
+  const { mkWorkspace } = await import('./helpers.mjs');
+  const ws = mkWorkspace();
+  try {
+    mkdirSync(join(ws.dir, 'scripts'), { recursive: true });
+    const script = join(ws.dir, 'scripts', 'governance.mjs');
+    writeFileSync(script, 'console.log(JSON.stringify({ schema: "stub", checkpoints: [] })); process.exit(1);\n');
+    assert.deepEqual(runGovernance(ws.dir, ws.dir, ['report']), { schema: 'stub', checkpoints: [] });
+    writeFileSync(script, 'console.error("boom"); process.exit(1);\n');
+    assert.throws(() => runGovernance(ws.dir, ws.dir, ['report']));
+  } finally { ws.cleanup(); }
+});

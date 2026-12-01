@@ -10,6 +10,9 @@
 //   --check       exit 1 when that section is stale (or the register has errors)
 //   --verify      confirm every file/test evidence path exists on the repository's origin/new (needs sibling clones)
 //   --refresh-ci  re-read the latest completed CI run per workflow on `new` with `gh run list` and store it in the register
+//                 together with the workflow run id, the full head SHA of the run and the head SHA of `new` at refresh time
+//   --verify      also audits the register: unique ids, valid dimensions and states, evidence paths on origin/new, CI runs
+//                 that belong to a commit of origin/new and contain the evidence files, no state promoted beyond its evidence
 //
 // Evidence strings:  pr:<Repo>#<n>   file:<Repo>:<path>   test:<Repo>:<path>   ci:<Repo>:<workflow>   local:<Repo>:<note>
 //                    acceptance:<Repo>:<note>   commit:<Repo>:<sha>
@@ -117,6 +120,13 @@ export function computeProgress(register) {
 const cell = (v) => (v === null || v === undefined ? 'n/a' : `${v}%`);
 const row = (cells) => `| ${cells.join(' | ')} |`;
 
+// 'yes' when the run is on the head of new recorded by the snapshot, 'no (head <sha7>)' when new advanced, else 'not recorded'.
+export function ciOnHead(register, repo, run) {
+  const head = register.ciHeads?.[repo]?.sha;
+  if (!head || !run.headSha) return 'not recorded';
+  return head === run.headSha ? 'yes' : `no (head \`${head.slice(0, 7)}\`)`;
+}
+
 export function renderMarkdown(register, result) {
   const w = register.dimensionWeights;
   const wsum = DIMENSIONS.reduce((s, d) => s + w[d], 0);
@@ -149,8 +159,8 @@ export function renderMarkdown(register, result) {
   for (const r of result.repositories) for (const q of r.open.slice(0, 5)) out.push(row([r.repo, `${q.id} ${q.title}`, DIMENSION_LABEL[q.dimension], q.state === 'partial' ? `partial (${Math.round(q.fraction * 100)}%)` : q.state, q.weight]));
   out.push('');
   out.push('## CI evidence used', '');
-  out.push(row(['Repository', 'Workflow', 'Conclusion', 'Commit', 'Run date']), row(Array(5).fill('---')));
-  for (const [repo, flows] of Object.entries(register.ciSnapshot ?? {})) for (const [name, run] of Object.entries(flows)) out.push(row([repo, name, run.conclusion, `\`${run.sha}\``, run.date]));
+  out.push(row(['Repository', 'Workflow', 'Conclusion', 'Commit', 'Run id', 'Run date', 'On head of `new`']), row(Array(7).fill('---')));
+  for (const [repo, flows] of Object.entries(register.ciSnapshot ?? {})) for (const [name, run] of Object.entries(flows)) out.push(row([repo, name, run.conclusion, `\`${run.sha}\``, run.runId ?? 'not recorded', run.date, ciOnHead(register, repo, run)]));
   out.push('');
   if (result.warnings.length) {
     out.push('## Evidence gates applied', '');
@@ -180,22 +190,75 @@ export function verifyEvidence(register, projects, workspace, root) {
   return problems;
 }
 
-export function refreshCi(register, projects) {
+const ghJson = (args) => JSON.parse(execFileSync('gh', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }));
+
+// runList, headOf and now are injectable for tests.
+// Audits the register against the sibling clones. Returns { problems, notes }; problems fail --verify.
+const FULL_SHA = /^[0-9a-f]{40}$/;
+export function auditRegister(register, projects, workspace) {
+  const problems = [];
+  const notes = [];
+  const dirOf = (name) => { const p = projects.find((x) => x.repository.localDir.toLowerCase() === name.toLowerCase() || x.name.toLowerCase() === name.toLowerCase()); return p ? repoDirOf(p, workspace) : null; };
+  const seen = new Set();
+  for (const r of register.requirements) {
+    if (seen.has(r.id)) problems.push(`duplicate id ${r.id}`);
+    seen.add(r.id);
+    if (!DIMENSIONS.includes(r.dimension)) problems.push(`${r.id}: invalid dimension "${r.dimension}"`);
+    if (!STATES.includes(r.state)) problems.push(`${r.id}: invalid state "${r.state}"`);
+    // No state may be promoted beyond its evidence: the credited state must equal the declared state.
+    const credited = creditFor(r, register);
+    if (credited.state !== r.state) problems.push(`${r.id}: declared ${r.state} but evidence supports only ${credited.state}`);
+  }
+  for (const [repo, flows] of Object.entries(register.ciSnapshot ?? {})) {
+    const head = register.ciHeads?.[repo]?.sha;
+    if (!FULL_SHA.test(head ?? '')) problems.push(`${repo}: ciHeads has no 40-character head SHA of new; run --refresh-ci`);
+    const dir = dirOf(repo);
+    for (const [name, run] of Object.entries(flows)) {
+      const where = `${repo} / ${name}`;
+      if (!Number.isInteger(run.runId)) problems.push(`${where}: workflow run id not recorded; run --refresh-ci`);
+      if (!FULL_SHA.test(run.headSha ?? '') || !run.headSha.startsWith(run.sha)) problems.push(`${where}: head SHA of the run is missing or does not match ${run.sha}`);
+      if (!dir || !FULL_SHA.test(run.headSha ?? '')) { notes.push(`${where}: not checked against a clone`); continue; }
+      if (git(dir, ['merge-base', '--is-ancestor', run.headSha, 'origin/new']) === null) problems.push(`${where}: run commit ${run.sha} is not on origin/new`);
+    }
+    const now = dir && git(dir, ['rev-parse', 'origin/new'])?.trim();
+    if (now && FULL_SHA.test(head ?? '') && now !== head) notes.push(`${repo}: origin/new is at ${now.slice(0, 7)}; the snapshot recorded ${head.slice(0, 7)}`);
+  }
+  // CI evidence belongs to the commit it is cited for: the workflow has a run and the cited files exist in the commit that run tested.
+  for (const r of register.requirements) {
+    const evs = (r.evidence ?? []).map(parseEvidence).filter(Boolean);
+    for (const ci of evs.filter((e) => e.type === 'ci')) {
+      const run = register.ciSnapshot?.[ci.repo]?.[ci.ref];
+      if (!run) { problems.push(`${r.id}: ci evidence ${ci.repo}/${ci.ref} has no run in the snapshot`); continue; }
+      const dir = dirOf(ci.repo);
+      if (!dir || !FULL_SHA.test(run.headSha ?? '')) continue;
+      for (const f of evs.filter((e) => ['file', 'test'].includes(e.type) && e.repo === ci.repo)) {
+        if (git(dir, ['cat-file', '-e', `${run.headSha}:${f.ref}`]) === null) problems.push(`${r.id}: ${f.ref} is not in commit ${run.sha}, which run ${run.runId} tested`);
+      }
+    }
+  }
+  return { problems, notes };
+}
+
+export function refreshCi(register, projects, { runList = (slug) => ghJson(['run', 'list', '-R', slug, '--branch', 'new', '--limit', '60', '--json', 'databaseId,workflowName,conclusion,headSha,createdAt']), headOf = (slug) => ghJson(['api', `repos/${slug}/branches/new`]).commit.sha, now = () => new Date().toISOString() } = {}) {
   const snap = {};
+  const heads = {};
   for (const p of projects) {
     const name = p.name;
     let runs;
+    let head;
     try {
-      runs = JSON.parse(execFileSync('gh', ['run', 'list', '-R', p.repository.slug, '--branch', 'new', '--limit', '60', '--json', 'workflowName,conclusion,headSha,createdAt'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }));
+      runs = runList(p.repository.slug);
+      head = headOf(p.repository.slug);
     } catch { continue; }
     const latest = {};
+    const created = {};
     for (const r of runs) {
       if (!r.conclusion || r.conclusion === 'cancelled' || r.conclusion === 'skipped') continue;
-      if (!latest[r.workflowName] || r.createdAt > latest[r.workflowName].date) latest[r.workflowName] = { conclusion: r.conclusion, sha: r.headSha.slice(0, 7), date: r.createdAt.slice(0, 10) };
+      if (!latest[r.workflowName] || r.createdAt > created[r.workflowName]) { created[r.workflowName] = r.createdAt; latest[r.workflowName] = { conclusion: r.conclusion, sha: r.headSha.slice(0, 7), date: r.createdAt.slice(0, 10), runId: r.databaseId, headSha: r.headSha }; }
     }
-    if (Object.keys(latest).length) snap[name] = latest;
+    if (Object.keys(latest).length) { snap[name] = latest; heads[name] = { sha: head, checkedAt: now() }; }
   }
-  return { ...register, ciSnapshot: { ...register.ciSnapshot, ...snap } };
+  return { ...register, ciHeads: { ...register.ciHeads, ...heads }, ciSnapshot: { ...register.ciSnapshot, ...snap } };
 }
 
 export const SECTION = 'progress-model';
@@ -219,8 +282,12 @@ async function main() {
   if (flags.has('verify')) {
     const problems = verifyEvidence(register, projects, workspace, root);
     for (const p of problems) console.error(`evidence problem: ${p}`);
+    const audit = auditRegister(register, projects, workspace);
+    for (const p of audit.problems) console.error(`audit problem: ${p}`);
+    for (const n of audit.notes) console.log(`audit note: ${n}`);
+    problems.push(...audit.problems);
     if (problems.length) process.exitCode = 1;
-    else console.log('all file/test evidence paths exist on origin/new');
+    else console.log(`all ${register.requirements.length} requirements valid: ids unique, dimensions and states valid, evidence paths exist on origin/new, CI runs belong to origin/new commits, no state promoted beyond its evidence`);
   }
   if (errors.length) { process.exitCode = 1; return; }
   const result = computeProgress(register);

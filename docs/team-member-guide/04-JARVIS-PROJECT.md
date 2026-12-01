@@ -64,7 +64,7 @@ There is substantial prior work. Contributors must inspect and extend the existi
 
 ## Existing work and evidence cautions
 
-Prior context reports substantial implementation and merged work related to DAG/CI, including PRs #61 and #65. This is a lead for repository inspection, not proof of present completeness. Physical wake-word operation, both Android devices, all automation scenarios, UAT, and production operations must be verified separately.
+Merged pull requests 61 and 65 (2026-11-14, DAG and CI hardening) are on JARVIS `origin/new`. They are not proof of present completeness. Physical wake-word operation, both Android devices, all automation scenarios, UAT, and production operations must be verified separately; see the [JARVIS profile](../../projects/JARVIS/README.md).
 
 Jenkins/Nexus were previously noted as disabled or inactive. Do not activate them until credentials, infrastructure, security review, tests, rollback, and explicit approval are available.
 

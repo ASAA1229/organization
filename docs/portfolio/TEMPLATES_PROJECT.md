@@ -9,7 +9,7 @@ Reduce delivery time and improve consistency by discovering, configuring, creati
 
 ## Current technology direction
 
-React + Vite + TypeScript/JavaScript; Node.js + Express; PostgreSQL + Prisma; Tailwind CSS + shadcn/ui. Modular monolith is the current architecture direction. Verify actual package versions and deployed topology from the repository before treating this as an implementation fact.
+Verified 2026-12-01 against `ASAA1229/Templates` `origin/new` at `a770600`: React 19, Vite 7, Tailwind CSS 4 and shadcn/ui (Radix) in `apps/web`; Express 5 with Prisma 6 and PostgreSQL in `apps/api`; shared contracts in `packages/contracts`; a modular monolith (`docs/ARCHITECTURE.md` in that repository). Profile: [Templates](../../projects/Templates/README.md).
 
 ## Scope areas
 
