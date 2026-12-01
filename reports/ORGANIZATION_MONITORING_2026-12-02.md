@@ -113,3 +113,20 @@ This monitoring report is intended to be committed on the `new` branch. The curr
 ## Next monitoring protocol
 
 For each cycle, inspect repository inventory, branch refs, open issues/PRs, latest commits, workflow runs and failures, epic/status registers, documentation freshness, pending development/testing/DevOps/release gates. Update percentages only when the scoring evidence changes; record the formula, branch/SHA, workflow run IDs and confidence. Do not claim continuous background monitoring: this report is a point-in-time inspection, and a new check is required to refresh it.
+
+## Documentation update execution — 2026-12-02
+
+The report is now committed on `organization:new`. Documentation-only commits were made on the six repositories; no implementation files were changed.
+
+| Repository | Latest documentation commit on `new` | Updated documentation groups |
+|---|---|---|
+| ASAA | `b536d79914546e8e78e5e4ad977f0b6861a80199` | README, project status, epic status/register, pending work, release readiness |
+| JARVIS | `597ea7237c0602b52ba9fe6bbca693183e2d4884` | README, project status, epic status/register, pending work, release readiness |
+| Portfolio | `063ae42d4ab34f2ca13a9d7f8a5b85cbc5a9ad66` | README, project status, epic status/register, pending work, release readiness |
+| Templates | `32177eb19287fe74abfd2a80c59288639325eeb0` | README, project status, epic status/register, pending work |
+| Configuration | `1c752658e9ae76c7bdf7578ce4576ed30d5ea1c3` | README, project status, epic status/register, new pending-work register |
+| organization | `b71a79934e358c4c7e0ef4ac1d7bdd53a02f9651` | Organization README/status, portfolio, audit, onboarding, index, overview, functionalities, project profiles, project status and epic references |
+
+The documentation refresh updated the authoritative status, epic, pending-work, release-readiness and repository entry-point documents. The repositories contain many additional static specifications, historical reports, walkthroughs, sample/template READMEs and reference documents. Those were not bulk-rewritten: doing so without file-specific evidence would risk changing valid technical instructions or falsifying historical records. Their inventory was inspected; only documents whose current status or project summary needed reconciliation were changed.
+
+The monitoring report itself was created in commit `48bfb8605427fdc5629e8ab3a46ec2ee918d698a`; subsequent organization documentation updates culminated in `b71a79934e358c4c7e0ef4ac1d7bdd53a02f9651`. All changes remain on the designated `new` branches. No PR promotion to `dev` or `main` was attempted.
