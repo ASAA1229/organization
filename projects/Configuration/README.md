@@ -1,6 +1,6 @@
 # Configuration — Profile
 
-Evidence base: `ASAA1229/Configuration` `origin/new` at `bfaa1b1` (2026-11-30). Anything not cited here is Pending.
+Evidence base: `ASAA1229/Configuration` `origin/new` at `f5612e7` (2026-11-30). Anything not cited here is Pending.
 
 ## Purpose
 
@@ -16,22 +16,33 @@ Configuration is becoming the enterprise endpoint-management platform for ASAA: 
 | Local Keycloak identity (loopback Compose, realm, user scripts, TOTP policy and required action) | Implemented foundation; production acceptance unverified | `identity/docker-compose.yml`, `identity/realm/asaa-realm.json` (otpPolicyType totp, 6 digits, 30 s, CONFIGURE_TOTP), `identity/scripts/` |
 | Core domain libraries: policy engine, app catalog, packages, rollout, audit | Merged to `new` (PR 21, `d10a881`); acceptance unverified | `platform/core/*.mjs`, `platform/test/core/` |
 | Windows endpoint agent service (inventory, compliance checks, app policy, device-key request signing, tamper detection, update, IPC) | Merged to `new` (PR 22, `bfaa1b1`); end-to-end device acceptance unverified | `agent/windows/src/CfgAgent/`, `agent/windows/tests/` |
-| Backend service API | In progress on branch `feature/cfg-backend` (`a9b7233`), not on `new` | branch head only |
-| Web admin and company app portal | In progress on branch `feature/cfg-web` (`089ead0`), not on `new` | branch head only |
-| Identity DevOps | Branch `feature/cfg-identity-devops` at `bfaa1b1` (same commit as `new` at last fetch) | branch head only |
-| Employee onboarding with Google Authenticator enrolment end to end | Pending | no merged evidence |
-| Device enrolment and management console | Pending | no merged evidence |
+| Backend service API (`platform/server`, Node standard library, SQLite, hash-chained audit, signed device requests) | Merged to `new` (PRs 23, 26, 27); local tests only; production acceptance unverified | `platform/server/`, `platform/contracts/openapi.v1.json`, `platform/test/server/` |
+| TOTP MFA, recovery and reset, employee onboard/offboard, idle-session expiry, package revocation | Merged to `new` (PR 27, `94e4725`); local tests only; real Keycloak and authenticator enrolment not exercised | `platform/server/`, `platform/test/server/` |
+| Web admin and company app portal (static, served by the backend) with MFA enrolment and recovery, onboarding and offboarding, session and package revoke | Merged to `new` (PRs 24, 28); browser and device acceptance unverified | `platform/web/admin`, `platform/web/portal`, `platform/test/web/` |
+| Endpoint architecture and machine-readable contract | Merged to `new` (PR 25) | `docs/ARCHITECTURE-endpoint.md`, `platform/contracts/architecture.v1.json` |
+| Identity DevOps (real Keycloak integration, startup and backup acceptance) | Pending: no merged evidence | none |
+| Employee onboarding with Google Authenticator enrolment against a live Keycloak, end to end | Pending: code and local tests exist, no live end-to-end evidence | none |
+| Windows enforcement (AppLocker/WDAC), real-device enrolment and performance, real code-signing certificate | NOT_YET_AVAILABLE (needs a test laptop and owner approval) | `docs/ARCHITECTURE-endpoint.md` |
 
 ## Modules
 
-`checks/` (policy gate), `policy/` (data-locality, install-import, approved-dependency, audit policies), `environments/`, `identity/` (Keycloak), `platform/core/` (domain libraries), `agent/windows/` (.NET service, `CfgAgent`), `docs/` (requirements, epics, status).
+`checks/` (policy gate), `policy/` (data-locality, install-import, approved-dependency, audit policies), `environments/`, `identity/` (Keycloak), `platform/core/` (domain libraries), `platform/server/` (backend), `platform/web/` (admin and portal), `platform/contracts/`, `api/`, `agent/windows/` (.NET service, `CfgAgent`), `docs/` (requirements, epics, status).
+
+## Status by dimension
+
+| Dimension | State |
+|---|---|
+| Development | Foundation, core libraries, Windows agent, backend, MFA lifecycle, web admin and portal merged to `new`; enforcement and live identity integration not built or not exercised |
+| Testing | Fresh-clone run on 2026-11-30: policy gate PASS, `checks/test` 30 of 30, `platform/test/core` 30 of 30, `platform/test/server` 91 of 91, `platform/test/web` 76 pass, 7 skipped, 0 fail; local only |
+| DevOps | `ASAA Organization Policy CI` succeeded on `f5612e7` (cancelled run on prior head `bcf2482`); no deployment pipeline |
+| Release | Not release-ready; owner acceptance not recorded |
 
 ## Exclusions and constraints
 
 - Public repository: no secrets, live `.env` files, exported realm secrets, user data or private infrastructure details.
 - External identity providers stay disabled until individually configured and approved (current data-locality policy); local login is the baseline.
 - Zero cost until the owner approves otherwise. Local-first; service binds on loopback.
-- Not a general application runtime. TOTP configuration does not imply identity is accepted for production use.
+- Not a general application runtime (the backend is the endpoint-platform API only). TOTP configuration does not imply identity is accepted for production use.
 - Dependency additions need an owner approval record; never refresh the approved snapshot silently.
 
 ## Source-of-truth docs in the repository

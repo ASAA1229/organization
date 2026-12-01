@@ -1,10 +1,19 @@
 # Portfolio — Profile
 
-Evidence base: `ASAA1229/Portfolio` `origin/new` at `8da0b90` (2026-11-27).
+Evidence base: `ASAA1229/Portfolio` `origin/new` at `c43783b` (2026-11-30).
 
 ## Purpose
 
 A multi-profile, cinematic portfolio website and owner-managed content platform for four profiles (Abhishek, Amulya, Anjini, Sai).
+
+## Status by dimension
+
+| Dimension | State |
+|---|---|
+| Development | Since the previous profile, merged to `new`: tested image upload validation and key helpers, JARVIS mock-server and admin CMS authorization/isolation tests, Person/ProfilePage JSON-LD and image dimensions, verified restore, health endpoint, structured logging, env check and Cloudflare config checks |
+| Testing | Repository tests only; fresh-clone result in [Developer Setup](../../onboarding/DEVELOPER_SETUP.md); hosted storage and real JARVIS gateway untested |
+| DevOps | `Portfolio CI and Artifact Integrity` succeeded on `c43783b`; Cloudflare deployment is dry-run only |
+| Release | Not release-ready; owner acceptance not recorded |
 
 ## Modules
 

@@ -1,10 +1,19 @@
 # Templates — Profile
 
-Evidence base: `ASAA1229/Templates` `origin/new` at `515e5ce` (2026-11-27).
+Evidence base: `ASAA1229/Templates` `origin/new` at `a770600` (2026-11-30).
 
 ## Purpose
 
 A private internal platform where ASAA staff discover, review, configure and generate reusable software-project templates and engineering assets.
+
+## Status by dimension
+
+| Dimension | State |
+|---|---|
+| Development | Since the previous profile, merged to `new`: portable root filesystem probe fix in the environment snapshot (PR 23); Environment Snapshot remains in development |
+| Testing | Repository tests only; fresh-clone result in [Developer Setup](../../onboarding/DEVELOPER_SETUP.md) |
+| DevOps | `CI` succeeded on `a770600`; no deployment |
+| Release | Not release-ready; owner acceptance not recorded |
 
 ## Modules
 

@@ -1,10 +1,19 @@
 # JARVIS — Profile
 
-Evidence base: `ASAA1229/JARVIS` `origin/new` at `634663c` (2026-11-30).
+Evidence base: `ASAA1229/JARVIS` `origin/new` at `682d32b` (2026-11-30).
 
 ## Purpose
 
 A local-first personal AI operating assistant: chat and agents, voice and HUD, guarded desktop automation, workflows, encrypted memory and learning, an Android companion and owner tooling. It is not an unrestricted remote-control tool.
+
+## Status by dimension
+
+| Dimension | State |
+|---|---|
+| Development | Since the previous profile, merged to `new`: Jenkins REST provider (disabled by default), free local artifact repository, fix for a test leaking `data/workflows.json` |
+| Testing | Repository test suite only; fresh-clone result in [Developer Setup](../../onboarding/DEVELOPER_SETUP.md); no physical device or voice acceptance |
+| DevOps | `JARVIS CI` succeeded on `682d32b`; live Jenkins and artifact integration not enabled |
+| Release | Not release-ready; owner acceptance not recorded |
 
 ## Modules
 
