@@ -38,12 +38,12 @@ All six repositories are public, unarchived, and have `main` as default branch. 
 
 | Repository | main | dev | new | fix | test |
 |---|---|---|---|---|---|
-| ASAA | 0775d5de | 0905e9e8 | 4551096a | 0ae8621e | 0ae8621e |
-| JARVIS | 9874151b | 35f2a195 | f5e26a6a | 09f33689 | 09f33689 |
-| Portfolio | ed497af8 | 907e6423 | fa020742 | 5aa4fa5e | 5aa4fa5e |
-| Templates | 07ec33bf | 088bfe3d | 1e3fafa7 | 45ece0e6 | 45ece0e6 |
-| Configuration | 8e90c01c | 2a00892d | dced340a | c6056aea | c6056aea |
-| organization | 29b81e52 | 7c612df3 | bbe28cd0 | ba45950e | ba45950e |
+| ASAA | 0775d5de | 0905e9e8 | b536d799 | 0ae8621e | 0ae8621e |
+| JARVIS | 9874151b | 35f2a195 | 597ea723 | 09f33689 | 09f33689 |
+| Portfolio | ed497af8 | 907e6423 | 063ae42d | 5aa4fa5e | 5aa4fa5e |
+| Templates | 07ec33bf | 088bfe3d | 32177eb1 | 45ece0e6 | 45ece0e6 |
+| Configuration | 8e90c01c | 2a00892d | 1c752658 | c6056aea | c6056aea |
+| organization | 29b81e52 | 7c612df3 | a206e05f | ba45950e | ba45950e |
 
 Branch existence does not prove synchronization, protection, required reviews, or promotion readiness. The required promotion path remains working branches → `new` → `dev` → `main`; do not skip stages. Owner controls promotion timing. This report made no branch changes.
 
@@ -108,7 +108,7 @@ Workflow evidence is exact-run and exact-SHA scoped. A green product workflow do
 
 ## Documentation-only execution record
 
-This monitoring report is intended to be committed on the `new` branch. The current update scope is authoritative monitoring/status and epic documentation plus repository entry-point links. Detailed technical reference documents should only be edited where their content is demonstrably stale; a blanket rewrite of every Markdown file would risk corrupting accurate specifications and historical records. No implementation files are authorized for modification.
+This monitoring report is committed on the `new` branch. The update scope covers authoritative monitoring/status and epic documentation plus repository entry-point links. Detailed technical reference documents should only be edited where their content is demonstrably stale; a blanket rewrite of every Markdown file would risk corrupting accurate specifications and historical records. No implementation files are authorized for modification.
 
 ## Next monitoring protocol
 
