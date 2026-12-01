@@ -760,3 +760,18 @@ You are encouraged to identify gaps, suggest improvements and ask questions. The
 **Document maintenance:** The organization owner or explicitly delegated documentation owner should update this handbook when projects, repositories, scope, policies, architecture, owners or status materially change. Update the Markdown and Word-compatible copies together. Record the change date and summarize significant changes in the repository decision/change history.
 
 > Note 2026-11-30: "four projects" in this handbook means the four product projects (ASAA, Portfolio, JARVIS, Templates). The ecosystem also includes the shared-foundation repositories Configuration and organization; see the [documentation index](../INDEX.md).
+
+## Current ecosystem status — 2026-12-02
+
+For current progress, exact GitHub Actions evidence, repository branch heads and remaining work, start with the [ASAA1229 Organization Monitoring Report](../../reports/ORGANIZATION_MONITORING_2026-12-02.md). The figures below are weighted epic/workstream progress estimates, not release approvals:
+
+| Repository | Current progress estimate | Current note |
+|---|---:|---|
+| ASAA | 47.9% | Main application CI passed; dev Organization gates failed; production acceptance remains open |
+| JARVIS | 65.0% | JARVIS CI passed on new; Organization gates failed; physical device acceptance remains open |
+| Portfolio | 55.6% | Product CI and artifact checks passed on new; Organization gates failed; hosted storage/owner acceptance remain open |
+| Templates | 73.3% | CI passed on new; live isolation, native Linux/AIX and operational acceptance remain open |
+| Configuration | 50.0% | Platform CI and Organization Policy CI failed at dependency approval; other platform jobs passed |
+| organization | 68.0% | Governance CI passed; project documentation reconciliation remains in progress |
+
+The equal-weight organization portfolio progress indicator is 60.0%. Jenkins is in use; paid Nexus remains intentionally paused and is not a blocker. The owner controls branch promotion timing. The required branch sequence is working branches → `new` → `dev` → `main`; do not skip stages. Always distinguish development, local testing, exact-SHA CI, integration, device testing, owner acceptance and release.
