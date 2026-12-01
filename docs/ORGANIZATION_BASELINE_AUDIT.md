@@ -183,3 +183,48 @@ The organization-wide repository audit confirms six public repositories with the
 The required promotion flow is working branches → `new`; only `new` → `dev`; only `dev` → `main`. Enforce source/target restrictions through GitHub policy checks where native rulesets cannot express them.
 
 Current branch-level CI exceptions: ASAA `dev` and `main` API quality/PostgreSQL integration failed; Templates `dev` CI failed; Portfolio `dev` verification/artifact-integrity failed; Configuration `new` organization-policy CI failed. ASAA, JARVIS, Templates and Portfolio had observed passing `new` workflows as recorded in the per-project repositories. The `organization` repository had no CI runs; JARVIS `dev`/`main` runs were not found. See the dated organization report for exact run references and remaining gaps.
+
+## 2026-12-02 live monitoring reconciliation
+
+This dated section supersedes earlier inventory and workflow observations where the current GitHub evidence below conflicts. Historical audit findings remain preserved as historical records.
+
+### Current inventory and branch heads
+
+All six repositories are public, unarchived and default to `main`. Each currently exposes `main`, `dev`, `new`, `fix` and `test`.
+
+| Repository | main | dev | new | fix / test |
+|---|---|---|---|---|
+| ASAA | 0775d5de | 0905e9e8 | 4551096a | 0ae8621e |
+| JARVIS | 9874151b | 35f2a195 | f5e26a6a | 09f33689 |
+| Portfolio | ed497af8 | 907e6423 | fa020742 | 5aa4fa5e |
+| Templates | 07ec33bf | 088bfe3d | 1e3fafa7 | 45ece0e6 |
+| Configuration | 8e90c01c | 2a00892d | dced340a | c6056aea |
+| organization | 29b81e52 | 7c612df3 | bbe28cd0 | ba45950e |
+
+### Current workflow evidence
+
+- **ASAA:** main monitoring rules, Web CI, API quality and PostgreSQL integration all passed on main SHA 0775d5de (runs 46728025408, 46728025118, 46728024987, 46728024815). On dev SHA 0905e9e8, application checks passed but Organization gates failed (46727994941).
+- **JARVIS:** JARVIS CI passed on new SHA f5e26a6a (46727054347); Organization gates failed on the same SHA (46727055043) and on dev (46727175562).
+- **Portfolio:** CI/artifact integrity and Verify portfolio passed on new SHA fa020742 (46727432419, 46727432179); Organization gates failed on new (46727433273). Dev Verify portfolio passed; Organization gates failed.
+- **Templates:** CI passed on new SHA 1e3fafa7 (46723386539).
+- **Configuration:** Platform CI (46725459681) and Organization Policy CI (46725459263) failed on new SHA dced340a. Platform build/tests, E2E employee workflow, static analysis, migrations, identity, web/core and deployment-file jobs passed; dependency approval failed.
+- **organization:** Organization governance CI passed on new SHA bbe28cd0 (46718320587).
+
+The latest failures in ASAA/JARVIS/Portfolio Organization gates include change-control and cross-repository policy jobs. Treat these as policy-gate failures pending diagnosis, not automatically as application-code failures. Configuration's dependency approval failure is a distinct policy issue and must not be bypassed.
+
+### Current progress estimates
+
+| Repository | Progress | Method |
+|---|---:|---|
+| ASAA | 47.9% | 11 partial epics and one planned/partial epic |
+| JARVIS | 65.0% | 4 complete, 5 partial, 1 blocked |
+| Portfolio | 55.6% | 4 implemented, 4 partial, 1 pending |
+| Templates | 73.3% | 8 complete locally, 6 partial, 1 blocked across 15 workstreams |
+| Configuration | 50.0% | 6 workstreams remain partial/asset-present; none complete on current evidence |
+| organization | 68.0% | Documentation/governance domain coverage estimate |
+
+The equal-weight portfolio progress indicator is 60.0%. These are progress estimates, not release readiness. See [the full monitoring report](../reports/ORGANIZATION_MONITORING_2026-12-02.md) for the scoring formula, exact run links, pending work and limitations.
+
+### Governance and change boundary
+
+The five standard branch names are present in all six repositories. This does not prove branch protection or ruleset enforcement; the last detailed audit found protection absent/unverified, and current enforcement was not re-proven in this pass. No branch promotion, merge, deployment, code change or paid-service activation was performed. Owner-controlled promotion timing is not a blocker. Required flow remains working branches → `new` → `dev` → `main`.
