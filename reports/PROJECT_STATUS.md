@@ -282,3 +282,11 @@ Previous estimates are the unmeasured planning figures recorded before this mode
 
 Method: Each requirement has a weight, a dimension, a state and evidence. Credit per state: not-implemented 0, partial its fraction (capped at 0.65), implemented-untested 0.70, tested 0.90, integrated-accepted 1.00, failed 0. A state is only credited when its evidence supports it (tested needs a test file and a passing CI run or recorded local run; integrated-accepted also needs acceptance evidence); otherwise the requirement is capped and listed under evidence gates. A dimension percentage is the weighted mean of the credits of its requirements within one repository. Overall is the dimension-weighted mean within that repository.
 <!-- END GENERATED:progress-model -->
+
+## Live monitoring addendum — 2026-12-02
+
+The generated progress section above is preserved as generated output and must be refreshed through the repository's documented progress generator when the owner authorizes that operation. It is not silently hand-edited here.
+
+Current live GitHub monitoring snapshot: organization governance CI passed on `new` head `bbe28cd0` (run 46718320587). Latest project estimates using the epic/workstream scoring method are ASAA 47.9%, JARVIS 65.0%, Portfolio 55.6%, Templates 73.3%, Configuration 50.0%, and organization documentation/governance 68.0%. Equal-weight portfolio progress indicator: 60.0%. These differ from the generated requirement-task counts because the two reports use different models; do not mix or compare them as if they were the same metric.
+
+See [ORGANIZATION_MONITORING_2026-12-02.md](ORGANIZATION_MONITORING_2026-12-02.md) for exact branch heads, CI run IDs, scoring definitions and outstanding gates.
