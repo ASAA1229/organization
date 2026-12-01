@@ -41,3 +41,18 @@ See:
 - [Portfolio project profile](PORTFOLIO_PROJECT.md)
 - [JARVIS project profile](JARVIS_PROJECT.md)
 - [Templates project profile](TEMPLATES_PROJECT.md)
+
+## Current portfolio monitoring — 2026-12-02
+
+| Project / repository | Progress estimate | Latest observed CI | Current priority |
+|---|---:|---|---|
+| ASAA | **47.9%** | Main monitoring, Web, API and PostgreSQL checks passed; dev Organization gates failed | Production identity, business UAT, security, recovery and operations |
+| JARVIS | **65.0%** | New JARVIS CI passed; Organization gates failed | Physical Windows voice and two Android devices; governance gate |
+| Portfolio | **55.6%** | New Portfolio CI, artifact integrity and portfolio verification passed; Organization gates failed | Hosted storage, CMS/profile acceptance, accessibility and performance |
+| Templates | **73.3%** | New CI passed | Live isolation, manual accessibility, native Linux/AIX snapshot and operations |
+| Configuration | **50.0%** | New Platform CI and Organization Policy CI failed at dependency approval | Review exact dependency/image delta and rerun policy checks |
+| organization | **68.0%** | Organization governance CI passed | Keep project scope/status, onboarding and governance references current |
+
+Progress percentages use the weighted epic/workstream method documented in [the organization monitoring report](../../reports/ORGANIZATION_MONITORING_2026-12-02.md). They are not release-readiness scores. Each project repository remains authoritative for implementation and test evidence. All five product repositories remain NO-GO for release until their specific acceptance and operational gates are satisfied; organization is a documentation/governance repository, not a software release.
+
+The owner controls promotion timing. The required flow remains working branches → `new` → `dev` → `main`; do not skip stages. Jenkins is in use; paid Nexus is paused by cost decision and is not a blocker.
