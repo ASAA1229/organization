@@ -94,3 +94,7 @@ Baseline 76 percent (Phase D prompt, unmeasured). Task-level status: [task regis
 ## Corrected statements
 
 Earlier text of this profile (2026-11-27) said: about 61 percent complete, a voice assistant UI with web and desktop components, and events consumed by Portfolio and ASAA. Those statements had no cited evidence and are superseded by this page.
+
+## Current monitoring — 2026-12-02
+
+**Weighted epic progress: 65.0%.** JARVIS CI passed on new head `f5e26a6a` (46727054347), while Organization gates failed on that SHA and on dev (46727055043, 46727175562). Physical Windows voice and two Android-device acceptance remain outstanding. Release remains NO-GO. See [current organization report](../../reports/ORGANIZATION_MONITORING_2026-12-02.md).
