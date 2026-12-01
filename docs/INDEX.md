@@ -40,3 +40,9 @@ npm run docs:check
 | 2026-11-30 | DEP-CI-ARTIFACTS warning (active-in-code without contract) | Status set to planned; no contract invented |
 | 2026-11-30 | Overview claimed native Windows client plus Android and iOS apps | Corrected; no iOS evidence in any repo |
 | Open | Root `architecture/`, `organization/`, `governance/*.md` duplicate `docs/` counterparts in short form | Kept for history; docs/ versions are canonical |
+
+## Current monitoring
+
+- [ASAA1229 organization monitoring report — 2026-12-02](../reports/ORGANIZATION_MONITORING_2026-12-02.md)
+- [Current project portfolio and progress](portfolio/PROJECT_PORTFOLIO.md)
+- [Current project functionalities](../ORGANIZATION_FUNCTIONALITIES.md)
