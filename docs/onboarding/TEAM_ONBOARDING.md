@@ -80,3 +80,11 @@ Use lifecycle states defined in the engineering standards. “Implemented” is 
 - What checks and approvals are mandatory?
 - Is this work allowed to incur cost or use an external provider?
 - What evidence is needed to call it complete?
+
+## Current project status reference — 2026-12-02
+
+New team members should use the [current organization monitoring report](../../reports/ORGANIZATION_MONITORING_2026-12-02.md) for the latest repository inventory, project progress estimates, CI status and open work. The report is a dated snapshot and must be refreshed before making delivery decisions.
+
+Current progress estimates: ASAA 47.9%, JARVIS 65.0%, Portfolio 55.6%, Templates 73.3%, Configuration 50.0%, and organization documentation/governance 68.0%. These figures describe weighted epic/workstream progress or documentation coverage; they are not release approvals.
+
+Configuration is part of the ASAA project ecosystem. Jenkins is in use; paid Nexus integration is intentionally paused and is not a blocker. The owner controls branch promotion timing. Do not skip the standard working branches → `new` → `dev` → `main` sequence, and do not infer that branch presence means protection or release readiness.
