@@ -56,3 +56,20 @@ See:
 Progress percentages use the weighted epic/workstream method documented in [the organization monitoring report](../../reports/ORGANIZATION_MONITORING_2026-12-02.md). They are not release-readiness scores. Each project repository remains authoritative for implementation and test evidence. All five product repositories remain NO-GO for release until their specific acceptance and operational gates are satisfied; organization is a documentation/governance repository, not a software release.
 
 The owner controls promotion timing. The required flow remains working branches → `new` → `dev` → `main`; do not skip stages. Jenkins is in use; paid Nexus is paused by cost decision and is not a blocker.
+
+## Monitoring reconciliation — 2026-12-02
+
+This dated table supersedes the earlier 08:00 snapshot in this file.
+
+| Repository | Progress | Current exact-head evidence | Priority |
+|---|---:|---|---|
+| ASAA | **47.9%** | Main application suite passed; dev Organization gates failed; current new head NOT TESTED | Diagnose policy gate; close production identity, security, UAT and recovery |
+| JARVIS | **65.0%** | JARVIS CI passed on current new head; dev Organization gates failed; current-new Organization gates NOT TESTED | Physical Windows/Android acceptance and policy-gate diagnosis |
+| Portfolio | **55.6%** | Current new CI failed high/critical dependency-vulnerability gate; E2E/browser audit skipped | Resolve vulnerability findings; hosted storage, CMS/profile and release acceptance |
+| Templates | **73.3%** | Current new CI failed high/critical dependency audit; container/security and generated-project jobs passed | Resolve audit findings; live isolation, accessibility and native Linux/AIX acceptance |
+| Configuration | **50.0%** | Current new Organization Policy CI failed; Platform CI on current head NOT TESTED | Diagnose policy findings and review approval/image evidence without weakening policy |
+| organization | **62.5%** | Current new governance CI failed Markdown lint; governance and cross-project report jobs passed | Correct documentation lint after identifying exact diagnostic; reconcile governance owners |
+
+**Organization-wide progress indicator: 59.1%** (equal-weight mean of the six repository estimates). The scoring method and full exact-SHA evidence are in [the 2026-12-02 08:24 IST monitoring report](../../reports/ORGANIZATION_MONITORING_2026-12-02_0824IST.md). These percentages are delivery/workstream estimates, not production readiness.
+
+All five product repositories remain **NO-GO** for release. The owner controls promotion timing; required flow remains working branches → `new` → `dev` → `main`. Jenkins is in use; paid Nexus is paused by cost decision and is not a blocker.
