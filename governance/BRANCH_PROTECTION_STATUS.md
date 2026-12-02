@@ -28,3 +28,11 @@ The response was read back for every branch: force pushes false, deletions false
 - Enforce rules for administrators.
 
 To undo the change: `gh api -X DELETE repos/ASAA1229/<repo>/branches/<branch>/protection`.
+
+## Current branch-flag reconciliation — 2026-12-02
+
+The current GitHub branch listing was read for all six repositories. Each repository reports `protected: true` for `main`, `dev` and `new`, and `protected: false` for `fix` and `test`: 18/30 protected flags and 12/30 unprotected flags.
+
+The detailed protection endpoint returned HTTP 403 for all six repositories during this monitoring pass. Therefore the settings below are the last detailed readback from 2026-12-01, not a fresh settings read: the 18 protections block force-push and deletion, but require no pull-request reviews or status checks, impose no push restrictions, and do not enforce rules for administrators. The current `protected` flag does not prove those review/check controls exist.
+
+**Risk remains HIGH:** require an owner-approved decision on review/check requirements, administrator enforcement and promotion-path policy. Do not change settings in this monitoring task. Current organization snapshot: [2026-12-02 08:24 IST report](../reports/ORGANIZATION_MONITORING_2026-12-02_0824IST.md).
