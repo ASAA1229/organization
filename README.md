@@ -16,3 +16,7 @@ This repository houses the central knowledge base, governance artifacts, onboard
 The latest inventory confirms six public, unarchived repositories with five standard branches each. Latest workflow evidence and pending work are maintained in [Organization Monitoring Report](reports/ORGANIZATION_MONITORING_2026-12-02.md). The report is a point-in-time snapshot, not continuous background monitoring. The repository's governance CI passed on new head `bbe28cd0` (run 46718320587).
 
 Configuration is included in the organization portfolio. Jenkins is in use; paid Nexus remains intentionally paused and is not a blocker. Branch promotion remains owner-controlled: working branches → `new` → `dev` → `main`.
+
+## Current monitoring snapshot — 2026-12-02
+
+The latest organization-wide evidence report is [ASAA1229 Organization Monitoring — 2026-12-02 08:24 IST](reports/ORGANIZATION_MONITORING_2026-12-02_0824IST.md). It supersedes the earlier same-day 08:00 snapshot while preserving that report as history. It records current branch heads, workflow IDs and failures, branch-protection limitations, weighted project progress, remaining work and release posture.
