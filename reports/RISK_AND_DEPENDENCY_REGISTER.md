@@ -67,3 +67,17 @@ ORG-D07. Checked 2026-12-01 against `governance/registry/risks.json`, `dependenc
 | ADR-ORG-001, DEC-ORG-002 to DEC-ORG-007 | no owner or approver column | none | The decision register records status but no decision owner or approver; naming them is an unresolved owner decision. DEC-ORG-002 to DEC-ORG-006 appear in `organization.json` with an approved-direction or required-policy status and no named approver |
 
 Owner action: name the holders of `project-owner`, `repository-admin`, `architecture-security`, `security-ai-owner` and `operations-data-owner`, the owner of ORG-R01, the owners of the three unowned dependencies, and decision owners/approvers. Until then ORG-D07 stays Partial.
+
+## Monitoring risk reconciliation — 2026-12-02 08:24 IST
+
+| Risk | Severity | Current evidence | Required response |
+|---|---|---|---|
+| Incomplete branch enforcement | High | 18/30 refs have `protected: true`; fix/test remain unprotected. Last detailed readback says no required reviews/status checks and admin enforcement off; fresh settings API read returned 403. | Owner decision on PR/review/check/admin rules; verify settings with authorized read access. |
+| Portfolio dependency vulnerability gate | High | Current Portfolio new head `063ae42d4ab34f2ca13a9d7f8a5b85cbc5a9ad66`, run 46732077182 failed high/critical vulnerability gate; E2E/browser audit skipped. Advisory IDs NOT VERIFIED. | Obtain full job log/advisory details; resolve through separately authorized dependency work; preserve gate. |
+| Templates dependency audit | High | Current Templates new head `32177eb19287fe74abfd2a80c59288639325eeb0`, run 46732088764 failed high/critical audit; container/security and generated-project jobs passed. Advisory IDs NOT VERIFIED. | Obtain advisory details; remediate and rerun exact head without bypassing audit. |
+| Configuration policy gate | High | Current Configuration new head `1c752658e9ae76c7bdf7578ce4576ed30d5ea1c3`, Organization Policy CI 46732096979 failed. Exact findings NOT VERIFIED; stored JSON report is dated 2026-11-27. | Reconcile current logs and approval records; preserve immutable image pins and policy. |
+| Cross-repository change-control | High | ASAA dev 46727994941 and JARVIS dev 46727175562 failed Change control and cross-repository policy jobs. Current ASAA new and JARVIS new exact heads are not fully covered by current Organization gates runs. | Diagnose policy output; run gates on exact current heads. |
+| Organization documentation validation | Medium | Current organization new head `7cf03ba0ae5e536bc96153e59328409ce366a857`, governance CI 46732258431 failed Markdown lint; governance and cross-project report jobs passed. Exact lint diagnostic NOT VERIFIED. | Retrieve failed-job logs, correct Markdown-only defect and rerun. |
+| Product release acceptance | Critical | All five product repositories retain NO-GO; device, hosted/runtime, independent security, recovery, business and owner-acceptance evidence remains incomplete. | Keep release gates closed until exact-SHA evidence and owner approval exist. |
+
+Branch promotion timing remains owner-controlled and is not a blocker. Paid Nexus integration remains intentionally paused and is not a blocker. Jenkins is in use. Historical risk rows are retained; this table is the current reconciliation.
