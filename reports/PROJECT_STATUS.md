@@ -290,3 +290,13 @@ The generated progress section above is preserved as generated output and must b
 Current live GitHub monitoring snapshot: organization governance CI passed on `new` head `bbe28cd0` (run 46718320587). Latest project estimates using the epic/workstream scoring method are ASAA 47.9%, JARVIS 65.0%, Portfolio 55.6%, Templates 73.3%, Configuration 50.0%, and organization documentation/governance 68.0%. Equal-weight portfolio progress indicator: 60.0%. These differ from the generated requirement-task counts because the two reports use different models; do not mix or compare them as if they were the same metric.
 
 See [ORGANIZATION_MONITORING_2026-12-02.md](ORGANIZATION_MONITORING_2026-12-02.md) for exact branch heads, CI run IDs, scoring definitions and outstanding gates.
+
+## Live monitoring addendum — 2026-12-02 08:24 IST
+
+The generated requirement/task progress section above is preserved unchanged; its separate requirement-weighted model is not silently mixed with the epic/workstream model.
+
+Current epic/workstream estimates: ASAA 47.9%; JARVIS 65.0%; Portfolio 55.6%; Templates 73.3%; Configuration 50.0%; organization documentation/governance 62.5%. Equal-weight organization-wide indicator: **59.1%**. The previous organization estimate of 68.0% and portfolio indicator of 60.0% are superseded for this monitoring snapshot.
+
+Current exact-head CI posture: ASAA main application checks passed while dev Organization gates failed; JARVIS CI passed on current new while dev Organization gates failed; Portfolio current-new CI failed its high/critical dependency-vulnerability gate; Templates current-new CI failed its high/critical dependency audit while container/static-security and generated-project jobs passed; Configuration current-new Organization Policy CI failed and Platform CI on that head is NOT TESTED; organization current-new governance CI failed Markdown lint while governance and cross-project report jobs passed. See [the detailed monitoring report](ORGANIZATION_MONITORING_2026-12-02_0824IST.md) for exact SHAs and run IDs.
+
+The current branch inventory shows 18/30 standard refs with `protected: true` (main/dev/new) and 12/30 with `protected: false` (fix/test). The last detailed protection readback says no required reviews/status checks and administrator enforcement off; current protection-details API access returned 403. Do not treat the protected flag as proof that review/check gates are enforced.
