@@ -75,3 +75,17 @@ The current status of the ASAA1229 organization repository itself. Dated snapsho
 ## History
 
 Older dated reports are retained as historical snapshots. Do not rewrite historical evidence to make it appear current; add a dated superseding report instead.
+
+## Current monitoring reconciliation — 2026-12-02
+
+**Documentation/governance progress estimate: 62.5%** across ten governance domains (five implemented but not fully integrated/accepted × 0.75; five partial × 0.50). This uses the same evidence-weighted levels as the product repositories; no domain is counted complete/accepted. The previous 68.0% estimate is superseded by this more explicit breakdown.
+
+**Organization-wide progress indicator: 59.1%**, the equal-weight average of ASAA 47.9%, JARVIS 65.0%, Portfolio 55.6%, Templates 73.3%, Configuration 50.0%, and organization 62.5%. This is not release readiness.
+
+Current `organization:new` head at audit start was `7cf03ba0ae5e536bc96153e59328409ce366a857`; Organization governance CI failed on that exact SHA in run 46732258431 at Markdown lint. Governance validation and cross-project health-report jobs passed; change-control was skipped. The current Markdown lint failure's exact file/diagnostic is NOT VERIFIED because job logs were not accessible.
+
+Current branch flags show `main`, `dev`, and `new` protected in all six repositories (18/30); `fix` and `test` are unprotected in all six (12/30). The last detailed readback (2026-12-01) recorded that the 18 protections block force-push/deletion only: no required PR reviews, no required status checks, no push restrictions, and administrator enforcement off. A fresh protection-details API read returned 403, so those settings are not re-verified in this pass. This remains a material governance risk.
+
+No open issues or pull requests were returned by the organization-scoped searches. Jenkins is in use; paid Nexus remains intentionally paused and is not a blocker. Branch promotion timing is owner-controlled and is not a blocker.
+
+See [the superseding monitoring snapshot](ORGANIZATION_MONITORING_2026-12-02_0824IST.md) for exact branch heads, workflow IDs, scoring, risks and remaining work. Historical dated reports remain unchanged.
