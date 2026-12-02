@@ -217,3 +217,9 @@ A second poll completed some documentation-refresh workflows after the table abo
 | organization | `2891cf07fc329edf6d6ac36b24de2e53f5706492` | 46798994370 | **IN_PROGRESS** at last poll; governance job passed, Markdown lint and cross-project health-report jobs still running, change-control skipped |
 
 The JARVIS documentation-refresh CI pass does not change its 65.0% progress or close physical-device/acceptance gates. Portfolio, Templates and Configuration failures confirm that the security/policy gates remain open on the final documentation heads; the exact vulnerability advisory IDs and Configuration policy findings remain NOT VERIFIED. The organization run is still in progress, so no final conclusion is recorded for it. The report's own latest commit is also awaiting any newly triggered workflow evidence.
+
+## Organization workflow completion — 2026-12-02
+
+Documentation-refresh run 46798994370 on `organization:new` head `2891cf07fc329edf6d6ac36b24de2e53f5706492` completed with **FAILURE**. The governance job and cross-project health/risk report job passed; Markdown lint failed; change-control was skipped. The exact lint diagnostic remains NOT VERIFIED because the job log output was unavailable.
+
+The final report reconciliation commit is `7222129752b831d7e41218c692c40134a9d76eb2`. No workflow run for that exact report commit was observed at the last check (**NOT TESTED**). This does not change the organization repository's 62.5% documentation/governance estimate; Markdown validation remains a partial domain, not a completed gate.
