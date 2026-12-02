@@ -203,3 +203,17 @@ The earlier same-day report remains unchanged for historical traceability. No PR
 - A missing exact-head workflow is **NOT TESTED**, not PASS.
 - Continue to preserve historical reports and recalculate percentages only when epic/workstream classifications or their supporting evidence change.
 
+## Post-refresh CI reconciliation — 2026-12-02 08:28 IST
+
+A second poll completed some documentation-refresh workflows after the table above was captured:
+
+| Repository | Final documentation head | Run ID | Final/last observed result |
+|---|---|---:|---|
+| ASAA | `a3cbff78974493d982d2b8c1f998f371f6fd29fe` | No run observed | **NOT TESTED** |
+| JARVIS | `b9642ec96869e72ecd73d2258725ccd845e6b40d` | 46798481767 | **SUCCESS** |
+| Portfolio | `43b332e4a251f9a6132ce730264dd7517d9f0068` | 46798524528 | **FAILURE** — high/critical dependency-vulnerability gate; E2E and browser-audit skipped |
+| Templates | `ceb0df17a24f1e9a25f4179011e6fcdc5c9e743f` | 46798576128 | **FAILURE** — high/critical dependency audit; container/static-security and generated-project jobs passed |
+| Configuration | `edf8a2140d6bff538fb61ae35e88bda06216a160` | 46798632372 | **FAILURE** — cross-repository policy-check step |
+| organization | `2891cf07fc329edf6d6ac36b24de2e53f5706492` | 46798994370 | **IN_PROGRESS** at last poll; governance job passed, Markdown lint and cross-project health-report jobs still running, change-control skipped |
+
+The JARVIS documentation-refresh CI pass does not change its 65.0% progress or close physical-device/acceptance gates. Portfolio, Templates and Configuration failures confirm that the security/policy gates remain open on the final documentation heads; the exact vulnerability advisory IDs and Configuration policy findings remain NOT VERIFIED. The organization run is still in progress, so no final conclusion is recorded for it. The report's own latest commit is also awaiting any newly triggered workflow evidence.
