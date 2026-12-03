@@ -4,14 +4,14 @@
 
 The current status of the ASAA1229 organization repository itself. Dated snapshots are kept beside this file; the cross-project view is [Project status](PROJECT_STATUS.md).
 
-## Current state
+## Current operating status
 
 - Evidence base: `ASAA1229/organization` `origin/new`, read 2026-11-30.
 - Governance validation, registry tests and the dashboard tests pass in CI (`Organization governance CI`, latest run on `new` is recorded in the generated CI table in [Project status](PROJECT_STATUS.md)).
 - Documentation set: six project profiles, architecture, the [project integration register](../architecture/PROJECT_INTEGRATIONS.md), onboarding and registers.
 - Documentation tooling (validation, status generation, setup check, changelog, backup and the progress model) is delivered by the progress pull request; before it merges those commands are not available on `new`.
 
-## Open items
+## Remaining governance work
 
 | Item | State |
 |---|---|
@@ -95,3 +95,7 @@ See [the superseding monitoring snapshot](ORGANIZATION_MONITORING_2026-12-02_082
 **Documentation/governance progress remains 62.5%** (five implemented but not fully integrated/accepted domains × 0.75; five partial × 0.50). The equal-weight organization-wide portfolio indicator remains **59.1%**. No repository percentage changed from the 2026-12-02 evidence-weighted baseline.
 
 The latest monitoring report is [ASAA1229 Organization Monitoring — 2026-12-03 08:36 IST](ORGANIZATION_MONITORING_2026-12-03_0836IST.md). It records all six repository branch heads, exact-head workflow results, current security/policy findings, scoring calculations and remaining work. All five product repositories remain NO-GO. Jenkins remains in use; paid Nexus is intentionally paused and is not a blocker. Branch promotion timing remains owner-controlled and is not a blocker.
+
+## Documentation CI remediation — 2026-12-03
+
+The 2026-12-03 Markdown lint pass exposed two duplicate headings in this document: “Current state” and “Open items”. They are renamed in this documentation-only update. No governance policy or project-status content is changed. See [the current monitoring report](ORGANIZATION_MONITORING_2026-12-03_0836IST.md).

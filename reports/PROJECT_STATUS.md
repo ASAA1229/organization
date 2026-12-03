@@ -310,3 +310,7 @@ Current exact-head CI: ASAA documentation head has no observed push run (**NOT T
 Organization-scoped searches returned zero open issues and zero open pull requests. The current branch flags remain 18/30 protected and 12/30 unprotected; detailed review/check/admin settings are NOT VERIFIED because the protection API returned 403. The 2026-12-01 detailed readback is historical evidence only.
 
 The JARVIS and Templates documentation-head workflow results were finalized after the initial report draft: JARVIS run 47025612957 passed; Templates run 47025719454 failed the dependency audit. See the [2026-12-03 monitoring report](ORGANIZATION_MONITORING_2026-12-03_0836IST.md) for job-level evidence.
+
+## Organization documentation CI follow-up — 2026-12-03
+
+Run 47026187256 failed Markdown lint with 22 diagnostics. Documentation-only formatting/link remediation was committed in `66c950e05efee765fd4e642882fc6c406ca07075` and `4891031fab636bbe37a1d8da0af79cf0210808ad`. The next run 47026453532 reduced findings to two duplicate headings in `reports/ORGANIZATION_STATUS.md`; both are renamed in the current documentation-only follow-up. Governance validation passed and cross-project health/risk reporting passed on run 47026187256. Current monitoring report: [2026-12-03](ORGANIZATION_MONITORING_2026-12-03_0836IST.md).

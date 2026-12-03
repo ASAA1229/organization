@@ -171,3 +171,9 @@ Every repository's branch listing returned `protected: true` for `main`, `dev` a
 ## Final documentation-head CI reconciliation — 2026-12-03
 
 JARVIS run 47025612957 completed **SUCCESS** on `aee3d168338b6cecdcf8ff5999d123d9501964d1`: android-build, validate and vscode-extension passed; vscode-extension-host was skipped. Templates run 47025719454 completed **FAILURE** on `8c267ab28a207261f1a945d9908dadcb15cd14b2`: high/critical dependency audit failed; container/static-security and generated-project install/build passed. The organization report commit `b6bbb1c9ff0f3d78d33da957b5fd1074626181dd` triggered governance run 47026075148, which was queued at the last poll; no conclusion is inferred.
+
+## Organization documentation CI follow-up — 2026-12-03
+
+- Run 47026187256 on organization `new` head `bcfa9b44b3fa8eccac5e1284fc076e5d89017d4d` failed Markdown lint with 22 diagnostics. The documentation-only remediation commits `66c950e05efee765fd4e642882fc6c406ca07075` and `4891031fab636bbe37a1d8da0af79cf0210808ad` refreshed six project README links/final newlines, corrected blank-line formatting in the dated 2026-12-02 report without changing its content, renamed a duplicate status heading and normalized excessive blank lines.
+- Run 47026453532 on head `4891031fab636bbe37a1d8da0af79cf0210808ad` reduced Markdown lint findings to two MD024 duplicate headings (“Current state” and “Open items”) in `reports/ORGANIZATION_STATUS.md`. Governance validation passed; cross-project health/risk reporting was still in progress at last poll. The two headings are renamed in this follow-up.
+- This follow-up commit will trigger another governance run. Its result is **NOT TESTED** until the workflow completes.

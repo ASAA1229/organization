@@ -97,3 +97,7 @@ Branch promotion timing remains owner-controlled and is not a blocker. Paid Nexu
 Branch promotion timing is owner-controlled and not a blocker. Paid Nexus is intentionally paused and not a blocker. Jenkins is in use. See [the 2026-12-03 monitoring report](ORGANIZATION_MONITORING_2026-12-03_0836IST.md).
 
 JARVIS documentation-head CI 47025612957 passed. Templates documentation-head CI 47025719454 failed at dependency audit. Current details are in [the 2026-12-03 monitoring report](ORGANIZATION_MONITORING_2026-12-03_0836IST.md).
+
+## Organization documentation CI follow-up — 2026-12-03
+
+Markdown lint run 47026187256 reported 22 findings; formatting-only remediation reduced the next run 47026453532 to two duplicate headings in `reports/ORGANIZATION_STATUS.md`. The two headings are renamed in the current documentation-only follow-up. Governance validation passed; cross-project health/risk reporting passed on run 47026187256. Await a new exact-head workflow result before closing this risk. See [the 2026-12-03 report](ORGANIZATION_MONITORING_2026-12-03_0836IST.md).
