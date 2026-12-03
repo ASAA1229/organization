@@ -101,3 +101,7 @@ JARVIS documentation-head CI 47025612957 passed. Templates documentation-head CI
 ## Organization documentation CI follow-up — 2026-12-03
 
 Markdown lint run 47026187256 reported 22 findings; formatting-only remediation reduced the next run 47026453532 to two duplicate headings in `reports/ORGANIZATION_STATUS.md`. The two headings are renamed in the current documentation-only follow-up. Governance validation passed; cross-project health/risk reporting passed on run 47026187256. Await a new exact-head workflow result before closing this risk. See [the 2026-12-03 report](ORGANIZATION_MONITORING_2026-12-03_0836IST.md).
+
+## Organization documentation link-check follow-up — 2026-12-03
+
+Run 47026576221 reported zero Markdown lint errors but failed the relative-link check on one incorrect path in `reports/ORGANIZATION_STATUS.md`. The path is corrected in this documentation-only update. Await a new exact-head governance run before closing the documentation validation risk.

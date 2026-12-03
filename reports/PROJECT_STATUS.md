@@ -314,3 +314,7 @@ The JARVIS and Templates documentation-head workflow results were finalized afte
 ## Organization documentation CI follow-up — 2026-12-03
 
 Run 47026187256 failed Markdown lint with 22 diagnostics. Documentation-only formatting/link remediation was committed in `66c950e05efee765fd4e642882fc6c406ca07075` and `4891031fab636bbe37a1d8da0af79cf0210808ad`. The next run 47026453532 reduced findings to two duplicate headings in `reports/ORGANIZATION_STATUS.md`; both are renamed in the current documentation-only follow-up. Governance validation passed and cross-project health/risk reporting passed on run 47026187256. Current monitoring report: [2026-12-03](ORGANIZATION_MONITORING_2026-12-03_0836IST.md).
+
+## Organization documentation link-check follow-up — 2026-12-03
+
+Run 47026576221 on `organization:new` head `3c2dcfb0e94eef4c1469fb2a3a9f82dc2da60b45` reported zero Markdown lint errors, but the relative-link checker found one incorrect path in `reports/ORGANIZATION_STATUS.md`. The link now points to the report-local `RISK_AND_DEPENDENCY_REGISTER.md`. Governance validation passed; cross-project health/risk reporting was in progress. The new exact-head result remains NOT TESTED until the next run completes.

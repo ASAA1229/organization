@@ -56,11 +56,11 @@ The current status of the ASAA1229 organization repository itself. Dated snapsho
 
 ## Source of truth
 
-- [Organization monitoring report](ORGANIZATION_MONITORING_2026-12-02.md) — exact branch heads, workflow runs, scoring formula, priorities and limitations.
+- [Organization monitoring report](ORGANIZATION_MONITORING_2026-12-03_0836IST.md) — exact branch heads, workflow runs, scoring formula, priorities and limitations.
 - [Project status](PROJECT_STATUS.md) — generated requirement/task progress model plus the latest dated monitoring addendum.
 - [Project portfolio](../docs/portfolio/PROJECT_PORTFOLIO.md) — project-level summary.
 - [Organization functionalities](../ORGANIZATION_FUNCTIONALITIES.md) — current evidence-qualified capabilities.
-- [Risk and dependency register](../docs/RISK_AND_DEPENDENCY_REGISTER.md).
+- [Risk and dependency register](RISK_AND_DEPENDENCY_REGISTER.md).
 
 ## Open items
 
