@@ -90,4 +90,4 @@ See [Configuration setup](../../onboarding/PROJECT_SETUP_AND_FAQ.md#configuratio
 
 ## Current monitoring — 2026-12-02
 
-**Weighted epic progress: 50.0%.** New head `dced340a`: Platform CI and Organization Policy CI failed at dependency approval (46725459681, 46725459263); other platform build/test, E2E, static analysis, migration, identity, web/core and deployment-file jobs passed. Resolve the exact dependency/image findings without weakening policy. Release remains NO-GO. See [current organization report](../../reports/ORGANIZATION_MONITORING_2026-12-02.md).
+**Weighted epic progress: 50.0%.** New head `dced340a`: Platform CI and Organization Policy CI failed at dependency approval (46725459681, 46725459263); other platform build/test, E2E, static analysis, migration, identity, web/core and deployment-file jobs passed. Resolve the exact dependency/image findings without weakening policy. Release remains NO-GO. See [current organization report](../../reports/ORGANIZATION_MONITORING_2026-12-03_0836IST.md).

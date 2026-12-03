@@ -73,4 +73,4 @@ Earlier text of this profile (2026-11-27) said: about 61 percent complete, with 
 
 ## Current monitoring — 2026-12-02
 
-**Weighted epic progress: 55.6%.** Portfolio CI/artifact integrity and Verify portfolio passed on new head `fa020742` (46727432419, 46727432179); Organization gates failed (46727433273). Hosted storage, profile/CMS acceptance, accessibility/performance and owner release approval remain open. Release remains NO-GO. See [current organization report](../../reports/ORGANIZATION_MONITORING_2026-12-02.md).
+**Weighted epic progress: 55.6%.** Portfolio CI/artifact integrity and Verify portfolio passed on new head `fa020742` (46727432419, 46727432179); Organization gates failed (46727433273). Hosted storage, profile/CMS acceptance, accessibility/performance and owner release approval remain open. Release remains NO-GO. See [current organization report](../../reports/ORGANIZATION_MONITORING_2026-12-03_0836IST.md).

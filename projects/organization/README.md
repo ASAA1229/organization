@@ -57,4 +57,4 @@ Reports and baselines never authorize code, merge, deploy, purchase or release. 
 
 ## Current monitoring — 2026-12-02
 
-**Documentation/governance readiness estimate: 68.0%.** Organization governance CI passed on new head `bbe28cd0` (46718320587). The repository remains documentation/governance-only; it is not a product-code repository. Current work is to reconcile project profiles, requirements, onboarding, epic/task registers and historical status statements with the authoritative project repositories. See [current organization report](../../reports/ORGANIZATION_MONITORING_2026-12-02.md).
+**Documentation/governance readiness estimate: 68.0%.** Organization governance CI passed on new head `bbe28cd0` (46718320587). The repository remains documentation/governance-only; it is not a product-code repository. Current work is to reconcile project profiles, requirements, onboarding, epic/task registers and historical status statements with the authoritative project repositories. See [current organization report](../../reports/ORGANIZATION_MONITORING_2026-12-03_0836IST.md).

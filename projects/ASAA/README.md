@@ -78,4 +78,4 @@ Earlier text of this profile (2026-11-27) said: about 59 percent complete, a Nod
 
 ## Current monitoring — 2026-12-02
 
-**Weighted epic progress: 47.9%.** Main head `0775d5de` has successful monitoring, Web, API quality and PostgreSQL integration workflows (46728025408, 46728025118, 46728024987, 46728024815). Dev's application checks passed, but its Organization gates failed. Release remains NO-GO; identity/MFA, business UAT, independent security, production recovery and operations remain open. See [current organization report](../../reports/ORGANIZATION_MONITORING_2026-12-02.md).
+**Weighted epic progress: 47.9%.** Main head `0775d5de` has successful monitoring, Web, API quality and PostgreSQL integration workflows (46728025408, 46728025118, 46728024987, 46728024815). Dev's application checks passed, but its Organization gates failed. Release remains NO-GO; identity/MFA, business UAT, independent security, production recovery and operations remain open. See [current organization report](../../reports/ORGANIZATION_MONITORING_2026-12-03_0836IST.md).

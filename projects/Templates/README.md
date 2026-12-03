@@ -75,4 +75,4 @@ Earlier text of this profile (2026-11-27) said: about 69 percent complete and a 
 
 ## Current monitoring — 2026-12-02
 
-**Weighted workstream progress: 73.3%.** CI passed on new head `1e3fafa7` (46723386539). Live execution isolation, manual accessibility, native Linux/AIX Environment Snapshot acceptance, operational recovery and owner acceptance remain open. Release remains NO-GO. See [current organization report](../../reports/ORGANIZATION_MONITORING_2026-12-02.md).
+**Weighted workstream progress: 73.3%.** CI passed on new head `1e3fafa7` (46723386539). Live execution isolation, manual accessibility, native Linux/AIX Environment Snapshot acceptance, operational recovery and owner acceptance remain open. Release remains NO-GO. See [current organization report](../../reports/ORGANIZATION_MONITORING_2026-12-03_0836IST.md).
