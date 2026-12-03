@@ -81,3 +81,18 @@ Owner action: name the holders of `project-owner`, `repository-admin`, `architec
 | Product release acceptance | Critical | All five product repositories retain NO-GO; device, hosted/runtime, independent security, recovery, business and owner-acceptance evidence remains incomplete. | Keep release gates closed until exact-SHA evidence and owner approval exist. |
 
 Branch promotion timing remains owner-controlled and is not a blocker. Paid Nexus integration remains intentionally paused and is not a blocker. Jenkins is in use. Historical risk rows are retained; this table is the current reconciliation.
+
+
+## Risk reconciliation — 2026-12-03
+
+| Risk | Severity | Current evidence | Required response |
+|---|---|---|---|
+| Portfolio dependency audit | High | Run 47025670087 failed on documentation head; GHSA-37g9-w4hg-h9qr affects ws through Miniflare/Wrangler/env-runner/Nitro; five high-severity occurrences. | Resolve with a reviewed compatible dependency change; do not apply breaking `npm audit fix --force`; rerun exact-head security and test matrix. |
+| Templates dependency audit | High | Prior exact-head run 46798576128 reported high-severity minimatch findings GHSA-cf2h-pxjq-68xw, GHSA-c859-jr93-m5j4 and GHSA-hqmv-qgp3-jx75. Latest documentation-head run 47025719454 is IN_PROGRESS at last poll. | Resolve transitive dependency with a compatible update; preserve audit gate and rerun full validation. |
+| Configuration dependency approval | High | Run 47025775291 failed policy checks; three dependency requests await owner decisions, one approval conflict, two missing references and three unrecorded-drift warnings. | Owner review, reconcile approval records, record ledger history and rerun policy/platform CI. |
+| Branch enforcement | High | 18/30 refs have protected=true; fix/test unprotected across all six. Detailed settings API returned 403; last detailed readback reports no required reviews/checks/admin enforcement. | Obtain authorized readback and owner decisions; do not change settings in this monitoring task. |
+| ASAA current-head CI | High | No push workflow run returned for current `new` head; older Organization gates run 46727900916 failed on SHA 4551096. | Run current-head CI/policy checks; do not infer a pass from older branch runs. |
+| Organization documentation lint | Medium | Run 46799131024 failed Markdown lint with 13 diagnostics; governance and cross-project report jobs passed. | Correct formatting defects in current documentation while preserving dated historical reports; rerun governance CI. |
+| Product release acceptance | Critical | All five product repositories remain NO-GO; physical-device, production/runtime, independent security, recovery, UAT and owner acceptance remain incomplete. | Keep release gates closed until exact-SHA evidence and owner authorization exist. |
+
+Branch promotion timing is owner-controlled and not a blocker. Paid Nexus is intentionally paused and not a blocker. Jenkins is in use. See [the 2026-12-03 monitoring report](ORGANIZATION_MONITORING_2026-12-03_0836IST.md).

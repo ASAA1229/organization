@@ -89,3 +89,10 @@ Current branch flags show `main`, `dev`, and `new` protected in all six reposito
 No open issues or pull requests were returned by the organization-scoped searches. Jenkins is in use; paid Nexus remains intentionally paused and is not a blocker. Branch promotion timing is owner-controlled and is not a blocker.
 
 See [the superseding monitoring snapshot](ORGANIZATION_MONITORING_2026-12-02_0824IST.md) for exact branch heads, workflow IDs, scoring, risks and remaining work. Historical dated reports remain unchanged.
+
+
+## Monitoring reconciliation — 2026-12-03
+
+**Documentation/governance progress remains 62.5%** (five implemented but not fully integrated/accepted domains × 0.75; five partial × 0.50). The equal-weight organization-wide portfolio indicator remains **59.1%**. No repository percentage changed from the 2026-12-02 evidence-weighted baseline.
+
+The latest monitoring report is [ASAA1229 Organization Monitoring — 2026-12-03 08:36 IST](ORGANIZATION_MONITORING_2026-12-03_0836IST.md). It records all six repository branch heads, exact-head workflow results, current security/policy findings, scoring calculations and remaining work. All five product repositories remain NO-GO. Jenkins remains in use; paid Nexus is intentionally paused and is not a blocker. Branch promotion timing remains owner-controlled and is not a blocker.
