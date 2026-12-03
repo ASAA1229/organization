@@ -191,4 +191,6 @@ The corrected documentation head `50e9b1767e842444aea4fd81f90f5030227b321b` comp
 
 The report update head `bc9b85fd41063d968a306f7ef8c713a9b26661c1` completed run [47026856192](https://github.com/ASAA1229/organization/actions/runs/47026856192) with **SUCCESS**: Markdown lint, relative-link check, governance and cross-project health/risk report passed; change-control was skipped.
 
-The subsequent report head `ff03b636d1879acc8783f36c5482957793d8b5b5` triggered run [47026952647](https://github.com/ASAA1229/organization/actions/runs/47026952647). Governance and Markdown/link checks passed; cross-project health/risk reporting was **IN_PROGRESS** at last poll. The overall conclusion was not final at that time. This report update will trigger another run; its result is **NOT TESTED** until complete.
+The subsequent report head `ff03b636d1879acc8783f36c5482957793d8b5b5` completed run [47026952647](https://github.com/ASAA1229/organization/actions/runs/47026952647) with **SUCCESS**: Markdown lint, relative-link check, governance and cross-project health/risk report passed; change-control was skipped.
+
+The latest report head `e7595ca34c443afcf792dad20a0f33ea2bdcc2e9` triggered run [47027059485](https://github.com/ASAA1229/organization/actions/runs/47027059485). Governance and Markdown/link checks were **IN_PROGRESS** at last poll; the overall result is **NOT TESTED / NOT FINAL** until the remaining jobs complete.
