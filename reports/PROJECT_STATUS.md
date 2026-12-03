@@ -301,7 +301,6 @@ Current exact-head CI posture: ASAA main application checks passed while dev Org
 
 The current branch inventory shows 18/30 standard refs with `protected: true` (main/dev/new) and 12/30 with `protected: false` (fix/test). The last detailed protection readback says no required reviews/status checks and administrator enforcement off; current protection-details API access returned 403. Do not treat the protected flag as proof that review/check gates are enforced.
 
-
 ## Live monitoring addendum — 2026-12-03 08:36 IST
 
 The evidence-weighted project/workstream scores remain ASAA 47.9%, JARVIS 65.0%, Portfolio 55.6%, Templates 73.3%, Configuration 50.0% and organization 62.5%; the equal-weight organization-wide indicator is **59.1%**. No epic/workstream classification changed.
@@ -309,6 +308,5 @@ The evidence-weighted project/workstream scores remain ASAA 47.9%, JARVIS 65.0%,
 Current exact-head CI: ASAA documentation head has no observed push run (**NOT TESTED**); JARVIS documentation-head run 47025612957 completed **SUCCESS** (android-build, validate and vscode-extension passed; vscode-extension-host skipped); Portfolio documentation-head run 47025670087 failed the high/critical dependency audit; Templates documentation-head run 47025719454 completed **FAILURE** at the high/critical dependency audit; generated-project and container/static-security jobs passed; Configuration documentation-head run 47025775291 failed cross-repository dependency approval; organization pre-report head run 46799131024 failed Markdown lint. Exact advisory and policy findings are detailed in [the 2026-12-03 report](ORGANIZATION_MONITORING_2026-12-03_0836IST.md).
 
 Organization-scoped searches returned zero open issues and zero open pull requests. The current branch flags remain 18/30 protected and 12/30 unprotected; detailed review/check/admin settings are NOT VERIFIED because the protection API returned 403. The 2026-12-01 detailed readback is historical evidence only.
-
 
 The JARVIS and Templates documentation-head workflow results were finalized after the initial report draft: JARVIS run 47025612957 passed; Templates run 47025719454 failed the dependency audit. See the [2026-12-03 monitoring report](ORGANIZATION_MONITORING_2026-12-03_0836IST.md) for job-level evidence.

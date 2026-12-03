@@ -168,7 +168,6 @@ Every repository's branch listing returned `protected: true` for `main`, `dev` a
 3. Preserve the dependency and policy gates while owner/dependency review proceeds.
 4. Recalculate percentages only if evidence changes an epic/workstream classification; otherwise retain the same weighted scores.
 
-
 ## Final documentation-head CI reconciliation — 2026-12-03
 
 JARVIS run 47025612957 completed **SUCCESS** on `aee3d168338b6cecdcf8ff5999d123d9501964d1`: android-build, validate and vscode-extension passed; vscode-extension-host was skipped. Templates run 47025719454 completed **FAILURE** on `8c267ab28a207261f1a945d9908dadcb15cd14b2`: high/critical dependency audit failed; container/static-security and generated-project install/build passed. The organization report commit `b6bbb1c9ff0f3d78d33da957b5fd1074626181dd` triggered governance run 47026075148, which was queued at the last poll; no conclusion is inferred.

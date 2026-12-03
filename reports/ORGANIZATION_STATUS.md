@@ -27,7 +27,7 @@ The current status of the ASAA1229 organization repository itself. Dated snapsho
 - [2026-11-20](ORGANIZATION_STATUS_2026-11-20.md)
 - [2026-11-14](ORGANIZATION_STATUS_2026-11-14.md)
 
-# Organization Status
+## Current organization status
 
 **Assessment date:** 2026-12-02  
 **Repository:** ASAA1229/organization  
@@ -89,7 +89,6 @@ Current branch flags show `main`, `dev`, and `new` protected in all six reposito
 No open issues or pull requests were returned by the organization-scoped searches. Jenkins is in use; paid Nexus remains intentionally paused and is not a blocker. Branch promotion timing is owner-controlled and is not a blocker.
 
 See [the superseding monitoring snapshot](ORGANIZATION_MONITORING_2026-12-02_0824IST.md) for exact branch heads, workflow IDs, scoring, risks and remaining work. Historical dated reports remain unchanged.
-
 
 ## Monitoring reconciliation — 2026-12-03
 

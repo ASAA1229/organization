@@ -73,33 +73,39 @@ Workflow evidence is exact-run and exact-SHA scoped. A green product workflow do
 ## Per-project current priorities
 
 ### ASAA
+
 1. Investigate Organization gates failure on dev; preserve the successful application/API/Web/PostgreSQL checks.
 2. Keep production NO-GO until production database, identity/MFA, full authorization/tenant isolation, independent security review, recovery objectives, business UAT and operational ownership are evidenced.
 3. Reconcile the 12-epic register with current implementation and exact-head test evidence; the existing epic table is stale.
 
 ### JARVIS
+
 1. Diagnose the failed Organization gates on new and dev; product CI passed on new.
 2. Physical Windows voice and two Android-device acceptance remain outstanding.
 3. Verify multitasking/DAG recovery and cross-platform adapters on target platforms; preserve local-first/no-paid-cloud constraints.
 4. Jenkins can be monitored; paid Nexus remains paused, not a blocker.
 
 ### Portfolio
+
 1. Investigate Organization gates failure on new and dev while retaining successful Portfolio CI/artifact-integrity and Verify portfolio results.
 2. Validate four-profile content and owner-managed resume/image lifecycle; hosted storage acceptance remains unverified.
 3. Close accessibility, performance, security, hosted deployment and owner acceptance gates.
 
 ### Templates
+
 1. Preserve latest successful CI on new.
 2. Verify live execution isolation, manual accessibility/screen-reader review, native Linux/AIX Environment Snapshot acceptance, and deployment/recovery.
 3. Keep Jenkins integration distinct from paid Nexus, which remains paused.
 
 ### Configuration
+
 1. Resolve dependency-approval failure on current new head without weakening approval rules or silently refreshing the approved dependency snapshot.
 2. Inspect the exact dependency/image delta; rerun Platform CI and Organization Policy CI on the resulting exact SHA.
 3. Validate device enrollment, policy distribution, package delivery, identity/MFA, audit and rollback in the local zero-cost environment.
 4. Keep secrets and sensitive configuration values out of Git.
 
 ### organization
+
 1. Keep this repository as the onboarding, project-information, governance and portfolio-documentation source—not a coding project.
 2. Reconcile project purpose, functionality, features, scope, epics, status and pending work against each project's authoritative repository.
 3. Remove stale statements in older audit sections by adding dated superseding evidence; preserve historical audit records.

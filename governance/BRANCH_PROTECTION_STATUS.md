@@ -37,7 +37,6 @@ The detailed protection endpoint returned HTTP 403 for all six repositories duri
 
 **Risk remains HIGH:** require an owner-approved decision on review/check requirements, administrator enforcement and promotion-path policy. Do not change settings in this monitoring task. Current organization snapshot: [2026-12-02 08:24 IST report](../reports/ORGANIZATION_MONITORING_2026-12-02_0824IST.md).
 
-
 ## Current branch-flag reconciliation — 2026-12-03
 
 The six repository branch listings continue to report `protected: true` for `main`, `dev` and `new`, and `protected: false` for `fix` and `test`: 18/30 protected flags and 12/30 unprotected flags. The flag alone does not prove mandatory review, status-check or administrator-enforcement settings.

@@ -82,7 +82,6 @@ Owner action: name the holders of `project-owner`, `repository-admin`, `architec
 
 Branch promotion timing remains owner-controlled and is not a blocker. Paid Nexus integration remains intentionally paused and is not a blocker. Jenkins is in use. Historical risk rows are retained; this table is the current reconciliation.
 
-
 ## Risk reconciliation — 2026-12-03
 
 | Risk | Severity | Current evidence | Required response |
@@ -96,6 +95,5 @@ Branch promotion timing remains owner-controlled and is not a blocker. Paid Nexu
 | Product release acceptance | Critical | All five product repositories remain NO-GO; physical-device, production/runtime, independent security, recovery, UAT and owner acceptance remain incomplete. | Keep release gates closed until exact-SHA evidence and owner authorization exist. |
 
 Branch promotion timing is owner-controlled and not a blocker. Paid Nexus is intentionally paused and not a blocker. Jenkins is in use. See [the 2026-12-03 monitoring report](ORGANIZATION_MONITORING_2026-12-03_0836IST.md).
-
 
 JARVIS documentation-head CI 47025612957 passed. Templates documentation-head CI 47025719454 failed at dependency audit. Current details are in [the 2026-12-03 monitoring report](ORGANIZATION_MONITORING_2026-12-03_0836IST.md).
