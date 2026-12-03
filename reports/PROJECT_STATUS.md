@@ -318,3 +318,5 @@ Run 47026187256 failed Markdown lint with 22 diagnostics. Documentation-only for
 ## Organization documentation link-check follow-up — 2026-12-03
 
 Run 47026576221 on `organization:new` head `3c2dcfb0e94eef4c1469fb2a3a9f82dc2da60b45` reported zero Markdown lint errors, but the relative-link checker found one incorrect path in `reports/ORGANIZATION_STATUS.md`. The link now points to the report-local `RISK_AND_DEPENDENCY_REGISTER.md`. Governance validation passed; cross-project health/risk reporting was in progress. The new exact-head result remains NOT TESTED until the next run completes.
+
+The latest completed job-level evidence is Organization governance CI run 47026726770 on head `50e9b1767e842444aea4fd81f90f5030227b321b`: Markdown lint and relative-link checks passed, governance validation passed, change-control was skipped, and cross-project health/risk reporting remained in progress at last poll. The overall conclusion is not final until that job completes.
