@@ -26,6 +26,9 @@ The latest organization-wide evidence report is [ASAA1229 Organization Monitorin
 
 **Organization-wide progress indicator: 59.1%.** Repository estimates remain ASAA 47.9%, JARVIS 65.0%, Portfolio 55.6%, Templates 73.3%, Configuration 50.0% and organization 62.5%; none changed from the 2026-12-02 weighted baseline.
 
-The latest [ASAA1229 Organization Monitoring Report — 2026-12-03 08:36 IST](reports/ORGANIZATION_MONITORING_2026-12-03_0836IST.md) records exact branch heads, commit SHAs, workflow run IDs, security findings, failed jobs, remaining work and release posture. Portfolio and Templates dependency audits and Configuration policy checks remain failing; ASAA current-head CI is NOT TESTED; organization Markdown lint failed. JARVIS and Templates documentation-head runs were still in progress at the last poll.
+The latest [ASAA1229 Organization Monitoring Report — 2026-12-03 08:36 IST](reports/ORGANIZATION_MONITORING_2026-12-03_0836IST.md) records exact branch heads, commit SHAs, workflow run IDs, security findings, failed jobs, remaining work and release posture. Portfolio and Templates dependency audits and Configuration policy checks remain failing; ASAA current-head CI is NOT TESTED; organization Markdown lint failed. JARVIS documentation-head run 47025612957 passed; Templates documentation-head run 47025719454 failed its high/critical dependency audit.
 
 All five product repositories remain NO-GO. Jenkins is in use; paid Nexus remains intentionally paused and is not a blocker. Branch promotion timing remains owner-controlled and is not a blocker. Historical monitoring reports are preserved.
+
+
+JARVIS documentation-head CI has now passed (run 47025612957); Templates documentation-head CI has failed (run 47025719454). See the [current monitoring report](reports/ORGANIZATION_MONITORING_2026-12-03_0836IST.md).
