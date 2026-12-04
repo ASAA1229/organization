@@ -79,3 +79,11 @@ Governance engine, registry, validation and change control: 39 of 55 tasks IMPLE
 Repository registers carry 2026-11-14 to 2026-11-27 dates. Re-read them before quoting status; this page is a rollup, not fresh test evidence.
 
 Current monitoring reference — 2026-12-02: organization documentation/governance readiness estimate 68.0%; governance CI passed on new. Product project estimates and outstanding gates are maintained in the [current monitoring report](../../reports/ORGANIZATION_MONITORING_2026-12-02.md). The organization repository is documentation/governance-only, not a product-code repository.
+
+
+
+## Monitoring rollup — 2026-12-04
+
+The organization rollup was rechecked against each repository's current `new` head and exact-head workflow evidence. The progress method is 1.00 for complete, 0.75 for implemented but not fully integrated/accepted, 0.50 for partial and 0.00 for planned/pending/blocked. Current scores remain ASAA 47.9%, JARVIS 65.0%, Portfolio 55.6%, Templates 73.3%, Configuration 50.0% and organization 62.5%; the six-repository equal-weight mean is 59.1%. No epic classification changed.
+
+Current source heads and CI/security findings are in the [2026-12-04 organization monitoring report](../../reports/ORGANIZATION_MONITORING_2026-12-04_0838IST.md). JARVIS and organization passed exact-head CI; Portfolio and Templates failed high-severity dependency gates; Configuration failed dependency approval; ASAA exact-head CI is NOT TESTED. Local implementation completion is not acceptance or release evidence.
