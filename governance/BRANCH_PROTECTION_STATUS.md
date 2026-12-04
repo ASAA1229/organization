@@ -45,8 +45,6 @@ A fresh detailed branch-protection read returned HTTP 403 during this run. The 2
 
 Current report: [ASAA1229 Organization Monitoring — 2026-12-03 08:36 IST](../reports/ORGANIZATION_MONITORING_2026-12-03_0836IST.md).
 
-
-
 ## Branch-flag reconciliation — 2026-12-04 08:38 IST
 
 The current branch listing for all six repositories still reports `protected: true` for `main`, `dev` and `new`, and `protected: false` for `fix` and `test`: **18/30 protected flags; 12/30 unprotected flags**.
