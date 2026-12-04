@@ -320,3 +320,13 @@ Run 47026187256 failed Markdown lint with 22 diagnostics. Documentation-only for
 Run 47026576221 on `organization:new` head `3c2dcfb0e94eef4c1469fb2a3a9f82dc2da60b45` reported zero Markdown lint errors, but the relative-link checker found one incorrect path in `reports/ORGANIZATION_STATUS.md`. The link now points to the report-local `RISK_AND_DEPENDENCY_REGISTER.md`. Governance validation passed; cross-project health/risk reporting was in progress. The new exact-head result remains NOT TESTED until the next run completes.
 
 The latest completed job-level evidence is Organization governance CI run 47026726770 on head `50e9b1767e842444aea4fd81f90f5030227b321b`: Run 47026726770 completed SUCCESS: Markdown lint, relative-link check, governance validation and cross-project health/risk report passed; change-control was skipped. Report-head run 47026856192 completed SUCCESS, including cross-project health/risk reporting. Report-head run 47026952647 completed SUCCESS, including cross-project health/risk reporting. The latest report-head run 47027059485 had governance and Markdown/link checks in progress at last poll; overall status remains not final.
+
+
+
+## Monitoring addendum — 2026-12-04 08:38 IST
+
+The generated requirement/task progress section above remains the 2026-11-30 snapshot and was not edited between its generated markers. It is a separate requirements/lifecycle model and must not be conflated with the current weighted epic/workstream score.
+
+Current weighted epic/workstream progress, recalculated from the six repository epic registers, is ASAA 47.9%, JARVIS 65.0%, Portfolio 55.6%, Templates 73.3%, Configuration 50.0% and organization 62.5%; the equal-weight mean is **59.1%**. No epic classification changed.
+
+Latest exact-head evidence: JARVIS CI PASS (47025612957); organization governance CI PASS (47027146999, change-control skipped); Portfolio CI FAIL at high-severity `ws` audit (47025670087); Templates CI FAIL at high-severity `minimatch` audit (47025719454); Configuration policy CI FAIL at dependency approval (47025775291); ASAA exact-head CI **NOT TESTED**. See [the 2026-12-04 monitoring report](ORGANIZATION_MONITORING_2026-12-04_0838IST.md) for exact SHAs, job details and risks.
