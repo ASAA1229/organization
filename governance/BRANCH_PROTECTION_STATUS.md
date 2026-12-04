@@ -44,3 +44,13 @@ The six repository branch listings continue to report `protected: true` for `mai
 A fresh detailed branch-protection read returned HTTP 403 during this run. The 2026-12-01 detailed readback remains historical only: force-push/deletion protection was present, but required PR reviews/status checks, push restrictions and administrator enforcement were absent. Do not change repository settings as part of monitoring. Obtain an authorized current readback before declaring strict enforcement verified.
 
 Current report: [ASAA1229 Organization Monitoring — 2026-12-03 08:36 IST](../reports/ORGANIZATION_MONITORING_2026-12-03_0836IST.md).
+
+
+
+## Branch-flag reconciliation — 2026-12-04 08:38 IST
+
+The current branch listing for all six repositories still reports `protected: true` for `main`, `dev` and `new`, and `protected: false` for `fix` and `test`: **18/30 protected flags; 12/30 unprotected flags**.
+
+This flag does not prove mandatory pull-request reviews, required status checks, push restrictions or administrator enforcement. Detailed protection settings remain **NOT VERIFIED** in this assessment. The last detailed readback (2026-12-01) showed force-push/deletion protection but no required reviews/checks, no push restrictions and administrator enforcement off; a later detailed settings read returned HTTP 403.
+
+No repository settings were changed. Obtain an authorized current settings readback and owner decisions before declaring strict enforcement verified. See [the 2026-12-04 organization monitoring report](../reports/ORGANIZATION_MONITORING_2026-12-04_0838IST.md).
