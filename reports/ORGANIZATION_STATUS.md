@@ -99,3 +99,17 @@ The latest monitoring report is [ASAA1229 Organization Monitoring — 2026-12-03
 ## Documentation CI remediation — 2026-12-03
 
 The 2026-12-03 Markdown lint pass exposed two duplicate headings in this document: “Current state” and “Open items”. They are renamed in this documentation-only update. No governance policy or project-status content is changed. See [the current monitoring report](ORGANIZATION_MONITORING_2026-12-03_0836IST.md).
+
+
+
+## Monitoring reconciliation — 2026-12-04 08:38 IST
+
+**Documentation/governance progress: 62.5% (unchanged).** The ten-domain calculation remains five implemented but not integrated/accepted × 0.75 plus five partial × 0.50. The equal-weight six-repository progress indicator remains **59.1%**: ASAA 47.9%, JARVIS 65.0%, Portfolio 55.6%, Templates 73.3%, Configuration 50.0%, organization 62.5%.
+
+The latest report is [ASAA1229 Organization Monitoring — 2026-12-04 08:38 IST](ORGANIZATION_MONITORING_2026-12-04_0838IST.md). It records exact branch heads, workflow IDs, current-head CI results, security findings, scoring and remaining work.
+
+Organization governance CI passed on exact `new` head `2f6597c70499ee7047e0a585c3a19b1490651958` in run 47027146999: Markdown lint/link validation, governance checks and cross-project health/risk reporting passed; change-control was skipped. This is documentation/governance CI evidence, not owner acceptance or promotion authorization.
+
+Current branch flags remain 18/30 protected (`main`, `dev`, `new`) and 12/30 unprotected (`fix`, `test`). Detailed required-review/status-check/administrator settings are NOT VERIFIED in this assessment; the last detailed readback (2026-12-01) did not show mandatory reviews or checks, and the later settings read returned HTTP 403.
+
+All five product repositories remain NO-GO. Jenkins remains in use; paid Nexus is intentionally paused and is not a blocker. Branch promotion timing is owner-controlled and is not a blocker. Historical reports are preserved.
