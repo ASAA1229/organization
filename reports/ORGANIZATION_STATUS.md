@@ -100,8 +100,6 @@ The latest monitoring report is [ASAA1229 Organization Monitoring — 2026-12-03
 
 The 2026-12-03 Markdown lint pass exposed two duplicate headings in this document: “Current state” and “Open items”. They are renamed in this documentation-only update. No governance policy or project-status content is changed. See [the current monitoring report](ORGANIZATION_MONITORING_2026-12-03_0836IST.md).
 
-
-
 ## Monitoring reconciliation — 2026-12-04 08:38 IST
 
 **Documentation/governance progress: 62.5% (unchanged).** The ten-domain calculation remains five implemented but not integrated/accepted × 0.75 plus five partial × 0.50. The equal-weight six-repository progress indicator remains **59.1%**: ASAA 47.9%, JARVIS 65.0%, Portfolio 55.6%, Templates 73.3%, Configuration 50.0%, organization 62.5%.
