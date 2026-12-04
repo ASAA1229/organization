@@ -321,8 +321,6 @@ Run 47026576221 on `organization:new` head `3c2dcfb0e94eef4c1469fb2a3a9f82dc2da6
 
 The latest completed job-level evidence is Organization governance CI run 47026726770 on head `50e9b1767e842444aea4fd81f90f5030227b321b`: Run 47026726770 completed SUCCESS: Markdown lint, relative-link check, governance validation and cross-project health/risk report passed; change-control was skipped. Report-head run 47026856192 completed SUCCESS, including cross-project health/risk reporting. Report-head run 47026952647 completed SUCCESS, including cross-project health/risk reporting. The latest report-head run 47027059485 had governance and Markdown/link checks in progress at last poll; overall status remains not final.
 
-
-
 ## Monitoring addendum — 2026-12-04 08:38 IST
 
 The generated requirement/task progress section above remains the 2026-11-30 snapshot and was not edited between its generated markers. It is a separate requirements/lifecycle model and must not be conflated with the current weighted epic/workstream score.
