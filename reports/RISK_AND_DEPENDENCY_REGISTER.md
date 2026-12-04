@@ -107,3 +107,19 @@ Markdown lint run 47026187256 reported 22 findings; formatting-only remediation 
 Run 47026576221 reported zero Markdown lint errors but failed the relative-link check on one incorrect path in `reports/ORGANIZATION_STATUS.md`. The path is corrected in this documentation-only update. Await a new exact-head governance run before closing the documentation validation risk.
 
 Organization documentation validation passed on run 47026726770: Markdown lint, relative-link check, governance and cross-project health/risk report all passed. Report-head run 47026856192 completed SUCCESS, including cross-project health/risk reporting. The subsequent run 47026952647 completed SUCCESS, including cross-project health/risk reporting. The latest report-head run 47027059485 had governance and Markdown/link checks in progress at last poll; keep the newest conclusion open. Keep the newest report-head conclusion open until that job completes.
+
+
+
+## Monitoring risk reconciliation — 2026-12-04 08:38 IST
+
+| Risk | Severity | Current evidence | Required response |
+|---|---|---|---|
+| Portfolio dependency vulnerabilities | High | Exact `new` head `b395d82b4507ee0c5040d50b621c39f15b553e5f`, run 47025670087: five high-severity `ws` vulnerability occurrences through Miniflare/Wrangler/env-runner; GHSA-37g9-w4hg-h9qr. Downstream validation and E2E/browser jobs skipped. | Review a compatible dependency/lockfile resolution; preserve the high/critical audit gate; rerun full CI. |
+| Templates dependency vulnerability | High | Exact `new` head `8c267ab28a207261f1a945d9908dadcb15cd14b2`, run 47025719454: one high-severity `minimatch` vulnerability with GHSA-cf2h-pxjq-68xw, GHSA-c859-jr93-m5j4 and GHSA-hqmv-qgp3-jx75. Core validation and E2E/accessibility skipped. | Review compatible dependency remediation and rerun the complete validation matrix. |
+| Configuration approval/policy gate | High | Exact `new` head `155fb99a8d70c9a345f3bf442f151f414e06acf5`, run 47025775291: one conflicting approval record, two missing approval references, three unrecorded-change warnings. Unit/schema tests passed; dependency-approval group failed. | Obtain owner decisions, reconcile approval references and record authorized changes in the append-only history ledger; rerun policy and Platform CI. |
+| ASAA current-head CI | High | Exact `new` head `86c56fc6088ffb283e710f1d5d8358264da3340a` has no observed push workflow run. Older PR checks on SHA `4551096a0c63497ee34b3f294fc9333976008827` included an Organization gates failure (46727900916). | Obtain exact-head CI and policy evidence; do not attribute the older failure or older application passes to the current SHA. |
+| Branch enforcement | High | 18/30 branch flags protected, 12/30 unprotected. Detailed review/check/admin enforcement is NOT VERIFIED; last detailed readback was 2026-12-01 and later endpoint read returned HTTP 403. | Obtain authorized current settings readback and owner decisions; monitoring makes no settings changes. |
+| Product release acceptance | Critical | All five product repositories remain NO-GO; physical-device, hosted/runtime, independent security, recovery, UAT and owner acceptance evidence remain incomplete. | Keep release gates closed until exact-SHA evidence and owner authorization exist. |
+| Organization documentation CI | Low | Exact `new` head `2f6597c70499ee7047e0a585c3a19b1490651958`, run 47027146999 SUCCESS; Markdown/link, governance and cross-project report jobs passed; change-control skipped. | Maintain documentation CI and keep change-control/promotion authorization separate. |
+
+Branch promotion timing remains owner-controlled and is not a blocker. Jenkins remains in use; paid Nexus is intentionally paused and is not a blocker. See the [2026-12-04 organization monitoring report](ORGANIZATION_MONITORING_2026-12-04_0838IST.md).
