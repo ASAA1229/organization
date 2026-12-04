@@ -108,8 +108,6 @@ Run 47026576221 reported zero Markdown lint errors but failed the relative-link 
 
 Organization documentation validation passed on run 47026726770: Markdown lint, relative-link check, governance and cross-project health/risk report all passed. Report-head run 47026856192 completed SUCCESS, including cross-project health/risk reporting. The subsequent run 47026952647 completed SUCCESS, including cross-project health/risk reporting. The latest report-head run 47027059485 had governance and Markdown/link checks in progress at last poll; keep the newest conclusion open. Keep the newest report-head conclusion open until that job completes.
 
-
-
 ## Monitoring risk reconciliation — 2026-12-04 08:38 IST
 
 | Risk | Severity | Current evidence | Required response |
