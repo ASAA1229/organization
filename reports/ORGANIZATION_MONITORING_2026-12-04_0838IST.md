@@ -162,3 +162,22 @@ Detailed protection settings are **NOT VERIFIED** in this assessment. The last d
 4. Complete JARVIS physical-device and recovery acceptance; retain the exact-head product CI pass as product-pipeline evidence only.
 5. Maintain organization governance CI and obtain authorized current branch-protection settings evidence.
 6. Recalculate progress only when epic/workstream evidence changes; keep the current overall estimate at 59.1% until then.
+
+
+
+## Post-documentation refresh verification — 2026-12-04
+
+The four authoritative Markdown files in each product repository and the organization status/epic/risk/branch-governance Markdown files were refreshed on `new`. The subsequent branch-head read returned the following final working refs and exact-head workflow state:
+
+| Repository | Final `new` head after documentation refresh | Exact-head push run | State at last poll |
+|---|---|---:|---|
+| ASAA | `a7a0056689233591d01fd184e3fa105fd23ddd9f` | None found | **NOT TESTED** |
+| JARVIS | `1181edc2344cf50bd3a00555194663847904fc99` | [47257366494](https://github.com/ASAA1229/JARVIS/actions/runs/47257366494) | **IN PROGRESS**; extension tests passed, Android build and automated test suite still running; dependency audit/SBOM/TypeScript checks passed; extension-host skipped |
+| Portfolio | `c0b192f8a9099e6adcb1eb2b62327b7b42c196dc` | [47257404591](https://github.com/ASAA1229/Portfolio/actions/runs/47257404591) | **FAILURE**; high/critical dependency audit failed, four high-severity `ws` vulnerability occurrences reported, including GHSA-37g9-w4hg-h9qr; downstream SBOM/typecheck/lint/tests/build/artifact and browser/E2E jobs skipped |
+| Templates | `7be2d213d9cdd83c8b06931c8238dcc0a5b00549` | [47257441267](https://github.com/ASAA1229/Templates/actions/runs/47257441267) | **IN PROGRESS** at last poll; dependency audit step already failed with one high-severity `minimatch` vulnerability and GHSA-cf2h-pxjq-68xw, GHSA-c859-jr93-m5j4, GHSA-hqmv-qgp3-jx75; container and generated-project jobs still running |
+| Configuration | `9198278ec9e6867f7dd0cbe2caf071cd5ddb67db` | [47257477863](https://github.com/ASAA1229/Configuration/actions/runs/47257477863) | **FAILURE**; unit/schema validation passed, dependency approval failed with the same one approval conflict and two missing references; three unrecorded-change warnings remain |
+| organization | `e8b48e7fdde6e1c66f3adc9b69d499ce0de22acb` | [47257544298](https://github.com/ASAA1229/organization/actions/runs/47257544298) | **IN PROGRESS** at last poll; governance tests/data-model validation passed, registry validation and Markdown/link checks were still running; change-control skipped |
+
+The post-refresh Portfolio run reports **four** high-severity `ws` occurrences on the final refreshed head; the earlier five-occurrence result in run 47025670087 belongs to the prior head `b395d82b4507ee0c5040d50b621c39f15b553e5f`. The post-refresh Templates and Configuration results confirm the same dependency and approval findings on their refreshed heads. JARVIS and organization runs had not completed at the last poll, so their final conclusions are **NOT FINAL**. No exact-head run was found for refreshed ASAA.
+
+These documentation commits do not change epic classifications; all six progress scores remain unchanged at 59.1% organization-wide. The product CI and governance workflows were allowed to run normally; no gate was skipped or bypassed by the monitoring task. Historical reports remain unchanged.
