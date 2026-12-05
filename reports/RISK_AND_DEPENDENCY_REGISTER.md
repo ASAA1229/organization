@@ -121,3 +121,17 @@ Organization documentation validation passed on run 47026726770: Markdown lint, 
 | Organization documentation CI | Low | Exact `new` head `2f6597c70499ee7047e0a585c3a19b1490651958`, run 47027146999 SUCCESS; Markdown/link, governance and cross-project report jobs passed; change-control skipped. | Maintain documentation CI and keep change-control/promotion authorization separate. |
 
 Branch promotion timing remains owner-controlled and is not a blocker. Jenkins remains in use; paid Nexus is intentionally paused and is not a blocker. See the [2026-12-04 organization monitoring report](ORGANIZATION_MONITORING_2026-12-04_0838IST.md).
+
+## Monitoring risk reconciliation — 2026-12-05 08:34 IST
+
+| Risk | Severity | Current evidence | Required response |
+|---|---|---|---|
+| Portfolio dependency vulnerabilities | High | Exact new head c0b192f8a9099e6adcb1eb2b62327b7b42c196dc, run 47257404591: four high-severity ws occurrences involving GHSA-37g9-w4hg-h9qr. SBOM, typecheck, lint, tests, build, provenance and upload steps did not run after the gate; browser/E2E jobs skipped. | Review a compatible dependency/lockfile resolution; preserve the high/critical audit gate; rerun full CI. |
+| Templates dependency vulnerability | High | Exact new head 7be2d213d9cdd83c8b06931c8238dcc0a5b00549, run 47257441267: one high-severity minimatch finding with GHSA-cf2h-pxjq-68xw, GHSA-c859-jr93-m5j4 and GHSA-hqmv-qgp3-jx75. Container/static-security and generated-project build passed; core validation and E2E/accessibility skipped. | Review compatible dependency remediation and rerun complete validation. |
+| Configuration approval/policy gate | High | Exact new head 9198278ec9e6867f7dd0cbe2caf071cd5ddb67db, run 47257477863: cross-repository policy check failed. Same-head policy evidence records one conflicting approval, two missing approval references and three unrecorded-change warnings. | Obtain explicit owner decisions, reconcile references and append-only history, then rerun policy and Platform CI. |
+| ASAA current-head CI | High | Exact new head a7a0056689233591d01fd184e3fa105fd23ddd9f has no push workflow run returned. Older dev run 46727994941 failed change-control and cross-repository policy jobs. | Obtain exact-head application and policy evidence; do not attribute older failures or main passes to current new. |
+| Branch enforcement | High | Fresh listing: 18/30 protected flags, 12/30 unprotected. Mandatory review/check/admin enforcement remains NOT VERIFIED; detailed endpoint returned HTTP 403. | Obtain authorized current settings readback and owner decisions; monitoring makes no settings changes. |
+| Product release acceptance | Critical | All five product repositories remain NO-GO; production/hosted, physical-device, independent security, recovery, UAT and owner-acceptance evidence remains incomplete. | Keep release gates closed until exact-SHA evidence and owner authorization exist. |
+| Organization documentation CI | Low / improved | Exact new head 1cce503821e1fa7a501d7149ce6c745b8d036c11, run 47257864635 SUCCESS: governance, Markdown/link and cross-project report passed; change-control skipped. | Maintain documentation CI; keep change-control and promotion authorization separate. |
+
+Branch promotion timing remains owner-controlled and is not a blocker. Jenkins remains in use; paid Nexus is intentionally paused and is not a blocker. See the [2026-12-05 organization monitoring report](ORGANIZATION_MONITORING_2026-12-05_0834IST.md).
