@@ -85,3 +85,11 @@ Current monitoring reference — 2026-12-02: organization documentation/governan
 The organization rollup was rechecked against each repository's current `new` head and exact-head workflow evidence. The progress method is 1.00 for complete, 0.75 for implemented but not fully integrated/accepted, 0.50 for partial and 0.00 for planned/pending/blocked. Current scores remain ASAA 47.9%, JARVIS 65.0%, Portfolio 55.6%, Templates 73.3%, Configuration 50.0% and organization 62.5%; the six-repository equal-weight mean is 59.1%. No epic classification changed.
 
 Current source heads and CI/security findings are in the [2026-12-04 organization monitoring report](../../reports/ORGANIZATION_MONITORING_2026-12-04_0838IST.md). JARVIS and organization passed exact-head CI; Portfolio and Templates failed high-severity dependency gates; Configuration failed dependency approval; ASAA exact-head CI is NOT TESTED. Local implementation completion is not acceptance or release evidence.
+
+## Monitoring rollup — 2026-12-05 08:34 IST
+
+The current weighted epic/workstream scores remain ASAA 47.9%, JARVIS 65.0%, Portfolio 55.6%, Templates 73.3%, Configuration 50.0% and organization 62.5%; equal-weight six-repository mean **59.1%**. Method: complete 1.00, implemented but not fully integrated/accepted 0.75, partial 0.50, planned/partial 0.25, pending/not started/externally blocked 0.00. No epic classification changed.
+
+Latest exact-head evidence: JARVIS CI PASS (47257366494); organization governance/Markdown/link/cross-project report PASS (47257864635; change-control skipped); Portfolio CI FAIL at high-severity ws audit (47257404591); Templates CI FAIL at high-severity minimatch audit (47257441267); Configuration policy CI FAIL (47257477863); ASAA current new head NOT TESTED. Local implementation completion is not acceptance or release evidence.
+
+See the [2026-12-05 organization monitoring report](../../reports/ORGANIZATION_MONITORING_2026-12-05_0834IST.md) for exact SHAs, branch heads, workflow IDs, job results, risks and remaining work.
