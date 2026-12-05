@@ -52,3 +52,11 @@ The current branch listing for all six repositories still reports `protected: tr
 This flag does not prove mandatory pull-request reviews, required status checks, push restrictions or administrator enforcement. Detailed protection settings remain **NOT VERIFIED** in this assessment. The last detailed readback (2026-12-01) showed force-push/deletion protection but no required reviews/checks, no push restrictions and administrator enforcement off; a later detailed settings read returned HTTP 403.
 
 No repository settings were changed. Obtain an authorized current settings readback and owner decisions before declaring strict enforcement verified. See [the 2026-12-04 organization monitoring report](../reports/ORGANIZATION_MONITORING_2026-12-04_0838IST.md).
+
+## Branch-flag reconciliation — 2026-12-05 08:34 IST
+
+Fresh GitHub branch listings were read for all six repositories. Each still reports protected=true for main, dev and new, and protected=false for fix and test: **18/30 protected flags; 12/30 unprotected flags**. All five standard refs exist in every repository.
+
+The branch-list flag does not establish mandatory pull-request reviews, required status checks, push restrictions or administrator enforcement. Detailed protection settings remain **NOT VERIFIED** in this assessment. The last detailed readback (2026-12-01) is historical; a later detailed settings read returned HTTP 403. Do not describe strict enforcement as verified.
+
+No repository settings were changed. Obtain an authorized current settings readback and owner decisions before changing or declaring review/check requirements. See [the 2026-12-05 organization monitoring report](../reports/ORGANIZATION_MONITORING_2026-12-05_0834IST.md).
