@@ -328,3 +328,15 @@ The generated requirement/task progress section above remains the 2026-11-30 sna
 Current weighted epic/workstream progress, recalculated from the six repository epic registers, is ASAA 47.9%, JARVIS 65.0%, Portfolio 55.6%, Templates 73.3%, Configuration 50.0% and organization 62.5%; the equal-weight mean is **59.1%**. No epic classification changed.
 
 Latest exact-head evidence: JARVIS CI PASS (47025612957); organization governance CI PASS (47027146999, change-control skipped); Portfolio CI FAIL at high-severity `ws` audit (47025670087); Templates CI FAIL at high-severity `minimatch` audit (47025719454); Configuration policy CI FAIL at dependency approval (47025775291); ASAA exact-head CI **NOT TESTED**. See [the 2026-12-04 monitoring report](ORGANIZATION_MONITORING_2026-12-04_0838IST.md) for exact SHAs, job details and risks.
+
+## Monitoring addendum — 2026-12-05 08:34 IST
+
+The generated requirements/task-progress section above remains unchanged; it is a separate requirements/lifecycle model and must not be conflated with the weighted epic/workstream score.
+
+The six-repository weighted scores were recalculated from the current authoritative epic/workstream registers using the same method: complete 1.00; implemented but not fully integrated/accepted 0.75; partial 0.50; planned/partial 0.25; pending/not started/externally blocked 0.00. Score = sum of workstream weights divided by registered workstreams. The organization-wide indicator is the equal-weight mean of the six repository scores.
+
+Current scores remain ASAA 47.9%, JARVIS 65.0%, Portfolio 55.6%, Templates 73.3%, Configuration 50.0%, organization 62.5%; equal-weight mean **59.1%**. No epic classification changed.
+
+Current exact-head workflow evidence: JARVIS PASS (47257366494); organization governance/Markdown/link/cross-project checks PASS (47257864635; change-control SKIPPED); Portfolio FAIL at high-severity ws dependency audit (47257404591); Templates FAIL at high-severity minimatch dependency audit (47257441267); Configuration FAIL at dependency-approval policy check (47257477863); ASAA current new head **NOT TESTED**. ASAA main application checks passed on older main SHA 0775d5de4b646c4b2476270e08e305bc5b44cd93; those results do not validate current new.
+
+See [the 2026-12-05 monitoring report](ORGANIZATION_MONITORING_2026-12-05_0834IST.md) for all exact SHAs, branch heads, run/job IDs, scoring calculations and pending work.
