@@ -150,3 +150,17 @@ Branch promotion timing remains owner-controlled and is not a blocker. Jenkins r
 | Product release acceptance | Critical | All five product repositories remain NO-GO; production/hosted, physical-device, independent security, recovery, UAT and owner-acceptance evidence remains incomplete. | Keep release gates closed until exact-SHA evidence and owner authorization exist. |
 
 Branch promotion timing remains owner-controlled and is not a blocker. Jenkins remains in use; paid Nexus is intentionally paused and is not a blocker. See the [2026-12-06 organization monitoring report](ORGANIZATION_MONITORING_2026-12-06_0836IST.md).
+
+
+## Final documentation-head risk poll — 2026-12-06
+
+| Risk | Severity | Latest exact-head evidence |
+|---|---|---|
+| ASAA CI gap | High | Final docs-only `new` head `d661c120f787bc2c380ba31426061484014e9401`: no Actions run (**NOT TESTED**). |
+| JARVIS acceptance/CI | High | Final docs-only head run 47601758145 remains in progress; extension-host skipped; physical Windows/two-Android acceptance remains outstanding. |
+| Portfolio dependency security | High | Final docs-only head run 47601784807 failed the same four high-severity `ws` occurrences including GHSA-37g9-w4hg-h9qr; E2E/browser audit skipped. |
+| Templates dependency security | High | Final docs-only head run 47601809076 failed the same high-severity `minimatch` findings; core validation/E2E skipped. |
+| Configuration dependency approval | High | Final docs-only head run 47601842135 failed on the same three new dependency approvals; one approval conflict, two missing references and three unrecorded-change warnings. |
+| Organization documentation CI | Medium | Final report head `7324086a209e396380cde90192447a682ae1fc24`, run 47602004823: Markdown/link and governance jobs in progress; change-control skipped. |
+
+The five product repositories remain NO-GO. Branch protection remains 18/30 protected flags and 12/30 unprotected flags; detailed review/check/admin enforcement remains NOT VERIFIED due HTTP 403. Branch promotion timing remains owner-controlled; paid Nexus remains intentionally paused and is not a blocker. See [the 2026-12-06 monitoring report](ORGANIZATION_MONITORING_2026-12-06_0836IST.md).
