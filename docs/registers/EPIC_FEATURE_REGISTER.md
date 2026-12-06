@@ -94,7 +94,6 @@ Latest exact-head evidence: JARVIS CI PASS (47257366494); organization governanc
 
 See the [2026-12-05 organization monitoring report](../../reports/ORGANIZATION_MONITORING_2026-12-05_0834IST.md) for exact SHAs, branch heads, workflow IDs, job results, risks and remaining work.
 
-
 ## Monitoring rollup — 2026-12-06 08:36 IST
 
 The current weighted epic/workstream scores remain ASAA 47.9%, JARVIS 65.0%, Portfolio 55.6%, Templates 73.3%, Configuration 50.0% and organization 62.5%; equal-weight six-repository mean **59.1%**. Method: complete 1.00, implemented but not fully integrated/accepted 0.75, partial 0.50, planned/partial 0.25, pending/not started/externally blocked 0.00. No development, testing, integration or acceptance classification changed.
