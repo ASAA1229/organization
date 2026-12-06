@@ -93,3 +93,12 @@ The current weighted epic/workstream scores remain ASAA 47.9%, JARVIS 65.0%, Por
 Latest exact-head evidence: JARVIS CI PASS (47257366494); organization governance/Markdown/link/cross-project report PASS (47257864635; change-control skipped); Portfolio CI FAIL at high-severity ws audit (47257404591); Templates CI FAIL at high-severity minimatch audit (47257441267); Configuration policy CI FAIL (47257477863); ASAA current new head NOT TESTED. Local implementation completion is not acceptance or release evidence.
 
 See the [2026-12-05 organization monitoring report](../../reports/ORGANIZATION_MONITORING_2026-12-05_0834IST.md) for exact SHAs, branch heads, workflow IDs, job results, risks and remaining work.
+
+
+## Monitoring rollup — 2026-12-06 08:36 IST
+
+The current weighted epic/workstream scores remain ASAA 47.9%, JARVIS 65.0%, Portfolio 55.6%, Templates 73.3%, Configuration 50.0% and organization 62.5%; equal-weight six-repository mean **59.1%**. Method: complete 1.00, implemented but not fully integrated/accepted 0.75, partial 0.50, planned/partial 0.25, pending/not started/externally blocked 0.00. No development, testing, integration or acceptance classification changed.
+
+Current evidence: JARVIS exact-head CI 47257366494 passed with extension-host skipped; Portfolio exact-head CI 47257404591 failed high-severity `ws` audit; Templates exact-head CI 47257441267 failed high-severity `minimatch` audit while container/static-security and generated-project jobs passed; Configuration exact-head policy CI 47257477863 failed dependency approval; ASAA exact-head CI is NOT TESTED; organization governance CI 47471397380 passed with change-control skipped. The new product documentation-head runs were still pending/in progress at last poll; see the [2026-12-06 monitoring report](../../reports/ORGANIZATION_MONITORING_2026-12-06_0836IST.md).
+
+No epic is accepted or released by aggregate progress or CI alone. Preserve all repository-owned epic IDs and acceptance states.
