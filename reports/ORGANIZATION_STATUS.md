@@ -134,3 +134,10 @@ The latest report is [ASAA1229 Organization Monitoring — 2026-12-06 08:36 IST]
 The assessed organization `new` head `fcfeb0fbd90f598aaf3bac755400ef955304d761` passed Organization governance CI run 47471397380: Markdown lint/link validation, governance validation and cross-project health/risk report passed; change-control was skipped. This is documentation/governance CI evidence, not owner acceptance or promotion authorization.
 
 Product repositories remain NO-GO. Product documentation was reconciled on `new`; post-update JARVIS, Portfolio and Templates workflows were IN PROGRESS and Configuration was QUEUED at last poll; ASAA had no run on its final docs-only head. Do not assume their outcomes. Branch promotion timing remains owner-controlled; Jenkins remains in use; paid Nexus remains intentionally paused and is not a blocker. Historical reports are preserved.
+
+
+## Final documentation-head CI reconciliation — 2026-12-06
+
+The final product documentation-head poll supersedes the earlier in-progress/queued snapshot in the 08:36 assessment: ASAA `new` head `d661c120f787bc2c380ba31426061484014e9401` remains **NOT TESTED**; JARVIS run 47601758145 remains **IN PROGRESS** (validate and Android build in progress; extension unit tests passed; extension-host skipped); Portfolio run 47601784807 **FAILED** at the same high-severity `ws` audit; Templates run 47601809076 **FAILED** at the same high-severity `minimatch` audit; Configuration run 47601842135 **FAILED** at dependency approval with the same three owner decisions and approval/ledger findings.
+
+The latest organization report head `7324086a209e396380cde90192447a682ae1fc24` triggered governance CI run 47602004823. Markdown/link and governance jobs were still in progress at last poll; change-control was skipped. No final result is assumed. See the [2026-12-06 monitoring report](ORGANIZATION_MONITORING_2026-12-06_0836IST.md).
