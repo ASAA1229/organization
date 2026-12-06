@@ -353,3 +353,10 @@ Exact pre-documentation-head CI: ASAA current `new` head `a7a0056689233591d01fd1
 After the five product repositories' four-file documentation-only updates, final `new` heads are ASAA `d661c120f787bc2c380ba31426061484014e9401`, JARVIS `f5c62938b3f075b9c8bb9684604d112a40e65ba9`, Portfolio `c99a6e8fe0f8787ceb813baed16e209814c36e78`, Templates `1217d7e6740ae7d76d951634253eac1fee844477`, and Configuration `8fc06eb5dcfe8a10a347922df417d6b1dcfc496c`. Their new-head workflows were respectively NOT TESTED, IN PROGRESS (47601758145), IN PROGRESS (47601784807), IN PROGRESS (47601809076), and QUEUED (47601842135) at last poll. Do not infer success.
 
 See [the 2026-12-06 monitoring report](ORGANIZATION_MONITORING_2026-12-06_0836IST.md) for full branch heads, job IDs, findings, risks and remaining work. The generated progress block remains untouched.
+
+
+## Final documentation-head CI poll — 2026-12-06
+
+The post-update exact-head results are: ASAA `new` `d661c120f787bc2c380ba31426061484014e9401` — **NOT TESTED**; JARVIS run 47601758145 — **IN PROGRESS** (validate and Android build running; extension tests passed; extension-host skipped); Portfolio run 47601784807 — **FAILURE** at high-severity `ws` audit; Templates run 47601809076 — **FAILURE** at high-severity `minimatch` audit (container/static-security and generated-project jobs passed); Configuration run 47601842135 — **FAILURE** at dependency approval. These are workflow runs on the final documentation-only product heads; the prior completed exact-head application/policy evidence remains separately recorded in the dated monitoring report.
+
+Organization report head `7324086a209e396380cde90192447a682ae1fc24` is running Organization governance CI 47602004823; Markdown/link and governance jobs were in progress and change-control skipped at last poll. Do not assume a final conclusion. See [the 2026-12-06 organization monitoring report](ORGANIZATION_MONITORING_2026-12-06_0836IST.md). The generated progress model remains unchanged.
