@@ -340,3 +340,16 @@ Current scores remain ASAA 47.9%, JARVIS 65.0%, Portfolio 55.6%, Templates 73.3%
 Current exact-head workflow evidence: JARVIS PASS (47257366494); organization governance/Markdown/link/cross-project checks PASS (47257864635; change-control SKIPPED); Portfolio FAIL at high-severity ws dependency audit (47257404591); Templates FAIL at high-severity minimatch dependency audit (47257441267); Configuration FAIL at dependency-approval policy check (47257477863); ASAA current new head **NOT TESTED**. ASAA main application checks passed on older main SHA 0775d5de4b646c4b2476270e08e305bc5b44cd93; those results do not validate current new.
 
 See [the 2026-12-05 monitoring report](ORGANIZATION_MONITORING_2026-12-05_0834IST.md) for all exact SHAs, branch heads, run/job IDs, scoring calculations and pending work.
+
+
+## Live monitoring addendum — 2026-12-06 08:36 IST
+
+The generated requirement/task-progress section above is preserved unchanged; it is a separate requirements/lifecycle model and is not conflated with epic/workstream progress.
+
+The six-repository weighted scores remain ASAA 47.9%, JARVIS 65.0%, Portfolio 55.6%, Templates 73.3%, Configuration 50.0%, and organization 62.5%; equal-weight mean **59.1%**. Method: complete 1.00, implemented but not fully integrated/accepted 0.75, partial 0.50, planned/partial 0.25, pending/not started/externally blocked 0.00; sum of workstream weights divided by registered workstreams. No epic/workstream classification changed.
+
+Exact pre-documentation-head CI: ASAA current `new` head `a7a0056689233591d01fd184e3fa105fd23ddd9f` had no workflow (**NOT TESTED**); JARVIS run 47257366494 passed with extension-host skipped; Portfolio run 47257404591 failed high-severity `ws` audit; Templates run 47257441267 failed high-severity `minimatch` audit while container/static-security and generated-project jobs passed; Configuration run 47257477863 failed dependency approval; organization run 47471397380 passed Markdown/link, governance and cross-project health/risk jobs while change-control was skipped.
+
+After the five product repositories' four-file documentation-only updates, final `new` heads are ASAA `d661c120f787bc2c380ba31426061484014e9401`, JARVIS `f5c62938b3f075b9c8bb9684604d112a40e65ba9`, Portfolio `c99a6e8fe0f8787ceb813baed16e209814c36e78`, Templates `1217d7e6740ae7d76d951634253eac1fee844477`, and Configuration `8fc06eb5dcfe8a10a347922df417d6b1dcfc496c`. Their new-head workflows were respectively NOT TESTED, IN PROGRESS (47601758145), IN PROGRESS (47601784807), IN PROGRESS (47601809076), and QUEUED (47601842135) at last poll. Do not infer success.
+
+See [the 2026-12-06 monitoring report](ORGANIZATION_MONITORING_2026-12-06_0836IST.md) for full branch heads, job IDs, findings, risks and remaining work. The generated progress block remains untouched.
