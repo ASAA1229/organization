@@ -162,3 +162,11 @@ Branch promotion timing remains owner-controlled and is not a blocker. Jenkins r
 | Organization documentation CI | Medium | Final report head `7324086a209e396380cde90192447a682ae1fc24`, run 47602004823: Markdown/link and governance jobs in progress; change-control skipped. |
 
 The five product repositories remain NO-GO. Branch protection remains 18/30 protected flags and 12/30 unprotected flags; detailed review/check/admin enforcement remains NOT VERIFIED due HTTP 403. Branch promotion timing remains owner-controlled; paid Nexus remains intentionally paused and is not a blocker. See [the 2026-12-06 monitoring report](ORGANIZATION_MONITORING_2026-12-06_0836IST.md).
+
+## Monitoring risk update — 2026-12-06
+
+| Risk | Severity | Current evidence | Required response |
+|---|---|---|---|
+| JARVIS Android CI dependency-fetch rate limit | Medium / transient | Run 47601758145 on `f5c62938b3f075b9c8bb9684604d112a40e65ba9`: Android build failed after Maven Central returned HTTP 429 for multiple Gradle POM requests; 14 additional requests had the same cause. Validation and VS Code extension tests passed; extension-host skipped. | Treat as external rate limiting; obtain a later successful Android build/artifact without changing dependencies or bypassing integrity checks. New docs-only head `a4d6862aab9034583cb07b1fcfab468ecc5bc217` run 47602147913 was QUEUED at last poll. |
+
+The rate-limit failure does not change JARVIS's 65.0% weighted epic progress and is not evidence of a source defect. Physical-device and owner acceptance remain open. See [the 2026-12-06 monitoring report](ORGANIZATION_MONITORING_2026-12-06_0836IST.md).
