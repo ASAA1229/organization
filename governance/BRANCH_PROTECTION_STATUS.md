@@ -60,3 +60,12 @@ Fresh GitHub branch listings were read for all six repositories. Each still repo
 The branch-list flag does not establish mandatory pull-request reviews, required status checks, push restrictions or administrator enforcement. Detailed protection settings remain **NOT VERIFIED** in this assessment. The last detailed readback (2026-12-01) is historical; a later detailed settings read returned HTTP 403. Do not describe strict enforcement as verified.
 
 No repository settings were changed. Obtain an authorized current settings readback and owner decisions before changing or declaring review/check requirements. See [the 2026-12-05 organization monitoring report](../reports/ORGANIZATION_MONITORING_2026-12-05_0834IST.md).
+
+
+## Branch-flag reconciliation — 2026-12-06 08:36 IST
+
+Fresh branch listings were read for all six repositories. Each reports `protected: true` for `main`, `dev` and `new`, and `protected: false` for `fix` and `test`: **18/30 protected flags; 12/30 unprotected flags**. All five standard refs exist in each repository.
+
+A current detailed branch-protection read returned HTTP 403 (`Resource not accessible by integration`). Therefore mandatory PR reviews, required status checks, push restrictions and administrator enforcement remain **NOT VERIFIED**. The 2026-12-01 detailed readback is historical only; it reported force-push/deletion protection but no required reviews/checks, no push restrictions and administrator enforcement off. Do not describe strict enforcement as verified from the branch flag.
+
+No repository settings were changed. Obtain authorized current settings readback and owner decisions before declaring review/check requirements or modifying settings. See the [2026-12-06 organization monitoring report](../reports/ORGANIZATION_MONITORING_2026-12-06_0836IST.md).
