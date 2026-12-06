@@ -135,3 +135,18 @@ Branch promotion timing remains owner-controlled and is not a blocker. Jenkins r
 | Organization documentation CI | Low / improved | Exact new head 1cce503821e1fa7a501d7149ce6c745b8d036c11, run 47257864635 SUCCESS: governance, Markdown/link and cross-project report passed; change-control skipped. | Maintain documentation CI; keep change-control and promotion authorization separate. |
 
 Branch promotion timing remains owner-controlled and is not a blocker. Jenkins remains in use; paid Nexus is intentionally paused and is not a blocker. See the [2026-12-05 organization monitoring report](ORGANIZATION_MONITORING_2026-12-05_0834IST.md).
+
+
+## Monitoring risk reconciliation — 2026-12-06 08:36 IST
+
+| Risk | Severity | Current evidence | Required response |
+|---|---|---|---|
+| Portfolio dependency security | High | Exact `new` head `c0b192f8a9099e6adcb1eb2b62327b7b42c196dc`, run 47257404591: four high-severity `ws` occurrences including GHSA-37g9-w4hg-h9qr via `miniflare` / `env-runner`; downstream checks skipped. | Review a compatible remediation; do not force a breaking update or bypass audit; rerun all downstream checks. |
+| Templates dependency security | High | Exact `new` head `7be2d213d9cdd83c8b06931c8238dcc0a5b00549`, run 47257441267: high-severity `minimatch` advisories GHSA-cf2h-pxjq-68xw, GHSA-c859-jr93-m5j4 and GHSA-hqmv-qgp3-jx75. Container and generated-project jobs passed; core validation/E2E skipped. | Review compatible remediation; preserve audit gate and rerun full validation. |
+| Configuration approval/policy gate | High | Exact `new` head `9198278ec9e6867f7dd0cbe2caf071cd5ddb67db`, run 47257477863: three new dependency requests await owner decisions; one conflicting approval; two missing approval references; three unrecorded-change warnings. Unit/schema checks passed; drift group passed; Platform CI NOT TESTED. | Obtain explicit owner decisions, reconcile records and append-only history, preserve image pins, then rerun policy and Platform CI. |
+| ASAA exact-head CI | High | Current assessed `new` head `a7a0056689233591d01fd184e3fa105fd23ddd9f` had no workflow run. Older dev run 46727994941 failed change control and cross-repository policy checks. | Run application and Organization gates on exact candidate SHA; do not infer current-head success from main/dev runs. |
+| JARVIS acceptance | High | Exact-head CI 47257366494 passed; extension-host job skipped. Physical Windows and two-Android acceptance remain outstanding. | Run extension-host; complete physical-device, platform adapter, DAG recovery and owner acceptance. |
+| Branch enforcement | High | 18/30 branch flags protected; 12/30 unprotected. Detailed review/check/admin settings read returned HTTP 403. | Obtain authorized current settings readback and owner decisions; monitoring makes no settings changes. |
+| Product release acceptance | Critical | All five product repositories remain NO-GO; production/hosted, physical-device, independent security, recovery, UAT and owner-acceptance evidence remains incomplete. | Keep release gates closed until exact-SHA evidence and owner authorization exist. |
+
+Branch promotion timing remains owner-controlled and is not a blocker. Jenkins remains in use; paid Nexus is intentionally paused and is not a blocker. See the [2026-12-06 organization monitoring report](ORGANIZATION_MONITORING_2026-12-06_0836IST.md).
