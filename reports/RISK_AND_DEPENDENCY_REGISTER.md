@@ -136,7 +136,6 @@ Branch promotion timing remains owner-controlled and is not a blocker. Jenkins r
 
 Branch promotion timing remains owner-controlled and is not a blocker. Jenkins remains in use; paid Nexus is intentionally paused and is not a blocker. See the [2026-12-05 organization monitoring report](ORGANIZATION_MONITORING_2026-12-05_0834IST.md).
 
-
 ## Monitoring risk reconciliation — 2026-12-06 08:36 IST
 
 | Risk | Severity | Current evidence | Required response |
@@ -150,7 +149,6 @@ Branch promotion timing remains owner-controlled and is not a blocker. Jenkins r
 | Product release acceptance | Critical | All five product repositories remain NO-GO; production/hosted, physical-device, independent security, recovery, UAT and owner-acceptance evidence remains incomplete. | Keep release gates closed until exact-SHA evidence and owner authorization exist. |
 
 Branch promotion timing remains owner-controlled and is not a blocker. Jenkins remains in use; paid Nexus is intentionally paused and is not a blocker. See the [2026-12-06 organization monitoring report](ORGANIZATION_MONITORING_2026-12-06_0836IST.md).
-
 
 ## Final documentation-head risk poll — 2026-12-06
 
