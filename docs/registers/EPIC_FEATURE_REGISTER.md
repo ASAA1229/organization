@@ -101,3 +101,11 @@ The current weighted epic/workstream scores remain ASAA 47.9%, JARVIS 65.0%, Por
 Current evidence: JARVIS exact-head CI 47257366494 passed with extension-host skipped; Portfolio exact-head CI 47257404591 failed high-severity `ws` audit; Templates exact-head CI 47257441267 failed high-severity `minimatch` audit while container/static-security and generated-project jobs passed; Configuration exact-head policy CI 47257477863 failed dependency approval; ASAA exact-head CI is NOT TESTED; organization governance CI 47471397380 passed with change-control skipped. The new product documentation-head runs were still pending/in progress at last poll; see the [2026-12-06 monitoring report](../../reports/ORGANIZATION_MONITORING_2026-12-06_0836IST.md).
 
 No epic is accepted or released by aggregate progress or CI alone. Preserve all repository-owned epic IDs and acceptance states.
+
+## Monitoring rollup — 2026-12-07 08:53 IST
+
+The current weighted epic/workstream scores remain ASAA **47.9%**, JARVIS **65.0%**, Portfolio **55.6%**, Templates **73.3%**, Configuration **50.0%** and organization **62.5%**; equal-weight six-repository mean **59.1%**. Method: complete 1.00; implemented but not fully integrated/accepted 0.75; partial 0.50; planned/partial 0.25; pending/not started/externally blocked 0.00. No development, testing, integration or acceptance classification changed.
+
+Current exact-head evidence: ASAA `new` `d661c120f787bc2c380ba31426061484014e9401` NOT TESTED; JARVIS `a4d6862aab9034583cb07b1fcfab468ecc5bc217` CI PASS (47602147913; extension-host skipped); Portfolio `c99a6e8fe0f8787ceb813baed16e209814c36e78` CI FAIL (47601784807, high-severity `ws` audit); Templates `1217d7e6740ae7d76d951634253eac1fee844477` CI FAIL (47601809076, high-severity `minimatch` audit); Configuration `8fc06eb5dcfe8a10a347922df417d6b1dcfc496c` policy FAIL (47601842135; Platform CI NOT TESTED); organization `10eff38d660bcc98f48997a523ff6dea63df99d1` governance PASS (47602171791; Change control skipped).
+
+No epic below is Accepted or Released by aggregate progress or CI alone. Preserve repository-owned epic IDs and owner-acceptance states. See [the 2026-12-07 monitoring report](https://github.com/ASAA1229/organization/blob/new/reports/ORGANIZATION_MONITORING_2026-12-07_0853IST.md) for the full evidence and remaining work.
