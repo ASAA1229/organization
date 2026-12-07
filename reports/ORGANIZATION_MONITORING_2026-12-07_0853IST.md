@@ -257,3 +257,18 @@ The preceding product documentation-head runs completed with the same findings: 
 The final organization report-head workflow 47742714717 passed Markdown/link validation, governance validation and cross-project health/risk reporting. Change control was skipped. This confirms documentation/governance CI only; it does not grant owner acceptance or release authorization.
 
 The second documentation pass updated the same four authoritative Markdown paths in each product repository; it did not add new paths. Across the six repositories, **26 unique Markdown paths** were updated or created, and all compare results contain only `.md` paths. Historical reports remain intact. The organization `new` head at the time of this addendum update is the report commit's parent; this addendum itself is the final documentation commit for the assessment.
+
+## Final exact-head CI reconciliation — 2026-12-07 08:53 IST
+
+A further poll of the final product documentation heads supersedes the prior in-progress/NOT TESTED snapshot in section 5.2 where a completed result is now available:
+
+| Repository | Final `new` head | Latest exact-head workflow | Result at final poll |
+|---|---|---|---|
+| ASAA | `209106e2e12afd9b388cdce8cc0812c5ac99934b` | — | No run returned: **NOT TESTED** |
+| JARVIS | `e26c26aeea9bfe6cc6fe049df7c02c672e3b2c01` | 47742844290 | **IN PROGRESS**. Android build 146377825997 and validation 146377826372 still running; VS Code extension 146377826242 passed; extension-host 146377827980 skipped. |
+| Portfolio | `efb671dc412d66525cf96030ffc0a734f7a24735` | 47742882924 | **FAILURE**. Verify job 146377936516 failed at the high-severity `ws` gate (four high-severity occurrences, GHSA-37g9-w4hg-h9qr); SBOM, typecheck, lint, tests, build, bundle, manifest/provenance skipped; browser-audit 146378334225 and E2E 146378334989 skipped. |
+| Templates | `27d7ace144c41f50bc156b74866fb29841172891` | 47742915086 | **IN PROGRESS**. Main validation job 146378049969 failed at high-severity `minimatch` audit (three advisories); generated-project job 146378050291 and container/static-security job 146378050372 were still running at last poll. Migration, core validation, performance, smoke, certification and E2E/accessibility were skipped after the audit failure. |
+| Configuration | `066804cbd632682dbacaa2c040868128b2275940` | 47742943294 | **FAILURE**. Cross-repository policy job 146378134982 failed dependency approval with the same three pending owner decisions, approval conflict, two missing references, 5-vs-4 image occurrence discrepancy and three unrecorded-change warnings. Platform CI **NOT TESTED**. |
+| organization | `8be631feef38627c27be65d0a204ffb8cebaa164` | 47743023063 | **IN PROGRESS**. Markdown/link job 146378386450 and governance job 146378386750 passed; change-control 146378387647 skipped; cross-project health/risk job 146378439520 still running. |
+
+The final Portfolio, Templates and Configuration logs reconfirm the same findings already recorded in section 6; no dependency or implementation changes were made. JARVIS's prior assessed-head run 47602147913 remains SUCCESS, but the newer final documentation-head run 47742844290 is not complete. Do not treat its in-progress validation/Android jobs as passed. The current organization-head cross-project report is still in progress; no final result is assumed.
