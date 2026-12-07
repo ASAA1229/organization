@@ -323,4 +323,10 @@ The final product epic-register references are now on the following `new` heads:
  
 The latest completed exact-head evidence immediately before this epic-register-only refresh remains: JARVIS run 47742844290 SUCCESS (extension-host skipped); Portfolio run 47742882924 FAILURE at the `ws` audit; Templates run 47742915086 FAILURE at the `minimatch` audit; Configuration run 47742943294 FAILURE at dependency approval. The new JARVIS/Portfolio/Templates runs are not complete and must not be assumed successful.
 
-The organization `new` head before this report update is `080022e06d885364c70fc4cf280b05f9b93b8035`; Organization governance CI run 47743409504 was **QUEUED** at last poll. This report update is the final documentation commit for the assessment; its own triggered workflow result is not assumed.
+The organization `new` head before this report update is `080022e06d885364c70fc4cf280b05f9b93b8035`; Organization governance CI run 47743409504 is **IN PROGRESS**: governance job 146379620878 and Markdown/link job 146379621172 passed; change-control job 146379622617 was skipped; cross-project health/risk job 146379688011 remained in progress. This report update is the final documentation commit for the assessment; its own triggered workflow result is not assumed.
+
+## Final organization workflow poll — 2026-12-07 08:53 IST
+
+Organization governance CI run 47743409504 on parent head `080022e06d885364c70fc4cf280b05f9b93b8035` is still **IN PROGRESS**. Governance and Markdown/link checks passed, Change control was skipped, and cross-project health/risk job 146379688011 remained in progress. No final conclusion is assumed.
+
+The current report parent head before this update is `1df7206cc9b3f2102fe1f29c067dd5b519f332b0`; no exact-head push run was returned for that SHA at last poll (**NOT TESTED**). This report update is the final documentation commit for the assessment; its own triggered workflow result is not assumed.
