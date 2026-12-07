@@ -66,7 +66,7 @@ All full SHAs below were read from the GitHub branch listing after the documenta
 | Configuration | `test` | `c6056aeaa19b09bc2be504dee9585ced667b47fa` | false |
 | organization | `main` | `29b81e52cb19aabb5637954558836323f27bd771` | true |
 | organization | `dev` | `7c612df3dcbfd929f905533b8f090a9f8a81d723` | true |
-| organization | `new` | `0438a21bd147c38200f4df1ee3d6e75ca1de1a37` | true |
+| organization | `new` | `f754368250e7b996c88d96d7b917cf13ef3eac36` | true |
 | organization | `fix` | `ba45950edf8983f50281d3ff61d1c987af58f125` | false |
 | organization | `test` | `ba45950edf8983f50281d3ff61d1c987af58f125` | false |
 
@@ -284,3 +284,11 @@ This report's current `new` head before the present table correction is `1572303
 Organization governance CI run 47743103567 on parent head `fd5ef2c82203c9619c152a74413b1f6b28ed5d91` has now completed **SUCCESS**. Markdown/link job 146378638400, governance job 146378638738 and cross-project health/risk job 146378685897 passed; change-control job 146378640175 was **SKIPPED**.
 
 The immediately preceding report parent head `0438a21bd147c38200f4df1ee3d6e75ca1de1a37` has governance CI run 47743153719 **IN PROGRESS**: Markdown/link job 146378811351 and governance job 146378811728 passed; change-control job 146378812995 skipped; cross-project health/risk job 146378871943 remained in progress. The present report update is the final documentation commit for this assessment; its own triggered workflow result is not assumed.
+
+## Final JARVIS and organization workflow poll — 2026-12-07 08:53 IST
+
+JARVIS run 47742844290 on final product documentation head `e26c26aeea9bfe6cc6fe049df7c02c672e3b2c01` has completed **SUCCESS**. Validation job 146377826372, Android build 146377825997 and VS Code extension job 146377826242 passed. VS Code extension-host job 146377827980 was **SKIPPED**. This closes the transient Maven Central HTTP 429 build issue for CI on this exact head; physical Windows/two-Android acceptance and extension-host remain open.
+
+Organization governance run 47743153719 on parent head `15723031314ba1e2f300d752d6b942be7d732d2d` completed **SUCCESS**: Markdown/link job 146378811351, governance job 146378811728 and cross-project report job 146378871943 passed; change-control job 146378812995 was **SKIPPED**.
+
+The current organization report parent head `f754368250e7b996c88d96d7b917cf13ef3eac36` has governance run 47743201322 **IN PROGRESS**: Markdown/link job 146378962466 and governance job 146378962277 passed; change-control job 146378964406 skipped; cross-project health/risk job 146379007612 remained in progress. This report update is the final documentation commit for the assessment; its own triggered workflow result is not assumed.
