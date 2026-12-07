@@ -170,3 +170,17 @@ The five product repositories remain NO-GO. Branch protection remains 18/30 prot
 | JARVIS Android CI dependency-fetch rate limit | Medium / transient | Run 47601758145 on `f5c62938b3f075b9c8bb9684604d112a40e65ba9`: Android build failed after Maven Central returned HTTP 429 for multiple Gradle POM requests; 14 additional requests had the same cause. Validation and VS Code extension tests passed; extension-host skipped. | Treat as external rate limiting; obtain a later successful Android build/artifact without changing dependencies or bypassing integrity checks. New docs-only head `a4d6862aab9034583cb07b1fcfab468ecc5bc217` run 47602147913 was QUEUED at last poll. |
 
 The rate-limit failure does not change JARVIS's 65.0% weighted epic progress and is not evidence of a source defect. Physical-device and owner acceptance remain open. See [the 2026-12-06 monitoring report](ORGANIZATION_MONITORING_2026-12-06_0836IST.md).
+
+## Monitoring risk update — 2026-12-07 08:53 IST
+
+| Risk | Severity | Current exact-head evidence | Required response |
+|---|---|---|---|
+| ASAA current-head CI gap | High | `new` head `d661c120f787bc2c380ba31426061484014e9401`: no exact-head push run (**NOT TESTED**). | Obtain application and Organization-gates evidence on a future exact candidate; do not reuse older branch results. |
+| JARVIS physical acceptance | High | `new` head `a4d6862aab9034583cb07b1fcfab468ecc5bc217`, run 47602147913 **PASS**; extension-host skipped; separate Organization Policy run NOT TESTED. | Complete extension-host, physical Windows/two-Android and real-platform/DAG recovery acceptance. |
+| Portfolio dependency security | High | Run 47601784807 failed high-severity `ws` audit: four occurrences, including GHSA-37g9-w4hg-h9qr; downstream SBOM/tests/build/E2E/browser jobs skipped. | Review compatible dependency remediation; preserve audit gate; rerun full exact-SHA matrix. |
+| Templates dependency security | High | Run 47601809076 failed high-severity `minimatch` audit (three advisories); container/static-security and generated-project build passed; core validation/E2E skipped. | Review compatible remediation; rerun complete validation/certification/accessibility matrix. |
+| Configuration approval integrity | High | Run 47601842135 failed dependency approval: three pending owner decisions, one conflict, two missing approval references, ASAA image occurrence 5 vs snapshot 4, three unrecorded-change warnings. Platform CI NOT TESTED. | Owner decisions and ledger reconciliation; no auto-approval or silent snapshot refresh; rerun both gates. |
+| Branch governance enforcement | High | 18/30 protected flags; 12/30 unprotected. Detailed settings read HTTP 403. | Obtain authorized settings readback and owner decisions; do not infer required reviews/checks/admin enforcement. |
+| Organization change control | Medium | Run 47602171791 passed Markdown/link, governance and cross-project health/risk jobs; Change control skipped. | Keep change-control status distinct from successful documentation validation and owner acceptance. |
+
+The organization-wide progress indicator remains **59.1%**; no implementation epic classification changed. All five product repositories remain NO-GO. Branch promotion timing remains owner-controlled and is not a blocker; paid Nexus remains intentionally paused and is not a blocker. See [the 2026-12-07 monitoring report](https://github.com/ASAA1229/organization/blob/new/reports/ORGANIZATION_MONITORING_2026-12-07_0853IST.md).
