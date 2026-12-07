@@ -68,3 +68,11 @@ Fresh branch listings were read for all six repositories. Each reports `protecte
 A current detailed branch-protection read returned HTTP 403 (`Resource not accessible by integration`). Therefore mandatory PR reviews, required status checks, push restrictions and administrator enforcement remain **NOT VERIFIED**. The 2026-12-01 detailed readback is historical only; it reported force-push/deletion protection but no required reviews/checks, no push restrictions and administrator enforcement off. Do not describe strict enforcement as verified from the branch flag.
 
 No repository settings were changed. Obtain authorized current settings readback and owner decisions before declaring review/check requirements or modifying settings. See the [2026-12-06 organization monitoring report](../reports/ORGANIZATION_MONITORING_2026-12-06_0836IST.md).
+
+## Branch-flag reconciliation — 2026-12-07 08:53 IST
+
+Fresh branch listings were read for all six repositories. Each reports `protected: true` for `main`, `dev` and `new`, and `protected: false` for `fix` and `test`: **18/30 protected flags; 12/30 unprotected flags**. All five standard refs exist in each repository.
+
+A current detailed branch-protection read returned HTTP 403 (`Resource not accessible by integration`). Mandatory PR reviews, required status checks, push restrictions and administrator enforcement therefore remain **NOT VERIFIED**. The 2026-12-01 detailed readback is historical only; it reported force-push/deletion protection but no required reviews/checks, no push restrictions and administrator enforcement off. Do not describe strict enforcement as verified from the branch flag.
+
+No repository settings were changed. Obtain authorized current settings readback and owner decisions before declaring review/check requirements or changing protection. See [the 2026-12-07 monitoring report](https://github.com/ASAA1229/organization/blob/new/reports/ORGANIZATION_MONITORING_2026-12-07_0853IST.md).
