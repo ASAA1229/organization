@@ -66,7 +66,7 @@ All full SHAs below were read from the GitHub branch listing after the documenta
 | Configuration | `test` | `c6056aeaa19b09bc2be504dee9585ced667b47fa` | false |
 | organization | `main` | `29b81e52cb19aabb5637954558836323f27bd771` | true |
 | organization | `dev` | `7c612df3dcbfd929f905533b8f090a9f8a81d723` | true |
-| organization | `new` | `15723031314ba1e2f300d752d6b942be7d732d2d` | true |
+| organization | `new` | `0438a21bd147c38200f4df1ee3d6e75ca1de1a37` | true |
 | organization | `fix` | `ba45950edf8983f50281d3ff61d1c987af58f125` | false |
 | organization | `test` | `ba45950edf8983f50281d3ff61d1c987af58f125` | false |
 
@@ -278,3 +278,9 @@ The final Portfolio, Templates and Configuration logs reconfirm the same finding
 After the final exact-head reconciliation, organization `new` head `fd5ef2c82203c9619c152a74413b1f6b28ed5d91` triggered Organization governance CI run 47743103567. At the last poll, Markdown/link job 146378638400 and governance job 146378638738 were **IN PROGRESS**; change-control job 146378640175 was **SKIPPED**; the cross-project health/risk job was not yet returned in the first-page job listing. No final result is assumed.
 
 This report's current `new` head before the present table correction is `15723031314ba1e2f300d752d6b942be7d732d2d`; the exact-head push lookup returned no run for that SHA (**NOT TESTED**). The `organization` branch row above records that parent SHA; this report update is the resulting current documentation head. All organization report changes remain Markdown-only.
+
+## Organization governance completion poll — 2026-12-07 08:53 IST
+
+Organization governance CI run 47743103567 on parent head `fd5ef2c82203c9619c152a74413b1f6b28ed5d91` has now completed **SUCCESS**. Markdown/link job 146378638400, governance job 146378638738 and cross-project health/risk job 146378685897 passed; change-control job 146378640175 was **SKIPPED**.
+
+The immediately preceding report parent head `0438a21bd147c38200f4df1ee3d6e75ca1de1a37` has governance CI run 47743153719 **IN PROGRESS**: Markdown/link job 146378811351 and governance job 146378811728 passed; change-control job 146378812995 skipped; cross-project health/risk job 146378871943 remained in progress. The present report update is the final documentation commit for this assessment; its own triggered workflow result is not assumed.
