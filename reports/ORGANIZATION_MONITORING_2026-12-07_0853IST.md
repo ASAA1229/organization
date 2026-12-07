@@ -66,7 +66,7 @@ All full SHAs below were read from the GitHub branch listing after the documenta
 | Configuration | `test` | `c6056aeaa19b09bc2be504dee9585ced667b47fa` | false |
 | organization | `main` | `29b81e52cb19aabb5637954558836323f27bd771` | true |
 | organization | `dev` | `7c612df3dcbfd929f905533b8f090a9f8a81d723` | true |
-| organization | `new` | `f5e06dfa704d0fbd6b26357d64526ef415b8d4fa` | true |
+| organization | `new` | `2473f2c1e09f5a4305af6486e351c91b96394101` | true |
 | organization | `fix` | `ba45950edf8983f50281d3ff61d1c987af58f125` | false |
 | organization | `test` | `ba45950edf8983f50281d3ff61d1c987af58f125` | false |
 
@@ -334,3 +334,17 @@ The current report parent head before this update is `1df7206cc9b3f2102fe1f29c06
 ## Markdown lint correction — 2026-12-07 08:53 IST
 
 Organization governance run 47743505448 on parent head `f5e06dfa704d0fbd6b26357d64526ef415b8d4fa` failed the Markdown lint step with one MD009 finding: a whitespace-only blank line at line 323 in this report. Governance passed; Change control was skipped; the cross-project health/risk job was still in progress. The whitespace-only line has been removed in this documentation-only correction. A new exact-head workflow is expected; its result is **NOT TESTED** until returned. No other content or implementation files were changed.
+
+## Final post-epic-register workflow poll — 2026-12-07 08:53 IST
+
+Latest exact-head results after the product `EPIC_REGISTER.md` refresh:
+
+| Repository | Final `new` head | Workflow / job | Latest state |
+|---|---|---|---|
+| ASAA | `695c680748180586b0059e557352da2ceba43f3f` | — | No exact-head run: **NOT TESTED**. Last `new` runs 46727900069/46727900110/46727900086 passed and Organization gates 46727900916 failed on older SHA `4551096a0c63497ee34b3f294fc9333976008827`. |
+| JARVIS | `581fafd95a2a434e06418215a48cfb7bda1a28a0` | 47743346979 | **IN PROGRESS**. Android build 146379430891 and validation 146379431192 still running; VS Code extension 146379431178 passed; extension-host 146379432424 skipped. |
+| Portfolio | `15a5e68ae4ed924828792e4dcb36279b3b2a4927` | 47743350628 / verify 146379443288 | **FAILURE** at high-severity `ws` audit: four high-severity occurrences including GHSA-37g9-w4hg-h9qr. SBOM, typecheck, lint, tests, build, bundle, manifest/provenance and upload skipped; browser-audit and E2E skipped. |
+| Templates | `8ff32e2d84ad8daa381e90073b2fa18d11e890b2` | 47743355588 / core job 146379459452 | Overall workflow **IN PROGRESS**; core job **FAILURE** at high-severity `minimatch` audit (GHSA-cf2h-pxjq-68xw, GHSA-c859-jr93-m5j4, GHSA-hqmv-qgp3-jx75). Generated-project job 146379459001 and container/static-security job 146379459195 were still running. |
+| Configuration | `2f79bbbac75458205502816ccdc0484d9619c2e6` | 47743360768 / policy job 146379474915 | **FAILURE** at dependency approval. Three owner decisions, one approval conflict, two missing references, ASAA image count 5 vs snapshot 4 and three unrecorded-change warnings remain; Platform CI **NOT TESTED**. |
+
+The latest organization governance run on parent head `f5e06dfa704d0fbd6b26357d64526ef415b8d4fa` (47743505448) failed Markdown lint with one MD009 whitespace-only line; governance passed, Change control was skipped, and the cross-project report remained in progress. The single whitespace-only line was removed in the current report commit. The final report head before this update is `2473f2c1e09f5a4305af6486e351c91b96394101`; exact-head push lookup returned no run (**NOT TESTED**). This report update is the final documentation commit; its own workflow result is not assumed.
