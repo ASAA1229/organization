@@ -238,3 +238,22 @@ Organization repository `new` head before creation of this dated report: `bd576c
 
 ---
 **Historical record:** previous reports dated 2026-12-02 through 2026-12-06 remain unchanged.
+
+## Final post-refresh poll — 2026-12-07 08:53 IST
+
+The four product authoritative Markdown files were reconciled a second time to record the exact-head workflow poll triggered by the first documentation refresh. This changed no implementation status or score. The final product `new` heads after this second documentation-only pass are:
+
+| Repository | Final `new` head | Exact-head push workflow at last poll |
+|---|---|---|
+| ASAA | `209106e2e12afd9b388cdce8cc0812c5ac99934b` | No run returned: **NOT TESTED** |
+| JARVIS | `e26c26aeea9bfe6cc6fe049df7c02c672e3b2c01` | Run 47742844290 **IN PROGRESS**. Android build job 146377825997 and validation job 146377826372 were still running; VS Code extension job 146377826242 passed; extension-host job 146377827980 was skipped. |
+| Portfolio | `efb671dc412d66525cf96030ffc0a734f7a24735` | Run 47742882924 **IN PROGRESS**; verify job 146377936516 was running. |
+| Templates | `27d7ace144c41f50bc156b74866fb29841172891` | Run 47742915086 **IN PROGRESS**; core validation job 146378049969, generated-project job 146378050291 and container/static-security job 146378050372 were running. |
+| Configuration | `066804cbd632682dbacaa2c040868128b2275940` | No run returned: **NOT TESTED**. The preceding docs-only head run 47742507687 failed at the same dependency-approval policy gate. |
+| organization | `34403411c176c09bfd5f092f5d0161a34d6d0a9a` | Run 47742714717 **SUCCESS**: governance job 146377422642, Markdown/link job 146377422952 and cross-project health/risk report job 146377479038 passed; Change control job 146377424125 was **SKIPPED**. |
+
+The preceding product documentation-head runs completed with the same findings: Portfolio 47742438702 failed at the high-severity `ws` audit; Templates 47742472959 failed at the high-severity `minimatch` audit while container/static-security and generated-project jobs passed; Configuration 47742507687 failed dependency approval. Their exact job IDs and findings are recorded in section 5.1. The newest JARVIS/Portfolio/Templates runs above were still in progress and must not be assumed successful.
+
+The final organization report-head workflow 47742714717 passed Markdown/link validation, governance validation and cross-project health/risk reporting. Change control was skipped. This confirms documentation/governance CI only; it does not grant owner acceptance or release authorization.
+
+The second documentation pass updated the same four authoritative Markdown paths in each product repository; it did not add new paths. Across the six repositories, **26 unique Markdown paths** were updated or created, and all compare results contain only `.md` paths. Historical reports remain intact. The organization `new` head at the time of this addendum update is the report commit's parent; this addendum itself is the final documentation commit for the assessment.
