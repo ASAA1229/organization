@@ -41,36 +41,36 @@ All full SHAs below were read from the GitHub branch listing after the documenta
 |---|---|---|---|
 | ASAA | `main` | `0775d5de4b646c4b2476270e08e305bc5b44cd93` | true |
 | ASAA | `dev` | `0905e9e8a790e1e018379605573819de5030058e` | true |
-| ASAA | `new` | `b318f82bdc51b1b7ab35dec006106bb71651ba1d` | true |
+| ASAA | `new` | `209106e2e12afd9b388cdce8cc0812c5ac99934b` | true |
 | ASAA | `fix` | `0ae8621ee3eed3fcb19053a68a5e36d7e713f5ae` | false |
 | ASAA | `test` | `0ae8621ee3eed3fcb19053a68a5e36d7e713f5ae` | false |
 | JARVIS | `main` | `e5c45d401fb5839a4903633c79fdd777a944fcf0` | true |
 | JARVIS | `dev` | `35f2a195f86ba74c2ecc707d602ca3ddff40fe8e` | true |
-| JARVIS | `new` | `4c830340d495fd07d03ddaca86a85e76cad665d4` | true |
+| JARVIS | `new` | `e26c26aeea9bfe6cc6fe049df7c02c672e3b2c01` | true |
 | JARVIS | `fix` | `09f336896dcea929dcec0762fcb0e6157051dcaa` | false |
 | JARVIS | `test` | `09f336896dcea929dcec0762fcb0e6157051dcaa` | false |
 | Portfolio | `main` | `ed497af83e4235521835f6077323821bcf9cc47a` | true |
 | Portfolio | `dev` | `907e6423bc9bc9aabc079572d761cf6a0d821add` | true |
-| Portfolio | `new` | `f68ba057ced564d453ef7ee2e805526314e3350b` | true |
+| Portfolio | `new` | `efb671dc412d66525cf96030ffc0a734f7a24735` | true |
 | Portfolio | `fix` | `5aa4fa5e44d3b422bf901fe229b90b7295d772fe` | false |
 | Portfolio | `test` | `5aa4fa5e44d3b422bf901fe229b90b7295d772fe` | false |
 | Templates | `main` | `07ec33bf69739abbbd24db906b4b7c65b3e6c75e` | true |
 | Templates | `dev` | `088bfe3d293be1bf6cbd2c975aa1512ff61752c6` | true |
-| Templates | `new` | `864b0f7097160315889be367230ee79e3e7ad15c` | true |
+| Templates | `new` | `27d7ace144c41f50bc156b74866fb29841172891` | true |
 | Templates | `fix` | `45ece0e63eceea2144d4f663d619525cb6682e72` | false |
 | Templates | `test` | `45ece0e63eceea2144d4f663d619525cb6682e72` | false |
 | Configuration | `main` | `8e90c01cda16ca77edcb563540c45d87b1806c02` | true |
 | Configuration | `dev` | `2a00892d2a0760dff821dbcdd5661bab441e98e3` | true |
-| Configuration | `new` | `2add8031028276e5cd9982d008602469e6677e06` | true |
+| Configuration | `new` | `066804cbd632682dbacaa2c040868128b2275940` | true |
 | Configuration | `fix` | `c6056aeaa19b09bc2be504dee9585ced667b47fa` | false |
 | Configuration | `test` | `c6056aeaa19b09bc2be504dee9585ced667b47fa` | false |
 | organization | `main` | `29b81e52cb19aabb5637954558836323f27bd771` | true |
 | organization | `dev` | `7c612df3dcbfd929f905533b8f090a9f8a81d723` | true |
-| organization | `new` | `bd576ccc4b4310136bc943213aafcb1dd0081082` | true |
+| organization | `new` | `8be631feef38627c27be65d0a204ffb8cebaa164` | true |
 | organization | `fix` | `ba45950edf8983f50281d3ff61d1c987af58f125` | false |
 | organization | `test` | `ba45950edf8983f50281d3ff61d1c987af58f125` | false |
 
-The product `new` SHAs above are the final documentation-only commits made during this assessment. Their assessed application heads before this documentation refresh are recorded in section 4.
+The product `new` SHAs above are the final documentation-only heads after the second status/epic/pending/release refresh. Their assessed application heads before this documentation refresh are recorded in section 4. The organization `new` SHA shown is the parent of this report's final documentation commit; the report commit itself is the resulting current head.
 
 ## 3. Recent `new` branch commits
 
