@@ -66,7 +66,7 @@ All full SHAs below were read from the GitHub branch listing after the documenta
 | Configuration | `test` | `c6056aeaa19b09bc2be504dee9585ced667b47fa` | false |
 | organization | `main` | `29b81e52cb19aabb5637954558836323f27bd771` | true |
 | organization | `dev` | `7c612df3dcbfd929f905533b8f090a9f8a81d723` | true |
-| organization | `new` | `6470d8a3c37335d62e84b8d986883f86f5dea562` | true |
+| organization | `new` | `080022e06d885364c70fc4cf280b05f9b93b8035` | true |
 | organization | `fix` | `ba45950edf8983f50281d3ff61d1c987af58f125` | false |
 | organization | `test` | `ba45950edf8983f50281d3ff61d1c987af58f125` | false |
 
@@ -308,3 +308,19 @@ The five product epic registers were also refreshed with the 2026-12-07 progress
 The final five product repository comparisons now contain five unique changed paths each, all ending in `.md`. The organization repository comparison contains six unique changed paths, all ending in `.md`. **31 unique Markdown paths** were changed across the six repositories. Historical reports remain unchanged.
 
 The organization `new` SHA shown in the branch table is the parent of this report update; this report update itself is the resulting current organization `new` head. Its own workflow result is not assumed.
+
+## Final epic-register exact-head poll — 2026-12-07 08:53 IST
+
+The final product epic-register references are now on the following `new` heads:
+
+| Repository | Final `new` head | Latest exact-head workflow |
+|---|---|---|
+| ASAA | `695c680748180586b0059e557352da2ceba43f3f` | No exact-head run returned: **NOT TESTED** |
+| JARVIS | `581fafd95a2a434e06418215a48cfb7bda1a28a0` | Run 47743346979 **IN PROGRESS**. Android build 146379430891 and validation 146379431192 running; VS Code extension 146379431178 passed; extension-host 146379432424 skipped. |
+| Portfolio | `15a5e68ae4ed924828792e4dcb36279b3b2a4927` | Run 47743350628 **IN PROGRESS**; verify job 146379443288 running. |
+| Templates | `8ff32e2d84ad8daa381e90073b2fa18d11e890b2` | Run 47743355588 **IN PROGRESS**; core validation 146379459452, generated-project 146379459001 and container/static-security 146379459195 running. |
+| Configuration | `2f79bbbac75458205502816ccdc0484d9619c2e6` | Run 47743360768 **FAILURE**; cross-repository policy job 146379474915 failed. Prior exact-head logs show the same three pending dependency decisions, approval conflict, two missing references, 5-vs-4 image occurrence discrepancy and three unrecorded-change warnings. |
+ 
+The latest completed exact-head evidence immediately before this epic-register-only refresh remains: JARVIS run 47742844290 SUCCESS (extension-host skipped); Portfolio run 47742882924 FAILURE at the `ws` audit; Templates run 47742915086 FAILURE at the `minimatch` audit; Configuration run 47742943294 FAILURE at dependency approval. The new JARVIS/Portfolio/Templates runs are not complete and must not be assumed successful.
+
+The organization `new` head before this report update is `080022e06d885364c70fc4cf280b05f9b93b8035`; Organization governance CI run 47743409504 was **QUEUED** at last poll. This report update is the final documentation commit for the assessment; its own triggered workflow result is not assumed.
