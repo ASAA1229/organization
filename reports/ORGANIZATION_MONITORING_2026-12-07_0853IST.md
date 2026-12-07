@@ -66,7 +66,7 @@ All full SHAs below were read from the GitHub branch listing after the documenta
 | Configuration | `test` | `c6056aeaa19b09bc2be504dee9585ced667b47fa` | false |
 | organization | `main` | `29b81e52cb19aabb5637954558836323f27bd771` | true |
 | organization | `dev` | `7c612df3dcbfd929f905533b8f090a9f8a81d723` | true |
-| organization | `new` | `2473f2c1e09f5a4305af6486e351c91b96394101` | true |
+| organization | `new` | `bb7a03089b22a20164d75686a7a55718b5d457b9` | true |
 | organization | `fix` | `ba45950edf8983f50281d3ff61d1c987af58f125` | false |
 | organization | `test` | `ba45950edf8983f50281d3ff61d1c987af58f125` | false |
 
@@ -348,3 +348,15 @@ Latest exact-head results after the product `EPIC_REGISTER.md` refresh:
 | Configuration | `2f79bbbac75458205502816ccdc0484d9619c2e6` | 47743360768 / policy job 146379474915 | **FAILURE** at dependency approval. Three owner decisions, one approval conflict, two missing references, ASAA image count 5 vs snapshot 4 and three unrecorded-change warnings remain; Platform CI **NOT TESTED**. |
 
 The latest organization governance run on parent head `f5e06dfa704d0fbd6b26357d64526ef415b8d4fa` (47743505448) failed Markdown lint with one MD009 whitespace-only line; governance passed, Change control was skipped, and the cross-project report remained in progress. The single whitespace-only line was removed in the current report commit. The final report head before this update is `2473f2c1e09f5a4305af6486e351c91b96394101`; exact-head push lookup returned no run (**NOT TESTED**). This report update is the final documentation commit; its own workflow result is not assumed.
+
+## Latest workflow completion poll — 2026-12-07 08:53 IST
+
+- **JARVIS** final epic-register head `581fafd95a2a434e06418215a48cfb7bda1a28a0`: run 47743346979 remains **IN PROGRESS**. Android build 146379430891 and VS Code extension 146379431178 passed; validation 146379431192 is still running; extension-host 146379432424 was skipped.
+- **Portfolio** final epic-register head `15a5e68ae4ed924828792e4dcb36279b3b2a4927`: run 47743350628 completed **FAILURE** at `ws` audit; four high-severity occurrences including GHSA-37g9-w4hg-h9qr. SBOM, typecheck, lint, tests, build, bundle, manifest/provenance and upload were skipped; browser audit and E2E skipped.
+- **Templates** final epic-register head `8ff32e2d84ad8daa381e90073b2fa18d11e890b2`: run 47743355588 completed **FAILURE** at high-severity `minimatch` audit (three advisories). Generated-project install/build 146379459001 and container/static-security 146379459195 passed; core validation job 146379459452 failed; migrations, core validation, performance, smoke, certification and E2E/accessibility were skipped.
+- **Configuration** final epic-register head `2f79bbbac75458205502816ccdc0484d9619c2e6`: run 47743360768 completed **FAILURE** at dependency approval; job 146379474915. The same three owner decisions, approval conflict, two missing references, 5-vs-4 image occurrence discrepancy and three unrecorded-change warnings remain.
+- **ASAA** final epic-register head `695c680748180586b0059e557352da2ceba43f3f`: no exact-head run returned (**NOT TESTED**).
+
+The Markdown correction was validated on the immediately preceding organization head: run 47743571186 on `2473f2c1e09f5a4305af6486e351c91b96394101` completed **SUCCESS** for Markdown/link, governance and cross-project report jobs; Change control was skipped.
+
+The current report parent head `bb7a03089b22a20164d75686a7a55718b5d457b9` has organization governance CI run 47743680289 **IN PROGRESS**: Markdown/link and governance jobs were in progress, Change control was skipped, and the cross-project report had not yet appeared in the job listing. This report update is the final documentation commit for the assessment; its own workflow result is not assumed.
