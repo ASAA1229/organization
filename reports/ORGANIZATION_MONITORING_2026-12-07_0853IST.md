@@ -41,32 +41,32 @@ All full SHAs below were read from the GitHub branch listing after the documenta
 |---|---|---|---|
 | ASAA | `main` | `0775d5de4b646c4b2476270e08e305bc5b44cd93` | true |
 | ASAA | `dev` | `0905e9e8a790e1e018379605573819de5030058e` | true |
-| ASAA | `new` | `209106e2e12afd9b388cdce8cc0812c5ac99934b` | true |
+| ASAA | `new` | `695c680748180586b0059e557352da2ceba43f3f` | true |
 | ASAA | `fix` | `0ae8621ee3eed3fcb19053a68a5e36d7e713f5ae` | false |
 | ASAA | `test` | `0ae8621ee3eed3fcb19053a68a5e36d7e713f5ae` | false |
 | JARVIS | `main` | `e5c45d401fb5839a4903633c79fdd777a944fcf0` | true |
 | JARVIS | `dev` | `35f2a195f86ba74c2ecc707d602ca3ddff40fe8e` | true |
-| JARVIS | `new` | `e26c26aeea9bfe6cc6fe049df7c02c672e3b2c01` | true |
+| JARVIS | `new` | `581fafd95a2a434e06418215a48cfb7bda1a28a0` | true |
 | JARVIS | `fix` | `09f336896dcea929dcec0762fcb0e6157051dcaa` | false |
 | JARVIS | `test` | `09f336896dcea929dcec0762fcb0e6157051dcaa` | false |
 | Portfolio | `main` | `ed497af83e4235521835f6077323821bcf9cc47a` | true |
 | Portfolio | `dev` | `907e6423bc9bc9aabc079572d761cf6a0d821add` | true |
-| Portfolio | `new` | `efb671dc412d66525cf96030ffc0a734f7a24735` | true |
+| Portfolio | `new` | `15a5e68ae4ed924828792e4dcb36279b3b2a4927` | true |
 | Portfolio | `fix` | `5aa4fa5e44d3b422bf901fe229b90b7295d772fe` | false |
 | Portfolio | `test` | `5aa4fa5e44d3b422bf901fe229b90b7295d772fe` | false |
 | Templates | `main` | `07ec33bf69739abbbd24db906b4b7c65b3e6c75e` | true |
 | Templates | `dev` | `088bfe3d293be1bf6cbd2c975aa1512ff61752c6` | true |
-| Templates | `new` | `27d7ace144c41f50bc156b74866fb29841172891` | true |
+| Templates | `new` | `8ff32e2d84ad8daa381e90073b2fa18d11e890b2` | true |
 | Templates | `fix` | `45ece0e63eceea2144d4f663d619525cb6682e72` | false |
 | Templates | `test` | `45ece0e63eceea2144d4f663d619525cb6682e72` | false |
 | Configuration | `main` | `8e90c01cda16ca77edcb563540c45d87b1806c02` | true |
 | Configuration | `dev` | `2a00892d2a0760dff821dbcdd5661bab441e98e3` | true |
-| Configuration | `new` | `066804cbd632682dbacaa2c040868128b2275940` | true |
+| Configuration | `new` | `2f79bbbac75458205502816ccdc0484d9619c2e6` | true |
 | Configuration | `fix` | `c6056aeaa19b09bc2be504dee9585ced667b47fa` | false |
 | Configuration | `test` | `c6056aeaa19b09bc2be504dee9585ced667b47fa` | false |
 | organization | `main` | `29b81e52cb19aabb5637954558836323f27bd771` | true |
 | organization | `dev` | `7c612df3dcbfd929f905533b8f090a9f8a81d723` | true |
-| organization | `new` | `f754368250e7b996c88d96d7b917cf13ef3eac36` | true |
+| organization | `new` | `6470d8a3c37335d62e84b8d986883f86f5dea562` | true |
 | organization | `fix` | `ba45950edf8983f50281d3ff61d1c987af58f125` | false |
 | organization | `test` | `ba45950edf8983f50281d3ff61d1c987af58f125` | false |
 
@@ -202,11 +202,11 @@ Current assessed `new` application/documentation head `d661c120f787bc2c380ba3142
 ## 9. Documentation changes completed
 
 Documentation-only updates were committed on each repository's designated `new` branch:
-- Four authoritative Markdown files in each product repository (20 files): `PROJECT_STATUS.md`, `EPIC_STATUS.md`, pending-work register and `RELEASE_READINESS.md`.
+- Five authoritative Markdown files in each product repository (25 paths): `PROJECT_STATUS.md`, `EPIC_STATUS.md`, `EPIC_REGISTER.md`, pending-work register and `RELEASE_READINESS.md`.
 - Five organization authoritative Markdown documents: organization status, consolidated project status, risk/dependency register, epic/feature rollup and branch-protection status.
 - This new dated organization monitoring report (one file).
 
-**Total: 26 Markdown files updated or created.** Historical monitoring reports were preserved. The generated section in `reports/PROJECT_STATUS.md` was not edited; the monitoring addendum was appended outside the generated markers. Product epic classifications and percentages were retained because implementation/acceptance evidence did not change.
+**Total: 31 unique Markdown paths updated or created.** Historical monitoring reports were preserved. The generated section in `reports/PROJECT_STATUS.md` was not edited; the monitoring addendum was appended outside the generated markers. Product epic classifications and percentages were retained because implementation/acceptance evidence did not change.
 
 Final product `new` heads after documentation commits:
 - ASAA: `b318f82bdc51b1b7ab35dec006106bb71651ba1d`
@@ -241,7 +241,7 @@ Organization repository `new` head before creation of this dated report: `bd576c
 
 ## Final post-refresh poll — 2026-12-07 08:53 IST
 
-The four product authoritative Markdown files were reconciled a second time to record the exact-head workflow poll triggered by the first documentation refresh. This changed no implementation status or score. The final product `new` heads after this second documentation-only pass are:
+The four product status/epic-status/pending/release files were reconciled a second time to record the exact-head workflow poll triggered by the first documentation refresh; a fifth epic-register reference was then appended in each product repository. This changed no implementation status or score. The final product `new` heads after this second documentation-only pass are:
 
 | Repository | Final `new` head | Exact-head push workflow at last poll |
 |---|---|---|
@@ -292,3 +292,19 @@ JARVIS run 47742844290 on final product documentation head `e26c26aeea9bfe6cc6fe
 Organization governance run 47743153719 on parent head `15723031314ba1e2f300d752d6b942be7d732d2d` completed **SUCCESS**: Markdown/link job 146378811351, governance job 146378811728 and cross-project report job 146378871943 passed; change-control job 146378812995 was **SKIPPED**.
 
 The current organization report parent head `f754368250e7b996c88d96d7b917cf13ef3eac36` has governance run 47743201322 **IN PROGRESS**: Markdown/link job 146378962466 and governance job 146378962277 passed; change-control job 146378964406 skipped; cross-project health/risk job 146379007612 remained in progress. This report update is the final documentation commit for the assessment; its own triggered workflow result is not assumed.
+
+## Final epic-register refresh — 2026-12-07 08:53 IST
+
+The five product epic registers were also refreshed with the 2026-12-07 progress and evidence reference. This adds one unique Markdown path per product repository; no epic scope, implementation state, score or acceptance state changed.
+
+| Repository | Final `new` head after epic-register update | Exact-head push workflow |
+|---|---|---|
+| ASAA | `695c680748180586b0059e557352da2ceba43f3f` | No run returned: **NOT TESTED** |
+| JARVIS | `581fafd95a2a434e06418215a48cfb7bda1a28a0` | Run 47743346979 **QUEUED** at last poll |
+| Portfolio | `15a5e68ae4ed924828792e4dcb36279b3b2a4927` | Run 47743350628 **IN PROGRESS** at last poll |
+| Templates | `8ff32e2d84ad8daa381e90073b2fa18d11e890b2` | Run 47743355588 **IN PROGRESS** at last poll |
+| Configuration | `2f79bbbac75458205502816ccdc0484d9619c2e6` | No run returned: **NOT TESTED** |
+
+The final five product repository comparisons now contain five unique changed paths each, all ending in `.md`. The organization repository comparison contains six unique changed paths, all ending in `.md`. **31 unique Markdown paths** were changed across the six repositories. Historical reports remain unchanged.
+
+The organization `new` SHA shown in the branch table is the parent of this report update; this report update itself is the resulting current organization `new` head. Its own workflow result is not assumed.
