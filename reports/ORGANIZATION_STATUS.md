@@ -139,3 +139,15 @@ Product repositories remain NO-GO. Product documentation was reconciled on `new`
 The final product documentation-head poll supersedes the earlier in-progress/queued snapshot in the 08:36 assessment: ASAA `new` head `d661c120f787bc2c380ba31426061484014e9401` remains **NOT TESTED**; JARVIS run 47601758145 remains **IN PROGRESS** (validate and Android build in progress; extension unit tests passed; extension-host skipped); Portfolio run 47601784807 **FAILED** at the same high-severity `ws` audit; Templates run 47601809076 **FAILED** at the same high-severity `minimatch` audit; Configuration run 47601842135 **FAILED** at dependency approval with the same three owner decisions and approval/ledger findings.
 
 The latest organization report head `7324086a209e396380cde90192447a682ae1fc24` triggered governance CI run 47602004823. Markdown/link and governance jobs were still in progress at last poll; change-control was skipped. No final result is assumed. See the [2026-12-06 monitoring report](ORGANIZATION_MONITORING_2026-12-06_0836IST.md).
+
+## Monitoring reconciliation — 2026-12-07 08:53 IST
+
+**Organization governance/documentation progress remains 62.5%** (five domains implemented but not fully integrated/accepted × 0.75 plus five partial × 0.50, divided by ten). The six-repository equal-weight mean remains **59.1%**: ASAA 47.9%, JARVIS 65.0%, Portfolio 55.6%, Templates 73.3%, Configuration 50.0%, organization 62.5%. No implementation epic classification changed.
+
+The organization `new` head assessed before this report update was `10eff38d660bcc98f48997a523ff6dea63df99d1`. Governance CI run 47602171791 passed Markdown lint/link validation, governance tests/data-model/registry validation and cross-project health/risk reporting; Change control was **SKIPPED**. This is documentation/governance CI evidence, not owner acceptance or promotion authorization.
+
+Fresh organization-scoped searches returned 0 open issues and 0 open pull requests. All six repositories remain public, unarchived and default to `main`; each has `main`, `dev`, `new`, `fix`, `test`. Branch-list flags remain 18/30 protected and 12/30 unprotected. Detailed review/check/push/admin enforcement is **NOT VERIFIED** because the settings endpoint returned HTTP 403.
+
+All five product repositories remain **NO-GO**: ASAA exact-head CI NOT TESTED; JARVIS exact-head CI PASS with extension-host skipped and no separate Organization Policy run; Portfolio and Templates exact-head security audits FAIL; Configuration exact-head dependency-approval policy FAIL and Platform CI NOT TESTED. Historical dated reports remain preserved. See [the 2026-12-07 organization monitoring report](https://github.com/ASAA1229/organization/blob/new/reports/ORGANIZATION_MONITORING_2026-12-07_0853IST.md).
+
+Branch promotion timing remains owner-controlled and is not a blocker. Jenkins remains in use; paid Nexus remains intentionally paused and is not a blocker. No repository settings or implementation files were changed.
