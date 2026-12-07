@@ -66,7 +66,7 @@ All full SHAs below were read from the GitHub branch listing after the documenta
 | Configuration | `test` | `c6056aeaa19b09bc2be504dee9585ced667b47fa` | false |
 | organization | `main` | `29b81e52cb19aabb5637954558836323f27bd771` | true |
 | organization | `dev` | `7c612df3dcbfd929f905533b8f090a9f8a81d723` | true |
-| organization | `new` | `080022e06d885364c70fc4cf280b05f9b93b8035` | true |
+| organization | `new` | `f5e06dfa704d0fbd6b26357d64526ef415b8d4fa` | true |
 | organization | `fix` | `ba45950edf8983f50281d3ff61d1c987af58f125` | false |
 | organization | `test` | `ba45950edf8983f50281d3ff61d1c987af58f125` | false |
 
@@ -320,7 +320,7 @@ The final product epic-register references are now on the following `new` heads:
 | Portfolio | `15a5e68ae4ed924828792e4dcb36279b3b2a4927` | Run 47743350628 **IN PROGRESS**; verify job 146379443288 running. |
 | Templates | `8ff32e2d84ad8daa381e90073b2fa18d11e890b2` | Run 47743355588 **IN PROGRESS**; core validation 146379459452, generated-project 146379459001 and container/static-security 146379459195 running. |
 | Configuration | `2f79bbbac75458205502816ccdc0484d9619c2e6` | Run 47743360768 **FAILURE**; cross-repository policy job 146379474915 failed. Prior exact-head logs show the same three pending dependency decisions, approval conflict, two missing references, 5-vs-4 image occurrence discrepancy and three unrecorded-change warnings. |
- 
+
 The latest completed exact-head evidence immediately before this epic-register-only refresh remains: JARVIS run 47742844290 SUCCESS (extension-host skipped); Portfolio run 47742882924 FAILURE at the `ws` audit; Templates run 47742915086 FAILURE at the `minimatch` audit; Configuration run 47742943294 FAILURE at dependency approval. The new JARVIS/Portfolio/Templates runs are not complete and must not be assumed successful.
 
 The organization `new` head before this report update is `080022e06d885364c70fc4cf280b05f9b93b8035`; Organization governance CI run 47743409504 is **IN PROGRESS**: governance job 146379620878 and Markdown/link job 146379621172 passed; change-control job 146379622617 was skipped; cross-project health/risk job 146379688011 remained in progress. This report update is the final documentation commit for the assessment; its own triggered workflow result is not assumed.
@@ -330,3 +330,7 @@ The organization `new` head before this report update is `080022e06d885364c70fc4
 Organization governance CI run 47743409504 on parent head `080022e06d885364c70fc4cf280b05f9b93b8035` is still **IN PROGRESS**. Governance and Markdown/link checks passed, Change control was skipped, and cross-project health/risk job 146379688011 remained in progress. No final conclusion is assumed.
 
 The current report parent head before this update is `1df7206cc9b3f2102fe1f29c067dd5b519f332b0`; no exact-head push run was returned for that SHA at last poll (**NOT TESTED**). This report update is the final documentation commit for the assessment; its own triggered workflow result is not assumed.
+
+## Markdown lint correction — 2026-12-07 08:53 IST
+
+Organization governance run 47743505448 on parent head `f5e06dfa704d0fbd6b26357d64526ef415b8d4fa` failed the Markdown lint step with one MD009 finding: a whitespace-only blank line at line 323 in this report. Governance passed; Change control was skipped; the cross-project health/risk job was still in progress. The whitespace-only line has been removed in this documentation-only correction. A new exact-head workflow is expected; its result is **NOT TESTED** until returned. No other content or implementation files were changed.
