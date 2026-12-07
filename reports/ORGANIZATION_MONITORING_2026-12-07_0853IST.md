@@ -66,7 +66,7 @@ All full SHAs below were read from the GitHub branch listing after the documenta
 | Configuration | `test` | `c6056aeaa19b09bc2be504dee9585ced667b47fa` | false |
 | organization | `main` | `29b81e52cb19aabb5637954558836323f27bd771` | true |
 | organization | `dev` | `7c612df3dcbfd929f905533b8f090a9f8a81d723` | true |
-| organization | `new` | `8be631feef38627c27be65d0a204ffb8cebaa164` | true |
+| organization | `new` | `15723031314ba1e2f300d752d6b942be7d732d2d` | true |
 | organization | `fix` | `ba45950edf8983f50281d3ff61d1c987af58f125` | false |
 | organization | `test` | `ba45950edf8983f50281d3ff61d1c987af58f125` | false |
 
@@ -272,3 +272,9 @@ A further poll of the final product documentation heads supersedes the prior in-
 | organization | `8be631feef38627c27be65d0a204ffb8cebaa164` | 47743023063 | **IN PROGRESS**. Markdown/link job 146378386450 and governance job 146378386750 passed; change-control 146378387647 skipped; cross-project health/risk job 146378439520 still running. |
 
 The final Portfolio, Templates and Configuration logs reconfirm the same findings already recorded in section 6; no dependency or implementation changes were made. JARVIS's prior assessed-head run 47602147913 remains SUCCESS, but the newer final documentation-head run 47742844290 is not complete. Do not treat its in-progress validation/Android jobs as passed. The current organization-head cross-project report is still in progress; no final result is assumed.
+
+## Report-head workflow poll — 2026-12-07 08:53 IST
+
+After the final exact-head reconciliation, organization `new` head `fd5ef2c82203c9619c152a74413b1f6b28ed5d91` triggered Organization governance CI run 47743103567. At the last poll, Markdown/link job 146378638400 and governance job 146378638738 were **IN PROGRESS**; change-control job 146378640175 was **SKIPPED**; the cross-project health/risk job was not yet returned in the first-page job listing. No final result is assumed.
+
+This report's current `new` head before the present table correction is `15723031314ba1e2f300d752d6b942be7d732d2d`; the exact-head push lookup returned no run for that SHA (**NOT TESTED**). The `organization` branch row above records that parent SHA; this report update is the resulting current documentation head. All organization report changes remain Markdown-only.
