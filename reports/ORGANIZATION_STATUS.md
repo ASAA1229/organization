@@ -151,3 +151,15 @@ Fresh organization-scoped searches returned 0 open issues and 0 open pull reques
 All five product repositories remain **NO-GO**: ASAA exact-head CI NOT TESTED; JARVIS exact-head CI PASS with extension-host skipped and no separate Organization Policy run; Portfolio and Templates exact-head security audits FAIL; Configuration exact-head dependency-approval policy FAIL and Platform CI NOT TESTED. Historical dated reports remain preserved. See [the 2026-12-07 organization monitoring report](https://github.com/ASAA1229/organization/blob/new/reports/ORGANIZATION_MONITORING_2026-12-07_0853IST.md).
 
 Branch promotion timing remains owner-controlled and is not a blocker. Jenkins remains in use; paid Nexus remains intentionally paused and is not a blocker. No repository settings or implementation files were changed.
+
+## Monitoring reconciliation — 2026-12-08 08:40 IST
+
+All six repositories were rechecked. They remain public, unarchived and default to main; all expose main, dev, new, fix, test. Organization-scoped searches returned zero open issues and zero open pull requests.
+
+The current evidence-weighted project estimates remain ASAA **47.9%**, JARVIS **65.0%**, Portfolio **55.6%**, Templates **73.3%**, Configuration **50.0%**, and organization governance **62.5%**; equal-weight organization-wide mean **59.1%**. No epic/workstream implementation classification changed. JARVIS CI completed SUCCESS on assessed exact new head 581fafd95a2a434e06418215a48cfb7bda1a28a0 in run 47743346979; Android build, validation and VS Code extension tests passed, extension-host skipped. The subsequent five-file JARVIS documentation refresh advanced new to 49e4cb8309f73a806b2eb92daf802468a229b5f4; its documentation-head CI run 47976894906 was IN PROGRESS at the last check.
+
+Current product posture: ASAA exact-head CI NOT TESTED; JARVIS product CI PASS but physical acceptance pending; Portfolio high-severity ws audit FAIL; Templates high-severity minimatch audit FAIL; Configuration dependency-approval policy FAIL and Platform CI NOT TESTED. Organization governance, Markdown/link and cross-project report jobs passed on 63a13c68bbaab0fa5bffb5b0b86554b848feadc3 in run 47743738843; change-control skipped.
+
+Branch flags remain 18/30 protected and 12/30 unprotected; detailed review/check/push/admin enforcement remains NOT VERIFIED due HTTP 403. Branch promotion remains owner-controlled and is not a blocker. Jenkins remains in use; paid Nexus is intentionally paused and is not a blocker. All five product repositories remain NO-GO.
+
+See [the 2026-12-08 monitoring report](ORGANIZATION_MONITORING_2026-12-08_0840IST.md) for exact branch SHAs, commit dates, workflow and job IDs, scoring formula, security findings and remaining work. Historical snapshots are preserved.
