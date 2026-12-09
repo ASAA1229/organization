@@ -131,3 +131,9 @@ Both the JARVIS and organization comparisons contain Markdown paths only. No imp
 ## Monitoring evidence update — 2026-12-09 08:55 IST
 
 No epic development, integration, acceptance or release classification changed in this monitoring pass. Exact-head CI verification improved for ASAA and JARVIS only: ASAA `new` head `d6f12e65ec91e2d8b3c21a66458880886bd936bc` passed runs 48165267182, 48165267501 and 48165267170; JARVIS `new` head `b0fae9407a6795432ee6eaa90907a35b9a29c505` passed run 47977352189, with extension-host skipped. Portfolio, Templates and Configuration remain at failed exact-head security/policy gates. Organization CI run 47977538152 failed Markdown lint while governance and cross-project health/risk passed. Do not promote any epic to accepted/released based solely on CI.
+
+## Monitoring correction — JARVIS security gate, 2026-12-09 08:55 IST
+
+The earlier note that JARVIS exact-head CI was green is superseded for current release-gate status by run [48221046049](https://github.com/ASAA1229/JARVIS/actions/runs/48221046049) on JARVIS `new` head `8ad5e3aac8959c98b4a0a9dcc54f0fd3345b0a63`. Validation job 148021039592 failed `npm audit --audit-level=moderate` with one CRITICAL `mongodb` finding (GHSA-qmhq-mh7j-xr7c and GHSA-77w5-j825-v4qm); the suggested forced update to mongodb 7.10.0 is breaking and was not applied. VS Code extension passed, extension-host was skipped, and Android build was still in progress at the last poll. Earlier JARVIS run 47977352189 passed on previous `new` head `b0fae9407a6795432ee6eaa90907a35b9a29c505`; preserve it as historical evidence, but do not use it to clear the current security gate. JARVIS remains 65.0% and NO-GO.
+
+No JARVIS epic implementation or acceptance classification changes; progress remains 65.0%. The security gate is not a progress credit.
