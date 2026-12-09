@@ -182,3 +182,9 @@ A formatting-only correction removed repeated blank lines from that historical r
 - In-progress, skipped, missing and inaccessible evidence is explicitly labelled **IN PROGRESS**, **SKIPPED**, **NOT TESTED** or **NOT VERIFIED** rather than assumed successful.
 
 **Release decision:** all five product repositories remain **NO-GO**. Organization-wide delivery progress remains **59.1%**.
+
+## Final JARVIS job poll — 2026-12-09 08:55 IST
+
+On final JARVIS `new` head `56676742b716ff1b40a800a3d9bdc7cc91a340a0`, run [48221224610](https://github.com/ASAA1229/JARVIS/actions/runs/48221224610) now reports: Android build job 148021707166 **SUCCESS**; VS Code extension job 148021707547 **SUCCESS**; validation job 148021707566 **FAILURE** at `npm audit --audit-level=moderate` with the same CRITICAL `mongodb` finding (GHSA-qmhq-mh7j-xr7c and GHSA-77w5-j825-v4qm); extension-host job 148021708956 **SKIPPED**. The run-level API still reports **IN PROGRESS** with no final conclusion despite all four listed jobs being terminal; overall workflow conclusion is therefore **NOT VERIFIED**. The dependency finding remains unresolved; forced update to mongodb 7.10.0 is breaking and was not applied. No implementation changes were made.
+
+The latest JARVIS job-level results supersede the earlier in-progress job snapshot in section 5. The run-level conclusion remains NOT VERIFIED because GitHub still returns IN PROGRESS.
