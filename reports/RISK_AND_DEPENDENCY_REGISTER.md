@@ -220,3 +220,9 @@ Both the JARVIS and organization comparisons contain Markdown paths only. No imp
 - **ASAA/JARVIS:** current exact-head CI is now green, superseding older NOT TESTED/queued observations. ASAA remains NO-GO for external production/UAT/identity/recovery gates. JARVIS still has extension-host skipped, Organization Policy NOT TESTED, physical-device and owner acceptance pending.
 
 Branch promotion timing remains owner-controlled and is not a blocker. Jenkins remains in use. Paid Nexus remains intentionally paused and is not a blocker.
+
+## Monitoring correction — JARVIS security gate, 2026-12-09 08:55 IST
+
+The earlier note that JARVIS exact-head CI was green is superseded for current release-gate status by run [48221046049](https://github.com/ASAA1229/JARVIS/actions/runs/48221046049) on JARVIS `new` head `8ad5e3aac8959c98b4a0a9dcc54f0fd3345b0a63`. Validation job 148021039592 failed `npm audit --audit-level=moderate` with one CRITICAL `mongodb` finding (GHSA-qmhq-mh7j-xr7c and GHSA-77w5-j825-v4qm); the suggested forced update to mongodb 7.10.0 is breaking and was not applied. VS Code extension passed, extension-host was skipped, and Android build was still in progress at the last poll. Earlier JARVIS run 47977352189 passed on previous `new` head `b0fae9407a6795432ee6eaa90907a35b9a29c505`; preserve it as historical evidence, but do not use it to clear the current security gate. JARVIS remains 65.0% and NO-GO.
+
+Add JARVIS to the current critical dependency-security risk set alongside Portfolio and Templates. Do not force-upgrade; require compatible remediation, owner review and a complete exact-head rerun.
