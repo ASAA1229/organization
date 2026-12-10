@@ -257,3 +257,10 @@ The JARVIS MongoDB critical advisory remains an active release risk until review
 The organization governance workflow on `new` head `ef00076563ed61911fe3a6627ad16e98ea17b481`, run 48221634588, passed Markdown/link validation, governance and cross-project health/risk reporting; change-control was skipped.
 
 Branch promotion timing remains owner-controlled and is not a blocker. Jenkins remains in use. Paid Nexus remains intentionally paused and is not a blocker. No dependency, implementation, policy, workflow or settings changes were made by this monitoring update.
+
+
+## Final post-update workflow poll — 2026-12-10 08:17 IST
+
+The JARVIS final documentation-head run [48459731363](https://github.com/ASAA1229/JARVIS/actions/runs/48459731363) on exact `new` SHA `75bdfda5b27cd7ec7a01748b4b26d43d6336dcfe` has now completed **FAILURE** (updated 2026-12-10 02:52:40 UTC). Android build job `148856773462` passed; VS Code extension job `148856773906` passed; validation job `148856773905` failed at the dependency security audit; extension-host job `148856775755` was skipped. This confirms the same critical MongoDB advisory pair (GHSA-qmhq-mh7j-xr7c, GHSA-77w5-j825-v4qm) on the final JARVIS documentation head. The earlier IN PROGRESS statement in the dated report is superseded by this terminal result. JARVIS remains 65.0%; release remains NO-GO.
+
+The organization report commit `f3eee9e94f0b32d77e8ff822ae1f271cb37764f7` was verified to contain only `reports/ORGANIZATION_MONITORING_2026-12-10_0817IST.md`. No push workflow was returned for that exact report head: **NOT TESTED**. The subsequent monitoring addenda are Markdown-only. No implementation files or repository settings were modified.
