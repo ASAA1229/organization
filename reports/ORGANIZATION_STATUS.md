@@ -185,3 +185,20 @@ Branch comparisons (`new` base, `main` head) show divergence: ASAA main ahead 6/
 ## Monitoring correction — JARVIS security gate, 2026-12-09 08:55 IST
 
 The earlier note that JARVIS exact-head CI was green is superseded for current release-gate status by run [48221046049](https://github.com/ASAA1229/JARVIS/actions/runs/48221046049) on JARVIS `new` head `8ad5e3aac8959c98b4a0a9dcc54f0fd3345b0a63`. Validation job 148021039592 failed `npm audit --audit-level=moderate` with one CRITICAL `mongodb` finding (GHSA-qmhq-mh7j-xr7c and GHSA-77w5-j825-v4qm); the suggested forced update to mongodb 7.10.0 is breaking and was not applied. VS Code extension passed, extension-host was skipped, and Android build was still in progress at the last poll. Earlier JARVIS run 47977352189 passed on previous `new` head `b0fae9407a6795432ee6eaa90907a35b9a29c505`; preserve it as historical evidence, but do not use it to clear the current security gate. JARVIS remains 65.0% and NO-GO.
+
+
+## Monitoring reconciliation — 2026-12-10 08:17 IST
+
+The evidence-weighted portfolio remains **59.1%** (equal-weight mean of six repository scores): ASAA 47.9%, JARVIS 65.0%, Portfolio 55.6%, Templates 73.3%, Configuration 50.0%, and organization governance 62.5%. The registered scoring levels and denominators are retained; no implementation epic/workstream classification changed.
+
+Current exact-head CI/security posture:
+- ASAA: application API, Web and PostgreSQL workflows passed on ancestor application commit `d6f12e65ec91e2d8b3c21a66458880886bd936bc` (48165267182, 48165267501, 48165267170). Current documentation head `3176faaa91eb16cb5aefd876ad2ea6fdbf110344` has no push run: **NOT TESTED**.
+- JARVIS: current code-bearing `new` head `a00112996a522751cffeba3e17ae8c92385d73ca` failed CI run 48360300568 at the critical MongoDB dependency audit. Android build and VS Code extension passed; extension-host skipped. Advisories GHSA-qmhq-mh7j-xr7c and GHSA-77w5-j825-v4qm.
+- Portfolio: run 47743350628 failed high-severity `ws` audit (four occurrences; GHSA-37g9-w4hg-h9qr).
+- Templates: run 47743355588 failed high-severity `minimatch` audit (GHSA-cf2h-pxjq-68xw, GHSA-c859-jr93-m5j4, GHSA-hqmv-qgp3-jx75); container/static-security and generated-project builds passed.
+- Configuration: run 47743360768 failed cross-repository dependency approval; one approval-record conflict and two missing approval references; three unrecorded-change warnings. Platform CI is **NOT TESTED**.
+- organization: run 48221634588 passed Markdown/link validation, governance and cross-project health/risk; change-control was **SKIPPED**.
+
+Inventory: six public, unarchived repositories; default branch `main`; five standard branches per repository. Open issues: 0. Open pull requests: 0. Branch flags: 18/30 protected and 12/30 unprotected. Detailed protection rules remain **NOT VERIFIED** because all six branch-protection API reads returned HTTP 403.
+
+All five product repositories remain **NO-GO**. Branch promotion timing remains owner-controlled, not a blocker. Jenkins remains in use; paid Nexus remains intentionally paused, not a blocker. Historical reports are preserved. This addendum records monitoring evidence only and does not change implementation or owner-controlled settings.
