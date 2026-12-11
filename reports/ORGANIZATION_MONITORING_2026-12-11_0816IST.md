@@ -185,3 +185,20 @@ All five product repositories remain **NO-GO**:
 6. organization — verify the final report-head Markdown/link/governance workflow and obtain authorized branch-protection readback.
 
 No branch promotion, merge, deployment, paid-service activation or policy bypass was performed. Owner-controlled promotion timing and paused paid Nexus remain non-blockers.
+
+## Final workflow reconciliation — later poll on 2026-12-11
+
+This section supersedes earlier in-progress/queued notes in this report where a terminal result has since arrived.
+
+| Repository | Final documentation head at poll | Exact-head workflow | Latest result |
+|---|---|---|---|
+| ASAA | `9377a091e4b1f81779bec8b87bf1062d81539e18` | No push run returned | **NOT TESTED** |
+| JARVIS | `e08f00121ecd7a1c5aaa852b869392cfb55547ba` | [48702880386](https://github.com/ASAA1229/JARVIS/actions/runs/48702880386) | **FAILURE** — validation job 149706612828 failed critical MongoDB audit; Android 149706613440 and VS Code extension 149706613406 passed; extension-host 149706615011 skipped |
+| Portfolio | `2f035a26fe3a634c31ac8f7f81d4fee965d186a4` | [48703107134](https://github.com/ASAA1229/Portfolio/actions/runs/48703107134) | **FAILURE** — verify job 149707459740 failed high/critical dependency gate; SBOM/typecheck/lint/tests/build/provenance skipped; browser-audit 149708056313 and E2E 149708056862 skipped |
+| Templates | `5bbd626bf1de07e82ac18bf06eb53756d1680a9b` | [48703061673](https://github.com/ASAA1229/Templates/actions/runs/48703061673) | **CANCELLED** — all three jobs cancelled. Latest completed predecessor head `7f4cd4be0e8bd180b989d01e62d9038c976c4061`, run 48702527263, failed the `minimatch` audit and container build with seven TS2339 errors; generated-project build passed. Final head has no successful CI evidence |
+| Configuration | `b3ee3fa314bdbbb8b462b25ef39d2a20a3005d99` | [48703086874](https://github.com/ASAA1229/Configuration/actions/runs/48703086874) | **FAILURE** — policy job 149707321952 failed dependency approval |
+| organization | `23a87b31d9f80fffc8a96881484695d35926c670` | [48703306752](https://github.com/ASAA1229/organization/actions/runs/48703306752) | **QUEUED** at this poll; governance job 149708017118 was in progress, Markdown/link job 149708017374 queued, change-control 149708019319 skipped. Final report-head result is **NOT VERIFIED** |
+
+The 11 December report file now exists, so it resolves the previously missing new-report links. The prior run 48702795972 had failed relative-link validation before this file existed; Markdown lint, governance and cross-project reporting passed there. Do not treat the queued report-head run as a pass.
+
+The final product documentation heads are those shown above. Their workflow statuses are separate from the application/code-bearing heads; no skipped or cancelled job is counted as a successful test.
