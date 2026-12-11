@@ -277,3 +277,12 @@ The organization report commit `f3eee9e94f0b32d77e8ff822ae1f271cb37764f7` was ve
 | Product release acceptance | Critical | All five product repositories remain NO-GO; production/hosted, device, independent security, recovery, UAT and owner-acceptance evidence remains incomplete. | Keep release gates closed until exact-SHA evidence and owner authorization exist. |
 
 The six-repository progress remains 59.1%; no epic/workstream implementation classification changed. Branch promotion timing is owner-controlled, not a blocker. Jenkins remains in use; paid Nexus remains intentionally paused, not a blocker. No source, dependency, workflow, test, secret or repository-setting changes were made by this monitoring update. See [the 2026-12-11 monitoring report](ORGANIZATION_MONITORING_2026-12-11_0816IST.md).
+
+## Monitoring risk correction — 2026-12-11 08:16 IST
+
+- **Templates buildability — High:** exact documentation-head run 48701525611 completed FAILURE. Container build job 149702049772 reported seven TS2339 errors on `projectId` in `src/modules/requirements/requirements.ts` (lines 121, 136, 184, 212, 268, 299, 326); core job 149702050098 also failed the high-severity `minimatch` audit; generated-project job 149702050269 passed. TMP-E01 is reclassified PARTIAL; Templates progress is now **70.0%**.
+- **JARVIS cross-repository approvals — High:** Configuration run 48701565291 flagged new `@types/pg ^8.23.1` and a changed MongoDB dependency specification from JARVIS, in addition to the pending Node image, Playwright and VS Code test dependencies. No approval is implied.
+- **Organization documentation links — Medium:** run 48701663983 passed Markdown lint but failed relative-link validation because the 11 December report had not yet been created and the Epic Feature Register used an incorrect relative path to the 10 December report. The historical path was corrected; the new report will satisfy the new report links. Cross-project report passed; change-control skipped.
+- **JARVIS exact-head audit — Critical:** run 48628263779 on code head `012fe700605b0a3c2b0b7297364e6d3ae106281d` failed the critical MongoDB SRV-validation audit (GHSA-qmhq-mh7j-xr7c); forced fix to mongodb@7.10.0 is breaking. Current run 48701445320 on the subsequent documentation head remained PENDING with no jobs at last poll.
+
+Updated six-repository progress is **58.5%**; all five product repositories remain NO-GO. No implementation, dependency, policy or repository-setting change was made by monitoring.
