@@ -167,3 +167,9 @@ No epic acceptance/release classification changed. All five product repositories
 Templates TMP-E01 Platform foundation/modular API is reclassified PARTIAL after exact-head CI run 48701525611 failed the production container build with seven TypeScript TS2339 `projectId` errors in `src/modules/requirements/requirements.ts`. The dependency audit also failed; generated-project build passed but does not override the failed container build. Templates progress is **70.0%** (7 complete, 7 partial, 1 externally blocked / 15).
 
 Updated evidence-weighted portfolio: ASAA **47.9%**, JARVIS **65.0%**, Portfolio **55.6%**, Templates **70.0%**, Configuration **50.0%**, organization **62.5%**; equal-weight mean **58.5%**. This supersedes the 59.1% rollup. No other epic classification changed. JARVIS PostgreSQL persistence tests remain NOT TESTED because its validation job failed the critical MongoDB audit before tests.
+
+## Latest exact-head reconciliation — 2026-12-11 08:16 IST
+
+The latest documentation-head runs remain branch-specific: JARVIS 48702446381 has a failed critical MongoDB audit with Android still in progress; Portfolio 48702484121 is in progress; Templates 48702527263 is in progress with the previous exact-head run confirming audit and container build failures; Configuration 48702569041 is in progress with the previous exact-head policy run failing dependency approval; ASAA exact-head CI is NOT TESTED. The organization run 48702115312 passed governance but failed relative-link validation because the new monitoring report had not yet been created; the report is created in this monitoring refresh.
+
+Templates TMP-E01 remains PARTIAL; its weighted score is **70.0%**. Updated organization-wide progress is **58.5%**. No product epic is Accepted or Released; all five product repositories remain NO-GO.
