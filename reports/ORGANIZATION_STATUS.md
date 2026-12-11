@@ -227,3 +227,9 @@ Current exact-head CI: ASAA **NOT TESTED**; JARVIS run 48628263779 **FAIL** (cri
 Branch comparison (`main` base, `new` head) reports divergence in all six repositories: ASAA new +39/main +6; JARVIS +63/+12; Portfolio +28/+5; Templates +75/+3; Configuration +104/+3; organization +173/+3. These counts are informational only. No branch was merged or promoted. Branch-promotion timing remains owner-controlled and is not a blocker; Jenkins remains in use; paid Nexus is intentionally paused and is not a blocker.
 
 See [the 2026-12-11 monitoring report](ORGANIZATION_MONITORING_2026-12-11_0816IST.md) for the complete 30-ref SHA inventory, commit dates, run/job IDs, scoring calculations, risks and remaining work. Historical reports remain present; the 2026-12-10 report received whitespace-only MD012 cleanup, with all substantive text preserved. No implementation or repository settings were changed.
+
+## Progress correction — 2026-12-11 08:16 IST
+
+The Templates platform workstream score is corrected from 73.3% to **70.0%** after exact-head CI run 48701525611 exposed a production container build failure in addition to the dependency audit failure. TMP-E01 is reclassified from complete locally to partial: seven TypeScript TS2339 `projectId` errors were reported in `src/modules/requirements/requirements.ts` (lines 121, 136, 184, 212, 268, 299, 326). Updated Templates calculation: seven complete × 1.00 + seven partial × 0.50 + one externally blocked × 0.00, divided by 15 = **70.0%**.
+
+The updated organization-wide equal-weight mean is **58.5%**: ASAA 47.9%, JARVIS 65.0%, Portfolio 55.6%, Templates 70.0%, Configuration 50.0%, organization 62.5%. This supersedes 59.1% (−0.6 pp). Other repository scores remain unchanged. All five product repositories remain NO-GO.
