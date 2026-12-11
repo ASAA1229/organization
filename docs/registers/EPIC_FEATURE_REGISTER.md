@@ -161,3 +161,9 @@ JARVIS `new` now contains a pre-existing PostgreSQL persistence / persistent app
 Current product CI: ASAA exact head **NOT TESTED**; JARVIS **FAIL** at critical MongoDB audit; Portfolio **FAIL** at high `ws` audit; Templates **FAIL** at high `minimatch` audit; Configuration **FAIL** at dependency approval (Platform CI NOT TESTED). Organization run 48460078724 failed Markdown lint while governance and cross-project reporting passed; change-control skipped.
 
 No epic acceptance/release classification changed. All five product repositories remain NO-GO. See [the 2026-12-11 organization monitoring report](../../reports/ORGANIZATION_MONITORING_2026-12-11_0816IST.md) for exact branch heads, workflow/job IDs, risks and remaining work.
+
+## Progress correction — 2026-12-11 08:16 IST
+
+Templates TMP-E01 Platform foundation/modular API is reclassified PARTIAL after exact-head CI run 48701525611 failed the production container build with seven TypeScript TS2339 `projectId` errors in `src/modules/requirements/requirements.ts`. The dependency audit also failed; generated-project build passed but does not override the failed container build. Templates progress is **70.0%** (7 complete, 7 partial, 1 externally blocked / 15).
+
+Updated evidence-weighted portfolio: ASAA **47.9%**, JARVIS **65.0%**, Portfolio **55.6%**, Templates **70.0%**, Configuration **50.0%**, organization **62.5%**; equal-weight mean **58.5%**. This supersedes the 59.1% rollup. No other epic classification changed. JARVIS PostgreSQL persistence tests remain NOT TESTED because its validation job failed the critical MongoDB audit before tests.
