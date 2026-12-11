@@ -233,3 +233,15 @@ See [the 2026-12-11 monitoring report](ORGANIZATION_MONITORING_2026-12-11_0816IS
 The Templates platform workstream score is corrected from 73.3% to **70.0%** after exact-head CI run 48701525611 exposed a production container build failure in addition to the dependency audit failure. TMP-E01 is reclassified from complete locally to partial: seven TypeScript TS2339 `projectId` errors were reported in `src/modules/requirements/requirements.ts` (lines 121, 136, 184, 212, 268, 299, 326). Updated Templates calculation: seven complete × 1.00 + seven partial × 0.50 + one externally blocked × 0.00, divided by 15 = **70.0%**.
 
 The updated organization-wide equal-weight mean is **58.5%**: ASAA 47.9%, JARVIS 65.0%, Portfolio 55.6%, Templates 70.0%, Configuration 50.0%, organization 62.5%. This supersedes 59.1% (−0.6 pp). Other repository scores remain unchanged. All five product repositories remain NO-GO.
+
+## Final product documentation-head poll — 2026-12-11 08:16 IST
+
+Latest documentation-only `new` heads and exact push runs at last poll:
+- ASAA `9377a091e4b1f81779bec8b87bf1062d81539e18`: no push run (**NOT TESTED**).
+- JARVIS `e4507aa07cc34e6396395ed21e2b40694e7f3887`: run 48702446381 **IN PROGRESS**; validation job failed critical MongoDB audit, VS Code extension passed, Android build still running, extension-host skipped.
+- Portfolio `7aee129865c58afe6aad3840c03764c368db5953`: run 48702484121 **IN PROGRESS**; verify job still running, no final result.
+- Templates `7f4cd4be0e8bd180b989d01e62d9038c976c4061`: run 48702527263 **IN PROGRESS**; core audit, container build and generated-project jobs still running. Previous exact head run 48701924389 failed audit and container build.
+- Configuration `299b888536d90b5d7c55e8e9e13652fd39bafe24`: run 48702569041 **IN PROGRESS**; cross-repository policy job still running. Previous exact head run 48702308468 failed dependency approval.
+- organization `cc0010d24d9c544f57892a8617cbbdf08a03ca6c`: run 48702115312 **FAILURE** because relative-link validation could not find the new 11 December report; Markdown lint and governance passed, cross-project reporting passed, change-control skipped. The report path will be created in this monitoring refresh.
+
+Do not infer success from in-progress jobs. The updated equal-weight portfolio progress is **58.5%** after Templates was corrected to 70.0%; all five product repositories remain NO-GO.
