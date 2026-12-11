@@ -202,3 +202,9 @@ This section supersedes earlier in-progress/queued notes in this report where a 
 The 11 December report file now exists, so it resolves the previously missing new-report links. The prior run 48702795972 had failed relative-link validation before this file existed; Markdown lint, governance and cross-project reporting passed there. Do not treat the queued report-head run as a pass.
 
 The final product documentation heads are those shown above. Their workflow statuses are separate from the application/code-bearing heads; no skipped or cancelled job is counted as a successful test.
+
+## Publication reconciliation — 2026-12-11
+
+The monitoring report and its final workflow-poll addendum are committed on `new` at `ad2527dbfcf0aca3a8b4a9ab3e948bc0687ba714`. The exact-head Organization governance run [48703381860](https://github.com/ASAA1229/organization/actions/runs/48703381860) was **IN PROGRESS** at the latest poll: Markdown lint/link job 149708278678 **PASSED**, governance job 149708279134 **PASSED**, change-control job 149708281069 **SKIPPED**, and cross-project health/risk job 149708359438 remained **IN PROGRESS**. No final run conclusion is assumed.
+
+The final `main` → `new` comparison after all monitoring Markdown commits is ASAA new +44/main +6; JARVIS +88/+12; Portfolio +53/+5; Templates +100/+4; Configuration +129/+3; organization +190/+3. These ahead counts include this monitoring run's Markdown-only commits. The report commit itself is an additional documentation-only commit; the exact latest organization branch head is the commit returned by this update.
