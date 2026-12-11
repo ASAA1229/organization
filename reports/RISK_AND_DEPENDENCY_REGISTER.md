@@ -239,7 +239,6 @@ JARVIS run [48221224610](https://github.com/ASAA1229/JARVIS/actions/runs/4822122
 
 The JARVIS MongoDB critical advisory remains an active release risk until reviewed compatible remediation and full exact-head CI pass. Do not auto-apply the breaking forced update.
 
-
 ## Monitoring risk update — 2026-12-10 08:17 IST
 
 ### Current active risks
@@ -258,9 +257,23 @@ The organization governance workflow on `new` head `ef00076563ed61911fe3a6627ad1
 
 Branch promotion timing remains owner-controlled and is not a blocker. Jenkins remains in use. Paid Nexus remains intentionally paused and is not a blocker. No dependency, implementation, policy, workflow or settings changes were made by this monitoring update.
 
-
 ## Final post-update workflow poll — 2026-12-10 08:17 IST
 
 The JARVIS final documentation-head run [48459731363](https://github.com/ASAA1229/JARVIS/actions/runs/48459731363) on exact `new` SHA `75bdfda5b27cd7ec7a01748b4b26d43d6336dcfe` has now completed **FAILURE** (updated 2026-12-10 02:52:40 UTC). Android build job `148856773462` passed; VS Code extension job `148856773906` passed; validation job `148856773905` failed at the dependency security audit; extension-host job `148856775755` was skipped. This confirms the same critical MongoDB advisory pair (GHSA-qmhq-mh7j-xr7c, GHSA-77w5-j825-v4qm) on the final JARVIS documentation head. The earlier IN PROGRESS statement in the dated report is superseded by this terminal result. JARVIS remains 65.0%; release remains NO-GO.
 
 The organization report commit `f3eee9e94f0b32d77e8ff822ae1f271cb37764f7` was verified to contain only `reports/ORGANIZATION_MONITORING_2026-12-10_0817IST.md`. No push workflow was returned for that exact report head: **NOT TESTED**. The subsequent monitoring addenda are Markdown-only. No implementation files or repository settings were modified.
+
+## Monitoring risk update — 2026-12-11 08:16 IST
+
+| Risk | Severity | Current exact evidence | Required response |
+|---|---|---|---|
+| JARVIS MongoDB dependency | Critical | `new` `012fe700605b0a3c2b0b7297364e6d3ae106281d`; run 48628263779, validation job 149444848844. One critical MongoDB Node.js driver SRV-validation finding, GHSA-qmhq-mh7j-xr7c, affected range `>=3.3.3 <7.8.0`. Forced fix to mongodb@7.10.0 is breaking. Android and VS Code extension jobs passed; extension-host skipped; validation/build/test/provenance stages after audit skipped. | Owner-reviewed compatible remediation; rerun the complete exact-SHA security, test, build and provenance matrix. |
+| Portfolio dependency security | High | `new` `15a5e68ae4ed924828792e4dcb36279b3b2a4927`; run 47743350628, verify job 146379443288. Four high-severity `ws` 8.0.0–8.22.2 occurrences, GHSA-37g9-w4hg-h9qr, through miniflare → env-runner → nitro. Forced fix proposes breaking Miniflare version. | Review compatible dependency resolution; rerun audit, SBOM, tests, build, provenance, browser and E2E. |
+| Templates dependency security | High | `new` `8ff32e2d84ad8daa381e90073b2fa18d11e890b2`; run 47743355588, core job 146379459452. One high `minimatch` finding with GHSA-cf2h-pxjq-68xw, GHSA-c859-jr93-m5j4 and GHSA-hqmv-qgp3-jx75. Generated-project and container/static-security jobs passed; core validation failed. | Review compatible non-forced remediation; rerun migration, validation, certification, E2E and accessibility. |
+| Configuration dependency approval / ledger | High | `new` `2f79bbbac75458205502816ccdc0484d9619c2e6`; run 47743360768, job 146379474915. Three new approvals await owner decisions; one approval record conflicts; Docker and Keycloak references missing; ASAA image count 5 vs 4; three unrecorded-change warnings. Locality, secret references and drift checks passed; dependency approval failed. Platform CI NOT TESTED. | Obtain owner decisions; reconcile approval records and append-only ledger; rerun policy and Platform CI without auto-approval or weakening pins. |
+| ASAA exact-head CI | Medium | Current docs-only `new` head `e626cd65e76a504c293a9ba665a923feb54fee07` has no push run (**NOT TESTED**). API/Web/PostgreSQL runs 48165267182, 48165267501, 48165267170 passed on ancestor `d6f12e65ec91e2d8b3c21a66458880886bd936bc`. | Obtain exact-head CI on a future application candidate; retain ancestor runs as commit-specific evidence only. |
+| Organization documentation CI | Medium | `new` head `3d5a8837fe95d0cc42725a9cf8d682e660a6d41a`; run 48460078724. Markdown lint job 148857936771 failed 10 MD012 multiple-blank-line findings across six Markdown files; governance job 148857937255 and cross-project report job 148858008660 passed; change-control 148857938596 skipped. | Apply whitespace-only Markdown cleanup, preserve report text, then verify the resulting exact report head. |
+| Branch enforcement | High | 18/30 branch flags protected; 12/30 unprotected. Detailed branch-protection API reads returned HTTP 403 for all six repositories. | Obtain authorized current settings readback; monitoring makes no settings changes. |
+| Product release acceptance | Critical | All five product repositories remain NO-GO; production/hosted, device, independent security, recovery, UAT and owner-acceptance evidence remains incomplete. | Keep release gates closed until exact-SHA evidence and owner authorization exist. |
+
+The six-repository progress remains 59.1%; no epic/workstream implementation classification changed. Branch promotion timing is owner-controlled, not a blocker. Jenkins remains in use; paid Nexus remains intentionally paused, not a blocker. No source, dependency, workflow, test, secret or repository-setting changes were made by this monitoring update. See [the 2026-12-11 monitoring report](ORGANIZATION_MONITORING_2026-12-11_0816IST.md).
