@@ -446,3 +446,9 @@ No epic is accepted or released by aggregate progress or CI alone. All five prod
 The Templates workstream score is **70.0%**, not 73.3%, after run 48701525611 independently failed the production container build with seven TS2339 `projectId` errors in `src/modules/requirements/requirements.ts` (lines 121, 136, 184, 212, 268, 299, 326). TMP-E01 is reclassified complete → partial; updated Templates calculation: 7 complete × 1.00 + 7 partial × 0.50 + 1 externally blocked × 0.00, divided by 15 = 70.0%.
 
 The updated equal-weight six-repository mean is **58.5%**: 47.9 + 65.0 + 55.6 + 70.0 + 50.0 + 62.5, divided by six. This supersedes 59.1% (−0.6 pp). No other repository score changed. The generated registry/task section remains unedited.
+
+## Final product documentation-head poll — 2026-12-11 08:16 IST
+
+The latest documentation-only heads are ASAA `9377a091e4b1f81779bec8b87bf1062d81539e18` (no push run, **NOT TESTED**); JARVIS `e4507aa07cc34e6396395ed21e2b40694e7f3887` (run 48702446381 **IN PROGRESS**, validation failed critical MongoDB audit, extension passed, Android still running, extension-host skipped); Portfolio `7aee129865c58afe6aad3840c03764c368db5953` (run 48702484121 **IN PROGRESS**, verify job running); Templates `7f4cd4be0e8bd180b989d01e62d9038c976c4061` (run 48702527263 **IN PROGRESS**, core audit/container/generated-project jobs running); Configuration `299b888536d90b5d7c55e8e9e13652fd39bafe24` (run 48702569041 **IN PROGRESS**, policy job running). These are documentation-head runs; do not infer application or release acceptance from them.
+
+Updated weighted scores: ASAA 47.9%, JARVIS 65.0%, Portfolio 55.6%, Templates **70.0%**, Configuration 50.0%, organization 62.5%; equal-weight mean **58.5%**. The Templates score change is due to TMP-E01 downgrade after the confirmed requirements-module container build failure. All five product repositories remain NO-GO.
