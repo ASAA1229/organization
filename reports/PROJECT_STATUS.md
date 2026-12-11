@@ -440,3 +440,9 @@ Exact current `new` heads are ASAA `e626cd65e76a504c293a9ba665a923feb54fee07`, J
 CI reconciliation: ASAA exact head has no push run (**NOT TESTED**); its three application workflows passed on ancestor `d6f12e65ec91e2d8b3c21a66458880886bd936bc` (48165267182, 48165267501, 48165267170). JARVIS current head run 48628263779 failed the critical MongoDB audit; Android and VS Code extension passed, extension-host skipped, and validation tests/build/provenance steps were skipped. Portfolio run 47743350628 failed the high-severity `ws` audit; Templates run 47743355588 failed the high-severity `minimatch` audit; Configuration run 47743360768 failed dependency approval while locality, secret-reference and drift groups passed. Organization run 48460078724 failed Markdown lint; governance and cross-project reporting passed; change-control skipped.
 
 No epic is accepted or released by aggregate progress or CI alone. All five product repositories remain NO-GO. Branch-promotion timing remains owner-controlled, and paid Nexus remains intentionally paused; neither is a blocker. See [the 2026-12-11 monitoring report](ORGANIZATION_MONITORING_2026-12-11_0816IST.md).
+
+## Progress correction — 2026-12-11 08:16 IST
+
+The Templates workstream score is **70.0%**, not 73.3%, after run 48701525611 independently failed the production container build with seven TS2339 `projectId` errors in `src/modules/requirements/requirements.ts` (lines 121, 136, 184, 212, 268, 299, 326). TMP-E01 is reclassified complete → partial; updated Templates calculation: 7 complete × 1.00 + 7 partial × 0.50 + 1 externally blocked × 0.00, divided by 15 = 70.0%.
+
+The updated equal-weight six-repository mean is **58.5%**: 47.9 + 65.0 + 55.6 + 70.0 + 50.0 + 62.5, divided by six. This supersedes 59.1% (−0.6 pp). No other repository score changed. The generated registry/task section remains unedited.
