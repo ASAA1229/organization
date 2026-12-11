@@ -144,7 +144,7 @@ The current evidence-weighted epic/workstream scores remain ASAA **47.9%**, JARV
 
 Current verification: ASAA API/Web/PostgreSQL passed on ancestor application SHA `d6f12e65ec91e2d8b3c21a66458880886bd936bc`; current docs head is NOT TESTED. JARVIS current code-bearing head `a00112996a522751cffeba3e17ae8c92385d73ca` failed run 48360300568 at one critical MongoDB dependency finding; Android and extension passed, extension-host skipped. Portfolio and Templates remain failed at high-severity dependency audits; Configuration remains failed at dependency approval, with Platform CI NOT TESTED. Organization governance run 48221634588 passed with change-control skipped.
 
-No epic is Accepted or Released by aggregate progress or CI alone. Preserve all repository-owned epic IDs and owner-acceptance states. All five product repositories remain NO-GO. See [the 2026-12-10 monitoring report](../reports/ORGANIZATION_MONITORING_2026-12-10_0817IST.md) for full branch SHAs, run/job IDs, risks and remaining work.
+No epic is Accepted or Released by aggregate progress or CI alone. Preserve all repository-owned epic IDs and owner-acceptance states. All five product repositories remain NO-GO. See [the 2026-12-10 monitoring report](../../reports/ORGANIZATION_MONITORING_2026-12-10_0817IST.md) for full branch SHAs, run/job IDs, risks and remaining work.
 
 ## Final post-update workflow poll — 2026-12-10 08:17 IST
 
