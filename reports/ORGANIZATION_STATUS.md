@@ -186,7 +186,6 @@ Branch comparisons (`new` base, `main` head) show divergence: ASAA main ahead 6/
 
 The earlier note that JARVIS exact-head CI was green is superseded for current release-gate status by run [48221046049](https://github.com/ASAA1229/JARVIS/actions/runs/48221046049) on JARVIS `new` head `8ad5e3aac8959c98b4a0a9dcc54f0fd3345b0a63`. Validation job 148021039592 failed `npm audit --audit-level=moderate` with one CRITICAL `mongodb` finding (GHSA-qmhq-mh7j-xr7c and GHSA-77w5-j825-v4qm); the suggested forced update to mongodb 7.10.0 is breaking and was not applied. VS Code extension passed, extension-host was skipped, and Android build was still in progress at the last poll. Earlier JARVIS run 47977352189 passed on previous `new` head `b0fae9407a6795432ee6eaa90907a35b9a29c505`; preserve it as historical evidence, but do not use it to clear the current security gate. JARVIS remains 65.0% and NO-GO.
 
-
 ## Monitoring reconciliation — 2026-12-10 08:17 IST
 
 The evidence-weighted portfolio remains **59.1%** (equal-weight mean of six repository scores): ASAA 47.9%, JARVIS 65.0%, Portfolio 55.6%, Templates 73.3%, Configuration 50.0%, and organization governance 62.5%. The registered scoring levels and denominators are retained; no implementation epic/workstream classification changed.
@@ -203,9 +202,28 @@ Inventory: six public, unarchived repositories; default branch `main`; five stan
 
 All five product repositories remain **NO-GO**. Branch promotion timing remains owner-controlled, not a blocker. Jenkins remains in use; paid Nexus remains intentionally paused, not a blocker. Historical reports are preserved. This addendum records monitoring evidence only and does not change implementation or owner-controlled settings.
 
-
 ## Final post-update workflow poll — 2026-12-10 08:17 IST
 
 The JARVIS final documentation-head run [48459731363](https://github.com/ASAA1229/JARVIS/actions/runs/48459731363) on exact `new` SHA `75bdfda5b27cd7ec7a01748b4b26d43d6336dcfe` has now completed **FAILURE** (updated 2026-12-10 02:52:40 UTC). Android build job `148856773462` passed; VS Code extension job `148856773906` passed; validation job `148856773905` failed at the dependency security audit; extension-host job `148856775755` was skipped. This confirms the same critical MongoDB advisory pair (GHSA-qmhq-mh7j-xr7c, GHSA-77w5-j825-v4qm) on the final JARVIS documentation head. The earlier IN PROGRESS statement in the dated report is superseded by this terminal result. JARVIS remains 65.0%; release remains NO-GO.
 
 The organization report commit `f3eee9e94f0b32d77e8ff822ae1f271cb37764f7` was verified to contain only `reports/ORGANIZATION_MONITORING_2026-12-10_0817IST.md`. No push workflow was returned for that exact report head: **NOT TESTED**. The subsequent monitoring addenda are Markdown-only. No implementation files or repository settings were modified.
+
+## Monitoring reconciliation — 2026-12-11 08:16 IST
+
+The six-repository inventory was refreshed from GitHub. All six repositories are public, unarchived and use `main` as the default branch. The five standard refs (`main`, `dev`, `new`, `fix`, `test`) exist in every repository. Organization-scoped searches returned **0 open issues** and **0 open pull requests**.
+
+The evidence-weighted progress indicator remains **59.1%**, the equal-weight mean of ASAA 47.9%, JARVIS 65.0%, Portfolio 55.6%, Templates 73.3%, Configuration 50.0% and organization governance 62.5%. Organization governance remains five implemented but not fully integrated/accepted domains × 0.75 plus five partial domains × 0.50, divided by ten. No epic/workstream classification changed.
+
+Exact current `new` heads:
+- ASAA `e626cd65e76a504c293a9ba665a923feb54fee07`
+- JARVIS `012fe700605b0a3c2b0b7297364e6d3ae106281d`
+- Portfolio `15a5e68ae4ed924828792e4dcb36279b3b2a4927`
+- Templates `8ff32e2d84ad8daa381e90073b2fa18d11e890b2`
+- Configuration `2f79bbbac75458205502816ccdc0484d9619c2e6`
+- organization `3d5a8837fe95d0cc42725a9cf8d682e660a6d41a`
+
+Current exact-head CI: ASAA **NOT TESTED**; JARVIS run 48628263779 **FAIL** (critical MongoDB audit); Portfolio run 47743350628 **FAIL** (four high `ws` occurrences); Templates run 47743355588 **FAIL** (high `minimatch`); Configuration run 47743360768 **FAIL** (dependency approval); organization run 48460078724 **FAIL** (Markdown lint). The organization run's governance and cross-project health/risk jobs passed; change-control was skipped.
+
+Branch comparison (`main` base, `new` head) reports divergence in all six repositories: ASAA new +39/main +6; JARVIS +63/+12; Portfolio +28/+5; Templates +75/+3; Configuration +104/+3; organization +173/+3. These counts are informational only. No branch was merged or promoted. Branch-promotion timing remains owner-controlled and is not a blocker; Jenkins remains in use; paid Nexus is intentionally paused and is not a blocker.
+
+See [the 2026-12-11 monitoring report](ORGANIZATION_MONITORING_2026-12-11_0816IST.md) for the complete 30-ref SHA inventory, commit dates, run/job IDs, scoring calculations, risks and remaining work. Historical reports remain present; the 2026-12-10 report received whitespace-only MD012 cleanup, with all substantive text preserved. No implementation or repository settings were changed.
