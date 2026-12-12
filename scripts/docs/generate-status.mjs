@@ -12,7 +12,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { DEFAULT_ROOT, findWorkspace, loadConfig, loadProjects, parseArgs, repoDirOf } from './lib/util.mjs';
+import { DEFAULT_ROOT, findWorkspace, freezeActive, loadConfig, loadProjects, parseArgs, repoDirOf } from './lib/util.mjs';
 import { extractSection, replaceSection, sectionIsCurrent } from './lib/generated.mjs';
 
 const STATUSES = ['IMPLEMENTED', 'IN PROGRESS', 'NOT STARTED', 'BLOCKED — OWNER', 'BLOCKED — EXTERNAL DEPENDENCY', 'DEFERRED — TESTING', 'OUT OF SCOPE'];
@@ -91,6 +91,11 @@ async function main() {
     console.log(`generate-status --check skipped: governance figures need sibling clones (missing: ${missing.join(', ')}); use --require-complete to force.`);
     return;
   }
+  if (!check && freezeActive(config)) {
+    console.error(`refused: documentation freeze active since ${config.freeze.since}; status documents are not regenerated until the owner lifts it (scripts/docs/config.json "freeze").`);
+    process.exitCode = 1;
+    return;
+  }
   const progress = opts['progress-file'] ? JSON.parse(readFileSync(opts['progress-file'], 'utf8')) : runGovernance(root, workspace, ['progress', '--json']);
   const report = opts['report-file'] ? JSON.parse(readFileSync(opts['report-file'], 'utf8')) : runGovernance(root, workspace, ['report', '--no-config']);
   const bodies = { projectStatus: renderProjectStatus(progress, projects), checkpoints: renderCheckpoints(report) };
@@ -99,6 +104,10 @@ async function main() {
     const file = join(root, config.status.files[s.key]);
     const existing = existsSync(file) ? readFileSync(file, 'utf8') : null;
     if (check) {
+      if (existing === null && freezeActive(config)) {
+        console.log(`${config.status.files[s.key]} is absent and not required: documentation freeze since ${config.freeze.since} (not checked)`);
+        continue;
+      }
       if (existing === null || !sectionIsCurrent(existing, s.name, bodies[s.key])) {
         stale++;
         console.error(`${config.status.files[s.key]} is ${existing === null ? 'missing' : 'stale'}: run node scripts/docs/generate-status.mjs`);
