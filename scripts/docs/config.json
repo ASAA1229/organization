@@ -1,5 +1,13 @@
 {
   "_note": "Severity levels: error | warn | info | off. Only errors fail the run (use --fail-on warn to be stricter). Pre-existing content problems are warnings by design; raise a rule to error once the content is clean.",
+  "freeze": {
+    "_note": "Owner-declared documentation freeze. While active, the rules below (documents that are absent) are reported as info with a [documentation freeze] tag instead of their configured severity, and generate-status --check does not demand absent generated documents. Every document that exists is still fully validated. Set active to false when the owner lifts the freeze; the original severities then apply again.",
+    "active": true,
+    "since": "2026-12-12",
+    "declaredBy": "repository owner",
+    "until": "explicit owner authorization after V1 stabilization",
+    "rules": ["required-missing", "project-profile-missing", "onboarding-file-missing"]
+  },
   "include": ["**/*.md"],
   "exclude": ["node_modules/**", ".git/**", "backups/**", "tmp/**", "test/docs/fixtures/**"],
   "lineEnding": "any",

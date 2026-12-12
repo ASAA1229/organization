@@ -28,8 +28,31 @@ env:
   GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
 jobs:
+  # While the owner-declared documentation freeze (scripts/docs/config.json "freeze") is active nothing is regenerated
+  # and no automation branch is pushed; the refresh job then shows as skipped, not as passed.
+  freeze-gate:
+    name: Documentation freeze gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      frozen: ${{ steps.freeze.outputs.frozen }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: new
+          sparse-checkout: scripts/docs
+      - id: freeze
+        run: |
+          frozen=$(node --input-type=module -e "import { loadConfig, freezeActive } from './scripts/docs/lib/util.mjs'; console.log(freezeActive(loadConfig(process.cwd())))")
+          echo "frozen=$frozen" >> "$GITHUB_OUTPUT"
+          if [ "$frozen" = "true" ]; then echo "::notice title=documentation freeze::refresh skipped: documentation freeze is active (scripts/docs/config.json)"; fi
+
   refresh:
     name: Refresh CI evidence
+    needs: freeze-gate
+    if: needs.freeze-gate.outputs.frozen != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

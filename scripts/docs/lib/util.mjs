@@ -105,6 +105,13 @@ export function existsExact(path) {
 }
 export const isDir = (p) => { try { return statSync(p).isDirectory(); } catch { return false; } };
 
+// An owner-declared documentation freeze (config.freeze) is active only when explicitly switched on with a date and
+// a non-empty rule list; anything malformed counts as no freeze, so the configured severities apply.
+export function freezeActive(config) {
+  const f = config?.freeze;
+  return Boolean(f && f.active === true && typeof f.since === 'string' && Array.isArray(f.rules) && f.rules.length);
+}
+
 export function makeReporter(config) {
   const critical = config.criticalFiles ?? [];
   const findings = [];
@@ -113,11 +120,16 @@ export function makeReporter(config) {
     if (s !== 'off' && file && (config.criticalRules ?? []).includes(rule) && matchesAny(file, critical)) s = config.criticalSeverity ?? 'error';
     return s;
   };
+  const frozen = (rule) => freezeActive(config) && config.freeze.rules.includes(rule);
   return {
     findings,
     add(rule, file, line, message, extra = {}) {
       const severity = severityOf(rule, file);
       if (severity === 'off') return;
+      if (frozen(rule)) {
+        findings.push({ rule, severity: 'info', frozen: true, file: file ?? null, line: line ?? null, message: `[documentation freeze since ${config.freeze.since}] ${message}`, ...extra });
+        return;
+      }
       findings.push({ rule, severity, file: file ?? null, line: line ?? null, message, ...extra });
     },
   };
