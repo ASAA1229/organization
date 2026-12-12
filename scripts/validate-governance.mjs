@@ -1,5 +1,6 @@
 // Repository governance validation for the organization repository (CI entry point).
-//   1. README.md and the docs/ and reports/ directories exist.
+//   1. The governance engine's source contract exists: governance/registry and scripts/lib.
+//      (README.md, docs/ and reports/ were removed by decision and are not required.)
 //   2. The governance registry passes data-model integrity validation.
 //   3. No tracked file is secret-bearing or contains credential material (values are never printed).
 // Cross-repository checks live in scripts/governance.mjs.
@@ -27,8 +28,7 @@ export function findViolations(files, readFile) {
 
 export function validate(root = process.cwd()) {
   const errors = [];
-  if (!existsSync(join(root, 'README.md'))) errors.push('README.md is missing.');
-  const missingDirectories = ['docs', 'reports'].filter((d) => !existsSync(join(root, d)) || !statSync(join(root, d)).isDirectory());
+  const missingDirectories = ['governance/registry', 'scripts/lib'].filter((d) => !existsSync(join(root, d)) || !statSync(join(root, d)).isDirectory());
   if (missingDirectories.length) errors.push(`missing directories: ${missingDirectories.join(', ')}`);
 
   if (existsSync(join(root, 'governance', 'registry'))) {
