@@ -4,6 +4,8 @@
 import { finding } from './core.mjs';
 
 const PROJECT_ID = /^[a-z][a-z0-9-]*$/;
+// planned = intended but no contract or implementation yet; candidate = proposed; active-in-code = implemented with a contract.
+export const DEPENDENCY_STATUSES = ['active-in-code', 'planned', 'candidate'];
 const SLUG = /^[A-Za-z0-9-]+\/[A-Za-z0-9._-]+$/;
 
 // Referential and structural integrity of the whole registry. Returns findings.
@@ -43,6 +45,7 @@ export function validateModel(reg) {
     // Every integration names its contract (E2:D0.4): an active dependency without one has no defined interface.
     const contractIds = new Set(reg.contracts.map((c) => c.id));
     for (const cid of d.contractIds ?? []) if (!contractIds.has(cid)) add('error', d.id, `dependency ${d.id} names unknown contract ${cid}`);
+    if (!DEPENDENCY_STATUSES.includes(d.status)) add('error', d.id, `dependency ${d.id} status ${d.status} must be one of ${DEPENDENCY_STATUSES.join(', ')}`);
     if (d.status === 'active-in-code' && !(d.contractIds ?? []).length) add('warning', d.id, `dependency ${d.id} is active in code but names no contract (provider ${d.provider}, consumers ${d.consumers.join(', ')})`);
   }
   const taskIds = new Set();

@@ -1,0 +1,2644 @@
+{
+  "schema": "asaa.requirements-progress.v1",
+  "asOf": "2026-11-30",
+  "method": "Each requirement has a weight, a dimension, a state and evidence. Credit per state: not-implemented 0, partial its fraction (capped at 0.65), implemented-untested 0.70, tested 0.90, integrated-accepted 1.00, failed 0. A state is only credited when its evidence supports it (tested needs a test file and a passing CI run or recorded local run; integrated-accepted also needs acceptance evidence); otherwise the requirement is capped and listed under evidence gates. A dimension percentage is the weighted mean of the credits of its requirements within one repository. Overall is the dimension-weighted mean within that repository.",
+  "dimensionWeights": {
+    "development": 40,
+    "testing": 20,
+    "devops": 15,
+    "integration": 15,
+    "release": 10
+  },
+  "requirementSource": "Areas follow the owner 2026-11-30 execution scope per repository (development, testing, bug fixing, integration, DevOps). The owner task list text was not available as a file, so each requirement is derived from the scope named in the directive and verified against the repository on origin/new.",
+  "previousEstimates": {
+    "ASAA": 59,
+    "JARVIS": 61,
+    "Templates": 69,
+    "Portfolio": 61,
+    "organization": 35,
+    "Configuration": 15
+  },
+  "previousEstimatesSource": "planning estimates supplied by the owner session before this model; not measured",
+  "changeReasons": {
+    "ASAA": "HR, payroll, leave, AP/procurement, reports and PostgreSQL migration tests (PRs 25-38) are merged with API, Web and PostgreSQL CI green; release, live integration and Configuration paths remain open.",
+    "JARVIS": "Studio, VS Code and browser editions, RAG, language, research, memory layers, approvals and multi-LLM (PRs 89-107) are merged with CI green; device acceptance, live integration and owner GO remain open.",
+    "Templates": "Little changed in verified evidence since the earlier estimate: SSO and hardening merged, CI green, but certification, multi-stack, UAT and release are still open.",
+    "Portfolio": "AI usage budget, JARVIS gateway tests, image and restore work (PRs 33-47) merged with CI green; hosted R2, staging, manual accessibility and sign-off are still open.",
+    "organization": "Earlier figure predates the governance model, checkpoints, registers, dashboard and docs set; branch protection, named owners, integration tests and owner acceptance are still open.",
+    "Configuration": "Earlier figure covered policy checks only; the endpoint platform (core, server, web, Windows agent; PRs 21-30) is merged, but only the policy checks run in CI and nothing is accepted."
+  },
+  "repositories": [
+    "ASAA",
+    "JARVIS",
+    "Templates",
+    "Portfolio",
+    "organization",
+    "Configuration"
+  ],
+  "ciSnapshot": {
+    "Configuration": {
+      "ASAA Organization Policy CI": {
+        "conclusion": "success",
+        "sha": "b161b9d",
+        "date": "2026-11-30",
+        "runId": 46394595084,
+        "headSha": "b161b9daac8747e02b68068975beaa66737f1c7b"
+      },
+      "Organization gates": {
+        "conclusion": "failure",
+        "sha": "32228be",
+        "date": "2026-11-24",
+        "runId": 45449918692,
+        "headSha": "32228beafc7f5f55a9c9ac5d8f0adc07ac98c245"
+      }
+    },
+    "organization": {
+      "Organization governance CI": {
+        "conclusion": "success",
+        "sha": "41cefc4",
+        "date": "2026-11-30",
+        "runId": 46391804644,
+        "headSha": "41cefc426c05693de8166514b1b0525c6d345fed"
+      }
+    },
+    "ASAA": {
+      "ASAA PostgreSQL integration": {
+        "conclusion": "success",
+        "sha": "5b934f1",
+        "date": "2026-11-30",
+        "runId": 46392265806,
+        "headSha": "5b934f1b888a3aa3a0d62b36589c961f5c7be7e5"
+      },
+      "ASAA Web CI": {
+        "conclusion": "success",
+        "sha": "5b934f1",
+        "date": "2026-11-30",
+        "runId": 46392265820,
+        "headSha": "5b934f1b888a3aa3a0d62b36589c961f5c7be7e5"
+      },
+      "ASAA API quality checks": {
+        "conclusion": "success",
+        "sha": "5b934f1",
+        "date": "2026-11-30",
+        "runId": 46392265815,
+        "headSha": "5b934f1b888a3aa3a0d62b36589c961f5c7be7e5"
+      },
+      "ASAA monitoring rules": {
+        "conclusion": "success",
+        "sha": "8172fdb",
+        "date": "2026-11-30",
+        "runId": 46392188004,
+        "headSha": "8172fdb62d2b9ea9d3e0b2e08fb60243ca9ba212"
+      },
+      "Organization gates": {
+        "conclusion": "failure",
+        "sha": "5e2d451",
+        "date": "2026-11-24",
+        "runId": 45487139191,
+        "headSha": "5e2d4513aad58f24ff6adaa30b5e2ad79ed3b516"
+      },
+      "ASAA deployment rehearsal": {
+        "conclusion": "success",
+        "sha": "8e1033f",
+        "date": "2026-11-22",
+        "runId": 45051141404,
+        "headSha": "8e1033ff82421aedabb0c7e66864c3143a00bcea"
+      }
+    },
+    "JARVIS": {
+      "JARVIS CI": {
+        "conclusion": "success",
+        "sha": "9e28ac9",
+        "date": "2026-11-30",
+        "runId": 46394442255,
+        "headSha": "9e28ac9d7200c45a00369814189379744ac01930"
+      },
+      "Organization gates": {
+        "conclusion": "failure",
+        "sha": "8f1f88d",
+        "date": "2026-11-24",
+        "runId": 45488055796,
+        "headSha": "8f1f88dac3cf1c118919addebe0d449503caa853"
+      },
+      "JARVIS Android APK": {
+        "conclusion": "success",
+        "sha": "644a2da",
+        "date": "2026-11-22",
+        "runId": 45063835614,
+        "headSha": "644a2dab648597479ba706cd40c6042e2834167d"
+      }
+    },
+    "Templates": {
+      "CI": {
+        "conclusion": "success",
+        "sha": "a770600",
+        "date": "2026-11-30",
+        "runId": 46391905354,
+        "headSha": "a770600c5006ba9d7c1183d71c42f55ea76a4da6"
+      },
+      "Organization gates": {
+        "conclusion": "failure",
+        "sha": "e4a7091",
+        "date": "2026-11-24",
+        "runId": 45449175664,
+        "headSha": "e4a70914c53ce1337f5f03fdc0a7389616597184"
+      }
+    },
+    "Portfolio": {
+      "Portfolio CI and Artifact Integrity": {
+        "conclusion": "success",
+        "sha": "c43783b",
+        "date": "2026-11-30",
+        "runId": 46392394652,
+        "headSha": "c43783b6d9229f16e67e4a20bd6a32c35f3402e5"
+      },
+      "Verify portfolio": {
+        "conclusion": "failure",
+        "sha": "5d40c43",
+        "date": "2026-11-24",
+        "runId": 45448694642,
+        "headSha": "5d40c436abe5844e42d15bf340822b9e7dc9a757"
+      },
+      "Organization gates": {
+        "conclusion": "failure",
+        "sha": "5d40c43",
+        "date": "2026-11-24",
+        "runId": 45448695127,
+        "headSha": "5d40c436abe5844e42d15bf340822b9e7dc9a757"
+      }
+    }
+  },
+  "requirements": [
+    {
+      "id": "ASAA-D01",
+      "repo": "ASAA",
+      "area": "Identity and access",
+      "dimension": "development",
+      "title": "OIDC sign-in, scoped authorization, role/permission governance",
+      "weight": 4,
+      "state": "tested",
+      "evidence": [
+        "pr:ASAA#27",
+        "test:ASAA:apps/ap-api/tests/test_authorization.py",
+        "test:ASAA:apps/ap-api/tests/test_data_scopes.py",
+        "ci:ASAA:ASAA API quality checks"
+      ]
+    },
+    {
+      "id": "ASAA-D02",
+      "repo": "ASAA",
+      "area": "Identity and access",
+      "dimension": "development",
+      "title": "Identity lifecycle sync (Keycloak and SCIM adapters)",
+      "weight": 3,
+      "state": "tested",
+      "evidence": [
+        "test:ASAA:apps/ap-api/tests/test_identity_sync.py",
+        "test:ASAA:apps/ap-api/tests/test_keycloak_provider.py",
+        "test:ASAA:apps/ap-api/tests/test_scim_provider.py",
+        "ci:ASAA:ASAA API quality checks"
+      ]
+    },
+    {
+      "id": "ASAA-D03",
+      "repo": "ASAA",
+      "area": "HR and workforce",
+      "dimension": "development",
+      "title": "Employee records, lifecycle, employment history, onboarding/offboarding",
+      "weight": 4,
+      "state": "tested",
+      "evidence": [
+        "pr:ASAA#25",
+        "test:ASAA:apps/ap-api/tests/test_people.py",
+        "test:ASAA:apps/ap-api/tests/test_employment_department.py",
+        "ci:ASAA:ASAA API quality checks"
+      ]
+    },
+    {
+      "id": "ASAA-D04",
+      "repo": "ASAA",
+      "area": "HR and workforce",
+      "dimension": "development",
+      "title": "Leave policy, requests and review",
+      "weight": 3,
+      "state": "tested",
+      "evidence": [
+        "pr:ASAA#25",
+        "test:ASAA:apps/ap-api/tests/test_leave_policy.py",
+        "ci:ASAA:ASAA API quality checks"
+      ]
+    },
+    {
+      "id": "ASAA-D05",
+      "repo": "ASAA",
+      "area": "HR and workforce",
+      "dimension": "development",
+      "title": "Attendance and shifts API",
+      "weight": 2,
+      "state": "implemented-untested",
+      "evidence": [
+        "file:ASAA:apps/ap-api/src/asaa_attendance/api.py"
+      ],
+      "note": "No dedicated attendance test file found on new."
+    },
+    {
+      "id": "ASAA-D06",
+      "repo": "ASAA",
+      "area": "Payroll and finance",
+      "dimension": "development",
+      "title": "Payroll rules, runs and maker-checker closure",
+      "weight": 4,
+      "state": "tested",
+      "evidence": [
+        "pr:ASAA#25",
+        "test:ASAA:apps/ap-api/tests/test_payroll_rules.py",
+        "ci:ASAA:ASAA API quality checks"
+      ]
+    },
+    {
+      "id": "ASAA-D07",
+      "repo": "ASAA",
+      "area": "Payroll and finance",
+      "dimension": "development",
+      "title": "Timesheets and expense claims",
+      "weight": 3,
+      "state": "tested",
+      "evidence": [
+        "test:ASAA:apps/ap-api/tests/test_workforce_finance.py",
+        "ci:ASAA:ASAA API quality checks"
+      ]
+    },
+    {
+      "id": "ASAA-D08",
+      "repo": "ASAA",
+      "area": "Payroll and finance",
+      "dimension": "development",
+      "title": "Accounts receivable: customers, invoices, receipts, adjustments",
+      "weight": 3,
+      "state": "tested",
+      "evidence": [
+        "test:ASAA:apps/ap-api/tests/test_ar.py",
+        "test:ASAA:apps/ap-api/tests/test_ar_adjustments.py",
+        "ci:ASAA:ASAA API quality checks"
+      ]
+    },
+    {
+      "id": "ASAA-D09",
+      "repo": "ASAA",
+      "area": "Payroll and finance",
+      "dimension": "development",
+      "title": "Banking and billing (dummy-mode adapter only)",
+      "weight": 2,
+      "state": "partial",
+      "fraction": 0.5,
+      "evidence": [
+        "pr:ASAA#34",
+        "test:ASAA:apps/ap-api/tests/test_banking.py"
+      ],
+      "note": "Dummy mode; no live bank adapter."
+    },
+    {
+      "id": "ASAA-D10",
+      "repo": "ASAA",
+      "area": "Procurement",
+      "dimension": "development",
+      "title": "Suppliers, purchase requests, purchase orders and close/short-close",
+      "weight": 4,
+      "state": "tested",
+      "evidence": [
+        "pr:ASAA#35",
+        "test:ASAA:apps/ap-api/tests/test_suppliers.py",
+        "test:ASAA:apps/ap-api/tests/test_purchase_requests.py",
+        "ci:ASAA:ASAA API quality checks"
+      ]
+    },
+    {
+      "id": "ASAA-D11",
+      "repo": "ASAA",
+      "area": "Governance and reporting",
+      "dimension": "development",
+      "title": "Master data, authority delegation, governed registers",
+      "weight": 3,
+      "state": "tested",
+      "evidence": [
+        "test:ASAA:apps/ap-api/tests/test_master_data.py",
+        "test:ASAA:apps/ap-api/tests/test_authority_register.py",
+        "test:ASAA:apps/ap-api/tests/test_registers.py",
+        "ci:ASAA:ASAA API quality checks"
+      ]
+    },
+    {
+      "id": "ASAA-D12",
+      "repo": "ASAA",
+      "area": "Governance and reporting",
+      "dimension": "development",
+      "title": "Operational reports (headcount, payroll summary, project status) and audit view",
+      "weight": 3,
+      "state": "tested",
+      "evidence": [
+        "pr:ASAA#36",
+        "test:ASAA:apps/ap-api/tests/test_operational_reports.py",
+        "test:ASAA:apps/ap-api/tests/test_reports_and_audit_view.py",
+        "ci:ASAA:ASAA API quality checks"
+      ]
+    },
+    {
+      "id": "ASAA-D13",
+      "repo": "ASAA",
+      "area": "Governance and reporting",
+      "dimension": "development",
+      "title": "Notification outbox with retry and dead-letter",
+      "weight": 2,
+      "state": "tested",
+      "evidence": [
+        "test:ASAA:apps/ap-api/tests/test_notifications.py",
+        "ci:ASAA:ASAA API quality checks"
+      ]
+    },
+    {
+      "id": "ASAA-D14",
+      "repo": "ASAA",
+      "area": "Web portal",
+      "dimension": "development",
+      "title": "React portal workflows (AP/AR, HR, payroll, TMS); other workspaces are staged previews",
+      "weight": 4,
+      "state": "partial",
+      "fraction": 0.6,
+      "evidence": [
+        "file:ASAA:src/identity",
+        "test:ASAA:tests/ui/launch-workflows.test.jsx",
+        "test:ASAA:tests/ui/platform-workspaces.test.jsx",
+        "ci:ASAA:ASAA Web CI"
+      ],
+      "note": "README: other module workspaces remain staged previews."
+    },
+    {
+      "id": "ASAA-D15",
+      "repo": "ASAA",
+      "area": "Service delivery",
+      "dimension": "development",
+      "title": "Service delivery / engagement time summary",
+      "weight": 2,
+      "state": "partial",
+      "fraction": 0.5,
+      "evidence": [
+        "pr:ASAA#35",
+        "test:ASAA:apps/ap-api/tests/test_business_domains.py"
+      ]
+    },
+    {
+      "id": "ASAA-T01",
+      "repo": "ASAA",
+      "area": "API tests",
+      "dimension": "testing",
+      "title": "API pytest suite (56 test modules) in CI",
+      "weight": 5,
+      "state": "tested",
+      "evidence": [
+        "test:ASAA:apps/ap-api/tests/test_security.py",
+        "ci:ASAA:ASAA API quality checks"
+      ]
+    },
+    {
+      "id": "ASAA-T02",
+      "repo": "ASAA",
+      "area": "API tests",
+      "dimension": "testing",
+      "title": "PostgreSQL 16 migration chain and API integration run in CI",
+      "weight": 4,
+      "state": "tested",
+      "evidence": [
+        "pr:ASAA#38",
+        "test:ASAA:apps/ap-api/tests/test_postgres_migrations.py",
+        "test:ASAA:apps/ap-api/tests/test_postgres_integration.py",
+        "ci:ASAA:ASAA PostgreSQL integration"
+      ]
+    },
+    {
+      "id": "ASAA-T03",
+      "repo": "ASAA",
+      "area": "API tests",
+      "dimension": "testing",
+      "title": "Security negative tests and route policy scan",
+      "weight": 3,
+      "state": "tested",
+      "evidence": [
+        "test:ASAA:apps/ap-api/tests/test_security_negative.py",
+        "test:ASAA:apps/ap-api/tests/test_route_policy_scan.py",
+        "ci:ASAA:ASAA API quality checks"
+      ]
+    },
+    {
+      "id": "ASAA-T04",
+      "repo": "ASAA",
+      "area": "Web tests",
+      "dimension": "testing",
+      "title": "Vitest UI and identity-URL tests with lint",
+      "weight": 3,
+      "state": "tested",
+      "evidence": [
+        "test:ASAA:tests/ui/oidc-resume.test.js",
+        "test:ASAA:tests/web/identity-url-policy.test.js",
+        "ci:ASAA:ASAA Web CI"
+      ]
+    },
+    {
+      "id": "ASAA-T05",
+      "repo": "ASAA",
+      "area": "Web tests",
+      "dimension": "testing",
+      "title": "Playwright E2E and axe accessibility specs",
+      "weight": 3,
+      "state": "implemented-untested",
+      "evidence": [
+        "test:ASAA:tests/e2e/platform.spec.js",
+        "test:ASAA:tests/e2e/responsive.spec.js"
+      ],
+      "note": "No CI run of the E2E specs observed."
+    },
+    {
+      "id": "ASAA-T06",
+      "repo": "ASAA",
+      "area": "Acceptance",
+      "dimension": "testing",
+      "title": "Customer UAT and organization-specific policy acceptance",
+      "weight": 3,
+      "state": "not-implemented",
+      "evidence": []
+    },
+    {
+      "id": "ASAA-T07",
+      "repo": "ASAA",
+      "area": "Load and smoke",
+      "dimension": "testing",
+      "title": "Smoke and load scripts",
+      "weight": 1,
+      "state": "partial",
+      "fraction": 0.4,
+      "evidence": [
+        "file:ASAA:apps/ap-api/scripts/smoke_test.py",
+        "test:ASAA:apps/ap-api/tests/test_smoke_and_load_scripts.py"
+      ]
+    },
+    {
+      "id": "ASAA-O01",
+      "repo": "ASAA",
+      "area": "CI",
+      "dimension": "devops",
+      "title": "CI workflows green on current head (API quality, Web, PostgreSQL)",
+      "weight": 5,
+      "state": "tested",
+      "evidence": [
+        "file:ASAA:.github/workflows/postgres-integration.yml",
+        "test:ASAA:apps/ap-api/tests/test_container_pins.py",
+        "ci:ASAA:ASAA API quality checks",
+        "ci:ASAA:ASAA PostgreSQL integration",
+        "ci:ASAA:ASAA Web CI"
+      ]
+    },
+    {
+      "id": "ASAA-O02",
+      "repo": "ASAA",
+      "area": "Deployment",
+      "dimension": "devops",
+      "title": "Local production stack and deploy rehearsal",
+      "weight": 3,
+      "state": "implemented-untested",
+      "evidence": [
+        "file:ASAA:deploy/local-prod/up.ps1",
+        "file:ASAA:deploy/rehearsal.sh",
+        "file:ASAA:.github/workflows/deploy-rehearsal.yml"
+      ]
+    },
+    {
+      "id": "ASAA-O03",
+      "repo": "ASAA",
+      "area": "Operations",
+      "dimension": "devops",
+      "title": "Backup and restore tooling",
+      "weight": 3,
+      "state": "tested",
+      "evidence": [
+        "file:ASAA:apps/ap-api/scripts/backup_restore.py",
+        "test:ASAA:apps/ap-api/tests/test_backup_restore.py",
+        "ci:ASAA:ASAA API quality checks"
+      ]
+    },
+    {
+      "id": "ASAA-O04",
+      "repo": "ASAA",
+      "area": "Operations",
+      "dimension": "devops",
+      "title": "Monitoring alert rules and log schema",
+      "weight": 2,
+      "state": "tested",
+      "evidence": [
+        "file:ASAA:monitoring/asaa-alerts.yml",
+        "test:ASAA:apps/ap-api/tests/test_monitoring_rules.py",
+        "ci:ASAA:ASAA API quality checks"
+      ]
+    },
+    {
+      "id": "ASAA-O05",
+      "repo": "ASAA",
+      "area": "Deployment",
+      "dimension": "devops",
+      "title": "Production PostgreSQL provisioning, TLS and capacity validation",
+      "weight": 4,
+      "state": "not-implemented",
+      "evidence": []
+    },
+    {
+      "id": "ASAA-O06",
+      "repo": "ASAA",
+      "area": "CI",
+      "dimension": "devops",
+      "title": "Jenkins pipeline definitions (disabled by default)",
+      "weight": 1,
+      "state": "implemented-untested",
+      "evidence": [
+        "file:ASAA:Jenkinsfile",
+        "file:ASAA:ci/jenkins"
+      ]
+    },
+    {
+      "id": "ASAA-I01",
+      "repo": "ASAA",
+      "area": "Ecosystem",
+      "dimension": "integration",
+      "title": "Ecosystem event ingest (/api/v1/integration/events) with producer binding",
+      "weight": 4,
+      "state": "tested",
+      "evidence": [
+        "test:ASAA:apps/ap-api/tests/test_integration_events.py",
+        "test:ASAA:apps/ap-api/tests/test_ecosystem_contract_consumers.py",
+        "pr:ASAA#37",
+        "ci:ASAA:ASAA API quality checks"
+      ]
+    },
+    {
+      "id": "ASAA-I02",
+      "repo": "ASAA",
+      "area": "Ecosystem",
+      "dimension": "integration",
+      "title": "Ecosystem status aggregation from service manifests",
+      "weight": 2,
+      "state": "tested",
+      "evidence": [
+        "test:ASAA:apps/ap-api/tests/test_ecosystem_status.py",
+        "test:ASAA:apps/ap-api/tests/test_service_manifest.py",
+        "ci:ASAA:ASAA API quality checks"
+      ]
+    },
+    {
+      "id": "ASAA-I03",
+      "repo": "ASAA",
+      "area": "Ecosystem",
+      "dimension": "integration",
+      "title": "Shared identity realm from Configuration (asaa-api, asaa-portal, identity-sync clients)",
+      "weight": 4,
+      "state": "partial",
+      "fraction": 0.6,
+      "evidence": [
+        "file:ASAA:apps/ap-api/src/asaa_identity/keycloak.py",
+        "test:ASAA:apps/ap-api/tests/test_keycloak_provider.py",
+        "test:ASAA:apps/ap-api/tests/test_oidc_mfa_fake_provider.py"
+      ],
+      "note": "Tested against fakes; live provider activation pending."
+    },
+    {
+      "id": "ASAA-I04",
+      "repo": "ASAA",
+      "area": "Ecosystem",
+      "dimension": "integration",
+      "title": "Employee and department read API at the paths Configuration calls (/api/v1/employees, /api/v1/departments)",
+      "weight": 3,
+      "state": "not-implemented",
+      "evidence": [],
+      "note": "ASAA exposes /api/v1/hr/employees only; no top-level paths on new."
+    },
+    {
+      "id": "ASAA-I05",
+      "repo": "ASAA",
+      "area": "Ecosystem",
+      "dimension": "integration",
+      "title": "Live cross-project run with JARVIS, Templates and Portfolio producing events into ASAA",
+      "weight": 3,
+      "state": "not-implemented",
+      "evidence": []
+    },
+    {
+      "id": "ASAA-R01",
+      "repo": "ASAA",
+      "area": "Release",
+      "dimension": "release",
+      "title": "Owner acceptance and release decision",
+      "weight": 5,
+      "state": "not-implemented",
+      "evidence": []
+    },
+    {
+      "id": "ASAA-R02",
+      "repo": "ASAA",
+      "area": "Release",
+      "dimension": "release",
+      "title": "Provider-specific SSO/MFA activation and organization UAT",
+      "weight": 3,
+      "state": "not-implemented",
+      "evidence": []
+    },
+    {
+      "id": "ASAA-R03",
+      "repo": "ASAA",
+      "area": "Release",
+      "dimension": "release",
+      "title": "Release readiness criteria documented",
+      "weight": 2,
+      "state": "partial",
+      "fraction": 0.3,
+      "evidence": [
+        "file:ASAA:docs/RELEASE_READINESS.md"
+      ]
+    },
+    {
+      "id": "ASAA-R04",
+      "repo": "ASAA",
+      "area": "Release",
+      "dimension": "release",
+      "title": "Container image pins and dependency approval checks",
+      "weight": 2,
+      "state": "tested",
+      "evidence": [
+        "test:ASAA:apps/ap-api/tests/test_container_pins.py",
+        "ci:ASAA:ASAA API quality checks"
+      ]
+    },
+    {
+      "id": "JRV-D01",
+      "repo": "JARVIS",
+      "area": "Core assistant",
+      "dimension": "development",
+      "title": "Chat, planner and agents over Ollama with replaceable providers",
+      "weight": 4,
+      "state": "tested",
+      "evidence": [
+        "test:JARVIS:test/core.test.ts",
+        "test:JARVIS:test/ollama_provider.test.ts",
+        "test:JARVIS:test/conversation.test.ts",
+        "ci:JARVIS:JARVIS CI"
+      ]
+    },
+    {
+      "id": "JRV-D02",
+      "repo": "JARVIS",
+      "area": "Approvals and policy",
+      "dimension": "development",
+      "title": "Policy gateway, scoped approvals and device security",
+      "weight": 4,
+      "state": "tested",
+      "evidence": [
+        "test:JARVIS:test/approval_lifecycle.test.ts",
+        "test:JARVIS:test/policy_permission_matrix.test.ts",
+        "test:JARVIS:test/device_security.test.ts",
+        "ci:JARVIS:JARVIS CI"
+      ]
+    },
+    {
+      "id": "JRV-D03",
+      "repo": "JARVIS",
+      "area": "Approvals and policy",
+      "dimension": "development",
+      "title": "Approval queues and bulk approval with undo",
+      "weight": 3,
+      "state": "tested",
+      "evidence": [
+        "pr:JARVIS#103",
+        "test:JARVIS:test/bulk_approval.test.ts",
+        "test:JARVIS:test/approval_routes.test.ts",
+        "ci:JARVIS:JARVIS CI"
+      ]
+    },
+    {
+      "id": "JRV-D04",
+      "repo": "JARVIS",
+      "area": "Memory and knowledge",
+      "dimension": "development",
+      "title": "Memory layers and encrypted SQLite storage",
+      "weight": 4,
+      "state": "tested",
+      "evidence": [
+        "pr:JARVIS#103",
+        "test:JARVIS:test/memory_layers.test.ts",
+        "test:JARVIS:test/storage_repository.test.ts",
+        "ci:JARVIS:JARVIS CI"
+      ]
+    },
+    {
+      "id": "JRV-D05",
+      "repo": "JARVIS",
+      "area": "Memory and knowledge",
+      "dimension": "development",
+      "title": "Advanced RAG: hybrid retrieval, chunking, vector store adapters, unified index",
+      "weight": 4,
+      "state": "tested",
+      "evidence": [
+        "pr:JARVIS#104",
+        "test:JARVIS:test/rag_core.test.ts",
+        "test:JARVIS:test/rag_stores.test.ts",
+        "ci:JARVIS:JARVIS CI"
+      ],
+      "note": "External vector store backends not exercised live."
+    },
+    {
+      "id": "JRV-D06",
+      "repo": "JARVIS",
+      "area": "Memory and knowledge",
+      "dimension": "development",
+      "title": "Trusted research engine, knowledge graph and approval-based learning",
+      "weight": 3,
+      "state": "tested",
+      "evidence": [
+        "pr:JARVIS#99",
+        "test:JARVIS:test/research_engine.test.ts",
+        "test:JARVIS:test/knowledge_graph.test.ts",
+        "ci:JARVIS:JARVIS CI"
+      ]
+    },
+    {
+      "id": "JRV-D07",
+      "repo": "JARVIS",
+      "area": "Memory and knowledge",
+      "dimension": "development",
+      "title": "Language layer: auto-correct, terminology, JSON to English",
+      "weight": 2,
+      "state": "tested",
+      "evidence": [
+        "pr:JARVIS#98",
+        "test:JARVIS:test/language_corrector.test.ts",
+        "test:JARVIS:test/language_routes.test.ts",
+        "ci:JARVIS:JARVIS CI"
+      ]
+    },
+    {
+      "id": "JRV-D08",
+      "repo": "JARVIS",
+      "area": "Models",
+      "dimension": "development",
+      "title": "Multi-LLM providers, task routing, fallback, cost control and monitoring",
+      "weight": 4,
+      "state": "tested",
+      "evidence": [
+        "pr:JARVIS#97",
+        "test:JARVIS:test/provider_router.test.ts",
+        "test:JARVIS:test/llm_routing.test.ts",
+        "test:JARVIS:test/llm_catalog_cost.test.ts",
+        "ci:JARVIS:JARVIS CI"
+      ]
+    },
+    {
+      "id": "JRV-D09",
+      "repo": "JARVIS",
+      "area": "Studio and editors",
+      "dimension": "development",
+      "title": "JARVIS Studio: owner chat, Code view, training and model builder",
+      "weight": 3,
+      "state": "tested",
+      "evidence": [
+        "pr:JARVIS#89",
+        "pr:JARVIS#90",
+        "pr:JARVIS#95",
+        "test:JARVIS:test/studio.test.ts",
+        "ci:JARVIS:JARVIS CI"
+      ]
+    },
+    {
+      "id": "JRV-D10",
+      "repo": "JARVIS",
+      "area": "Studio and editors",
+      "dimension": "development",
+      "title": "VS Code extension (Learn, chat, slash commands, agent mode)",
+      "weight": 3,
+      "state": "implemented-untested",
+      "evidence": [
+        "pr:JARVIS#100",
+        "pr:JARVIS#91",
+        "test:JARVIS:vscode-extension/test/extension.test.ts",
+        "test:JARVIS:test/ide.test.ts"
+      ],
+      "note": "Extension tests are outside the root test glob; the CI step does not run them."
+    },
+    {
+      "id": "JRV-D11",
+      "repo": "JARVIS",
+      "area": "Studio and editors",
+      "dimension": "development",
+      "title": "Browser extension and /api/browser (Learn and Assist editions)",
+      "weight": 3,
+      "state": "tested",
+      "evidence": [
+        "pr:JARVIS#96",
+        "pr:JARVIS#101",
+        "test:JARVIS:test/browser_api.test.ts",
+        "test:JARVIS:test/browser_extension.test.ts",
+        "ci:JARVIS:JARVIS CI"
+      ]
+    },
+    {
+      "id": "JRV-D12",
+      "repo": "JARVIS",
+      "area": "Voice and desktop",
+      "dimension": "development",
+      "title": "Voice lifecycle and HUD with consent rules",
+      "weight": 3,
+      "state": "tested",
+      "evidence": [
+        "test:JARVIS:test/voice_manager.test.ts",
+        "test:JARVIS:test/voice_hud.test.ts",
+        "test:JARVIS:test/wake_acknowledgement_and_tts_isolation.test.ts",
+        "ci:JARVIS:JARVIS CI"
+      ]
+    },
+    {
+      "id": "JRV-D13",
+      "repo": "JARVIS",
+      "area": "Voice and desktop",
+      "dimension": "development",
+      "title": "Guarded desktop automation adapters (Windows primary; macOS/Linux mocked)",
+      "weight": 4,
+      "state": "implemented-untested",
+      "evidence": [
+        "test:JARVIS:test/windows_desktop_agent.test.ts",
+        "test:JARVIS:test/native_platform_adapters.test.ts"
+      ],
+      "note": "Hosted CI classifies as no desktop; adapters verified with mocks only."
+    },
+    {
+      "id": "JRV-D14",
+      "repo": "JARVIS",
+      "area": "Workflows",
+      "dimension": "development",
+      "title": "Workflow DAG executor with approvals, checkpoints and recovery",
+      "weight": 3,
+      "state": "tested",
+      "evidence": [
+        "test:JARVIS:test/workflow_live_dag.test.ts",
+        "test:JARVIS:test/workflow_dag_service_recovery.test.ts",
+        "ci:JARVIS:JARVIS CI"
+      ]
+    },
+    {
+      "id": "JRV-D15",
+      "repo": "JARVIS",
+      "area": "Companion",
+      "dimension": "development",
+      "title": "Android companion (enrollment, approvals, sync)",
+      "weight": 3,
+      "state": "implemented-untested",
+      "evidence": [
+        "file:JARVIS:android-app/app",
+        "test:JARVIS:test/android_protocol.test.ts",
+        "file:JARVIS:.github/workflows/android-apk.yml"
+      ],
+      "note": "CI assembles a debug APK; no device run."
+    },
+    {
+      "id": "JRV-D16",
+      "repo": "JARVIS",
+      "area": "Models",
+      "dimension": "development",
+      "title": "Site AI gateway (OpenAI-compatible /v1)",
+      "weight": 3,
+      "state": "tested",
+      "evidence": [
+        "test:JARVIS:test/site_ai_gateway.test.ts",
+        "ci:JARVIS:JARVIS CI"
+      ]
+    },
+    {
+      "id": "JRV-T01",
+      "repo": "JARVIS",
+      "area": "Test suites",
+      "dimension": "testing",
+      "title": "Root test suite (about 140 test files) and Python tests in CI",
+      "weight": 5,
+      "state": "tested",
+      "evidence": [
+        "test:JARVIS:test/hardening.test.ts",
+        "test:JARVIS:tests/test_release_workflow.py",
+        "ci:JARVIS:JARVIS CI"
+      ]
+    },
+    {
+      "id": "JRV-T02",
+      "repo": "JARVIS",
+      "area": "Test suites",
+      "dimension": "testing",
+      "title": "Browser smoke test in CI",
+      "weight": 2,
+      "state": "tested",
+      "evidence": [
+        "test:JARVIS:test/browser-smoke.mjs",
+        "ci:JARVIS:JARVIS CI"
+      ]
+    },
+    {
+      "id": "JRV-T03",
+      "repo": "JARVIS",
+      "area": "Test suites",
+      "dimension": "testing",
+      "title": "Hostile-document and security review tests",
+      "weight": 2,
+      "state": "tested",
+      "evidence": [
+        "test:JARVIS:test/document_hostile_input.test.ts",
+        "test:JARVIS:test/security_review_e3.test.ts",
+        "ci:JARVIS:JARVIS CI"
+      ]
+    },
+    {
+      "id": "JRV-T04",
+      "repo": "JARVIS",
+      "area": "Test suites",
+      "dimension": "testing",
+      "title": "Offline evaluation and learning-quality benchmark",
+      "weight": 1,
+      "state": "tested",
+      "evidence": [
+        "test:JARVIS:test/offline_evaluation.test.ts",
+        "test:JARVIS:test/learning_quality_evaluator.test.ts",
+        "ci:JARVIS:JARVIS CI"
+      ]
+    },
+    {
+      "id": "JRV-T05",
+      "repo": "JARVIS",
+      "area": "Test suites",
+      "dimension": "testing",
+      "title": "Extension tests wired into CI",
+      "weight": 2,
+      "state": "implemented-untested",
+      "evidence": [
+        "test:JARVIS:vscode-extension/test/ide.agent.test.ts"
+      ],
+      "note": "Present but not run by the CI workflow."
+    },
+    {
+      "id": "JRV-T06",
+      "repo": "JARVIS",
+      "area": "Acceptance",
+      "dimension": "testing",
+      "title": "Physical Windows voice and automation acceptance",
+      "weight": 4,
+      "state": "not-implemented",
+      "evidence": []
+    },
+    {
+      "id": "JRV-T07",
+      "repo": "JARVIS",
+      "area": "Acceptance",
+      "dimension": "testing",
+      "title": "Android physical-device and two-phone acceptance",
+      "weight": 3,
+      "state": "not-implemented",
+      "evidence": []
+    },
+    {
+      "id": "JRV-O01",
+      "repo": "JARVIS",
+      "area": "CI",
+      "dimension": "devops",
+      "title": "CI: SBOM verify, audit, lint, build, tests, browser smoke, Android assemble",
+      "weight": 5,
+      "state": "tested",
+      "evidence": [
+        "file:JARVIS:.github/workflows/ci.yml",
+        "test:JARVIS:test/sbom_verification.test.ts",
+        "ci:JARVIS:JARVIS CI"
+      ]
+    },
+    {
+      "id": "JRV-O02",
+      "repo": "JARVIS",
+      "area": "CI",
+      "dimension": "devops",
+      "title": "Jenkins provider (disabled by default) and local artifact repository",
+      "weight": 2,
+      "state": "tested",
+      "evidence": [
+        "pr:JARVIS#106",
+        "test:JARVIS:test/jenkins_provider_and_local_artifacts.test.ts",
+        "test:JARVIS:test/jenkins_boundary.test.ts",
+        "ci:JARVIS:JARVIS CI"
+      ]
+    },
+    {
+      "id": "JRV-O03",
+      "repo": "JARVIS",
+      "area": "CI",
+      "dimension": "devops",
+      "title": "Live Jenkins and artifact lifecycle (NOT_YET_AVAILABLE; disabled by owner direction)",
+      "weight": 2,
+      "state": "not-implemented",
+      "evidence": []
+    },
+    {
+      "id": "JRV-O04",
+      "repo": "JARVIS",
+      "area": "Deployment",
+      "dimension": "devops",
+      "title": "Local install, run, rollback and uninstall scripts",
+      "weight": 3,
+      "state": "implemented-untested",
+      "evidence": [
+        "file:JARVIS:deploy/local/install.ps1",
+        "file:JARVIS:deploy/local/rollback.ps1"
+      ]
+    },
+    {
+      "id": "JRV-O05",
+      "repo": "JARVIS",
+      "area": "Operations",
+      "dimension": "devops",
+      "title": "State backup, restore and owner recovery",
+      "weight": 2,
+      "state": "tested",
+      "evidence": [
+        "test:JARVIS:test/state_backup_restore.test.ts",
+        "test:JARVIS:test/owner_recovery.test.ts",
+        "ci:JARVIS:JARVIS CI"
+      ]
+    },
+    {
+      "id": "JRV-O06",
+      "repo": "JARVIS",
+      "area": "Operations",
+      "dimension": "devops",
+      "title": "Release bundle signing, provenance and customer verifier",
+      "weight": 2,
+      "state": "tested",
+      "evidence": [
+        "test:JARVIS:test/release_bundle_signing.test.ts",
+        "test:JARVIS:test/customer-release-verifier.test.ts",
+        "ci:JARVIS:JARVIS CI"
+      ]
+    },
+    {
+      "id": "JRV-I01",
+      "repo": "JARVIS",
+      "area": "Ecosystem",
+      "dimension": "integration",
+      "title": "ASAA event producer with encrypted outbox (disabled unless configured)",
+      "weight": 4,
+      "state": "tested",
+      "evidence": [
+        "file:JARVIS:src/integration/asaaEvents.ts",
+        "test:JARVIS:test/asaa_events.test.ts",
+        "test:JARVIS:test/asaa_events_client_credentials.test.ts",
+        "ci:JARVIS:JARVIS CI"
+      ]
+    },
+    {
+      "id": "JRV-I02",
+      "repo": "JARVIS",
+      "area": "Ecosystem",
+      "dimension": "integration",
+      "title": "Portfolio chat contract through the site AI gateway",
+      "weight": 3,
+      "state": "tested",
+      "evidence": [
+        "pr:JARVIS#107",
+        "test:JARVIS:test/gateway_portfolio_contract.test.ts",
+        "ci:JARVIS:JARVIS CI"
+      ]
+    },
+    {
+      "id": "JRV-I03",
+      "repo": "JARVIS",
+      "area": "Ecosystem",
+      "dimension": "integration",
+      "title": "OIDC sign-in against the shared realm (jarvis-companion)",
+      "weight": 3,
+      "state": "tested",
+      "evidence": [
+        "test:JARVIS:test/sso_oidc.test.ts",
+        "ci:JARVIS:JARVIS CI"
+      ]
+    },
+    {
+      "id": "JRV-I04",
+      "repo": "JARVIS",
+      "area": "Ecosystem",
+      "dimension": "integration",
+      "title": "Service manifest (/.well-known/asaa-service)",
+      "weight": 2,
+      "state": "tested",
+      "evidence": [
+        "file:JARVIS:src/integration/serviceManifest.ts",
+        "test:JARVIS:test/service_manifest.test.ts",
+        "ci:JARVIS:JARVIS CI"
+      ]
+    },
+    {
+      "id": "JRV-I05",
+      "repo": "JARVIS",
+      "area": "Ecosystem",
+      "dimension": "integration",
+      "title": "Live cross-project run (ASAA, Portfolio, Templates against a running JARVIS)",
+      "weight": 3,
+      "state": "not-implemented",
+      "evidence": []
+    },
+    {
+      "id": "JRV-R01",
+      "repo": "JARVIS",
+      "area": "Release",
+      "dimension": "release",
+      "title": "Owner acceptance and GO decision (README: NOT ACCEPTED / NO-GO)",
+      "weight": 5,
+      "state": "not-implemented",
+      "evidence": []
+    },
+    {
+      "id": "JRV-R02",
+      "repo": "JARVIS",
+      "area": "Release",
+      "dimension": "release",
+      "title": "Release disposition gate and exact-head release validation",
+      "weight": 3,
+      "state": "partial",
+      "fraction": 0.5,
+      "evidence": [
+        "test:JARVIS:test/release-disposition-gate.test.ts",
+        "file:JARVIS:docs/RELEASE_READINESS.md"
+      ]
+    },
+    {
+      "id": "JRV-R03",
+      "repo": "JARVIS",
+      "area": "Release",
+      "dimension": "release",
+      "title": "Crash/restart acceptance of the live workflow DAG and learning quality thresholds on owner-labelled data",
+      "weight": 3,
+      "state": "not-implemented",
+      "evidence": []
+    },
+    {
+      "id": "TPL-D01",
+      "repo": "Templates",
+      "area": "Identity and access",
+      "dimension": "development",
+      "title": "Authentication, sessions, MFA and authorization matrix",
+      "weight": 4,
+      "state": "tested",
+      "evidence": [
+        "pr:Templates#20",
+        "test:Templates:apps/api/test/auth.test.ts",
+        "test:Templates:apps/api/test/mfa.test.ts",
+        "test:Templates:apps/api/test/authorization-matrix.test.ts",
+        "ci:Templates:CI"
+      ]
+    },
+    {
+      "id": "TPL-D02",
+      "repo": "Templates",
+      "area": "Projects",
+      "dimension": "development",
+      "title": "Projects, requirements, dashboard and permission-aware search",
+      "weight": 4,
+      "state": "tested",
+      "evidence": [
+        "test:Templates:apps/api/test/domain.test.ts",
+        "test:Templates:apps/api/test/search.test.ts",
+        "ci:Templates:CI"
+      ]
+    },
+    {
+      "id": "TPL-D03",
+      "repo": "Templates",
+      "area": "Catalog and library",
+      "dimension": "development",
+      "title": "Private catalog, manifest-driven template library, taxonomy and authoring",
+      "weight": 4,
+      "state": "tested",
+      "evidence": [
+        "pr:Templates#12",
+        "test:Templates:apps/api/test/template-library-batch.test.ts",
+        "test:Templates:apps/api/test/template-lifecycle.test.ts",
+        "ci:Templates:CI"
+      ]
+    },
+    {
+      "id": "TPL-D04",
+      "repo": "Templates",
+      "area": "Generation",
+      "dimension": "development",
+      "title": "Blueprint preview, generation and export with provenance",
+      "weight": 4,
+      "state": "tested",
+      "evidence": [
+        "test:Templates:apps/api/test/generation.test.ts",
+        "test:Templates:apps/api/test/generation-engine.test.ts",
+        "test:Templates:apps/api/test/export.test.ts",
+        "ci:Templates:CI"
+      ]
+    },
+    {
+      "id": "TPL-D05",
+      "repo": "Templates",
+      "area": "Generation",
+      "dimension": "development",
+      "title": "Broader multi-stack generation",
+      "weight": 3,
+      "state": "partial",
+      "fraction": 0.4,
+      "evidence": [
+        "test:Templates:apps/api/test/generator-adapters.test.ts"
+      ],
+      "note": "README lists broader multi-stack generation as open."
+    },
+    {
+      "id": "TPL-D06",
+      "repo": "Templates",
+      "area": "Generation",
+      "dimension": "development",
+      "title": "Template certification",
+      "weight": 3,
+      "state": "partial",
+      "fraction": 0.6,
+      "evidence": [
+        "test:Templates:apps/api/test/certification.test.ts",
+        "file:Templates:apps/api/src/cli/certify-templates.ts"
+      ],
+      "note": "README lists certification as subject to verification gates."
+    },
+    {
+      "id": "TPL-D07",
+      "repo": "Templates",
+      "area": "Workspace",
+      "dimension": "development",
+      "title": "Local Git and environment workspace",
+      "weight": 3,
+      "state": "tested",
+      "evidence": [
+        "test:Templates:apps/api/test/workspace.test.ts",
+        "test:Templates:apps/api/test/workspace-files.test.ts",
+        "ci:Templates:CI"
+      ]
+    },
+    {
+      "id": "TPL-D08",
+      "repo": "Templates",
+      "area": "Workspace",
+      "dimension": "development",
+      "title": "Isolated execution jobs",
+      "weight": 3,
+      "state": "tested",
+      "evidence": [
+        "pr:Templates#18",
+        "test:Templates:apps/api/test/execution-jobs.test.ts",
+        "test:Templates:apps/api/test/execution.test.ts",
+        "ci:Templates:CI"
+      ]
+    },
+    {
+      "id": "TPL-D09",
+      "repo": "Templates",
+      "area": "Delivery",
+      "dimension": "development",
+      "title": "Delivery requests, connectors and repository provisioning",
+      "weight": 3,
+      "state": "partial",
+      "fraction": 0.6,
+      "evidence": [
+        "test:Templates:apps/api/test/connectors.test.ts",
+        "file:Templates:apps/api/src/modules/delivery/delivery.ts"
+      ],
+      "note": "Mock connectors; complete repository provisioning remains open."
+    },
+    {
+      "id": "TPL-D10",
+      "repo": "Templates",
+      "area": "Collaboration",
+      "dimension": "development",
+      "title": "Project sharing, comments and presence",
+      "weight": 2,
+      "state": "tested",
+      "evidence": [
+        "test:Templates:apps/api/test/collaboration.test.ts",
+        "test:Templates:apps/api/test/project-sharing.test.ts",
+        "ci:Templates:CI"
+      ]
+    },
+    {
+      "id": "TPL-D11",
+      "repo": "Templates",
+      "area": "Web application",
+      "dimension": "development",
+      "title": "React web application journeys (library, generation, workspace, tools)",
+      "weight": 4,
+      "state": "tested",
+      "evidence": [
+        "test:Templates:apps/web/e2e/journey.spec.ts",
+        "test:Templates:apps/web/e2e/generation.spec.ts",
+        "ci:Templates:CI"
+      ]
+    },
+    {
+      "id": "TPL-T01",
+      "repo": "Templates",
+      "area": "API tests",
+      "dimension": "testing",
+      "title": "API test suite (37 files) via npm run validate in CI",
+      "weight": 5,
+      "state": "tested",
+      "evidence": [
+        "test:Templates:apps/api/test/health.test.ts",
+        "ci:Templates:CI"
+      ]
+    },
+    {
+      "id": "TPL-T02",
+      "repo": "Templates",
+      "area": "Browser tests",
+      "dimension": "testing",
+      "title": "Playwright E2E (11 specs) in CI",
+      "weight": 4,
+      "state": "tested",
+      "evidence": [
+        "test:Templates:apps/web/e2e/workspace.spec.ts",
+        "test:Templates:apps/web/e2e/zz-release-lifecycle.spec.ts",
+        "ci:Templates:CI"
+      ]
+    },
+    {
+      "id": "TPL-T03",
+      "repo": "Templates",
+      "area": "Browser tests",
+      "dimension": "testing",
+      "title": "Accessibility, reflow and responsive specs",
+      "weight": 2,
+      "state": "tested",
+      "evidence": [
+        "test:Templates:apps/web/e2e/accessibility.spec.ts",
+        "test:Templates:apps/web/e2e/reflow.spec.ts",
+        "ci:Templates:CI"
+      ]
+    },
+    {
+      "id": "TPL-T04",
+      "repo": "Templates",
+      "area": "Security tests",
+      "dimension": "testing",
+      "title": "Security hardening and rate-limit tests",
+      "weight": 3,
+      "state": "tested",
+      "evidence": [
+        "test:Templates:apps/api/test/security-hardening.test.ts",
+        "test:Templates:apps/api/test/rate-limit.test.ts",
+        "ci:Templates:CI"
+      ]
+    },
+    {
+      "id": "TPL-T05",
+      "repo": "Templates",
+      "area": "Security tests",
+      "dimension": "testing",
+      "title": "Exhaustive endpoint-level authorization verification",
+      "weight": 3,
+      "state": "partial",
+      "fraction": 0.5,
+      "evidence": [
+        "test:Templates:apps/api/test/authorization-matrix.test.ts"
+      ],
+      "note": "README lists complete endpoint-level verification as open."
+    },
+    {
+      "id": "TPL-T06",
+      "repo": "Templates",
+      "area": "Acceptance",
+      "dimension": "testing",
+      "title": "Owner user-acceptance testing",
+      "weight": 3,
+      "state": "not-implemented",
+      "evidence": []
+    },
+    {
+      "id": "TPL-O01",
+      "repo": "Templates",
+      "area": "CI",
+      "dimension": "devops",
+      "title": "CI: audit, migrate, validate, smoke, certify, E2E, generated-file validation",
+      "weight": 5,
+      "state": "tested",
+      "evidence": [
+        "file:Templates:.github/workflows/ci.yml",
+        "ci:Templates:CI"
+      ]
+    },
+    {
+      "id": "TPL-O02",
+      "repo": "Templates",
+      "area": "CI",
+      "dimension": "devops",
+      "title": "Dependency audit and SBOM verification",
+      "weight": 2,
+      "state": "tested",
+      "evidence": [
+        "file:Templates:scripts/sbom-verify.mjs",
+        "file:Templates:scripts/lockfile-sbom.mjs",
+        "ci:Templates:CI"
+      ]
+    },
+    {
+      "id": "TPL-O03",
+      "repo": "Templates",
+      "area": "Deployment",
+      "dimension": "devops",
+      "title": "Local production deploy, rollback and restore drill",
+      "weight": 3,
+      "state": "implemented-untested",
+      "evidence": [
+        "file:Templates:deploy/local-prod/deploy.ps1",
+        "file:Templates:deploy/local-prod/restore-drill.ps1"
+      ]
+    },
+    {
+      "id": "TPL-O04",
+      "repo": "Templates",
+      "area": "Deployment",
+      "dimension": "devops",
+      "title": "Free-tier deployment descriptors",
+      "weight": 1,
+      "state": "implemented-untested",
+      "evidence": [
+        "file:Templates:deploy/free-tier/render.yaml"
+      ]
+    },
+    {
+      "id": "TPL-O05",
+      "repo": "Templates",
+      "area": "Operations",
+      "dimension": "devops",
+      "title": "Database backup, verify and restore-check",
+      "weight": 2,
+      "state": "tested",
+      "evidence": [
+        "file:Templates:scripts/db-backup.mjs",
+        "test:Templates:apps/api/test/backup-restore.test.ts",
+        "ci:Templates:CI"
+      ]
+    },
+    {
+      "id": "TPL-O06",
+      "repo": "Templates",
+      "area": "Operations",
+      "dimension": "devops",
+      "title": "Production operations runbook and monitoring",
+      "weight": 3,
+      "state": "partial",
+      "fraction": 0.3,
+      "evidence": [
+        "file:Templates:docs/OPERATIONS.md"
+      ]
+    },
+    {
+      "id": "TPL-I01",
+      "repo": "Templates",
+      "area": "Ecosystem",
+      "dimension": "integration",
+      "title": "ASAA event producer with durable outbox and service manifest",
+      "weight": 4,
+      "state": "tested",
+      "evidence": [
+        "file:Templates:apps/api/src/modules/integration/events.ts",
+        "test:Templates:apps/api/test/asaa-events.test.ts",
+        "test:Templates:apps/api/test/service-manifest.test.ts",
+        "ci:Templates:CI"
+      ]
+    },
+    {
+      "id": "TPL-I02",
+      "repo": "Templates",
+      "area": "Ecosystem",
+      "dimension": "integration",
+      "title": "JARVIS as AI provider",
+      "weight": 3,
+      "state": "tested",
+      "evidence": [
+        "file:Templates:apps/api/src/modules/ai/jarvis.ts",
+        "test:Templates:apps/api/test/ai.test.ts",
+        "ci:Templates:CI"
+      ]
+    },
+    {
+      "id": "TPL-I03",
+      "repo": "Templates",
+      "area": "Ecosystem",
+      "dimension": "integration",
+      "title": "Optional single sign-on through the shared realm (templates-web)",
+      "weight": 3,
+      "state": "tested",
+      "evidence": [
+        "file:Templates:apps/api/src/modules/auth/oidc.ts",
+        "test:Templates:apps/api/test/sso.test.ts",
+        "pr:Templates#18",
+        "ci:Templates:CI"
+      ]
+    },
+    {
+      "id": "TPL-I04",
+      "repo": "Templates",
+      "area": "Ecosystem",
+      "dimension": "integration",
+      "title": "Live cross-project run against ASAA, JARVIS and the shared realm",
+      "weight": 3,
+      "state": "not-implemented",
+      "evidence": []
+    },
+    {
+      "id": "TPL-R01",
+      "repo": "Templates",
+      "area": "Release",
+      "dimension": "release",
+      "title": "Owner acceptance and release decision",
+      "weight": 5,
+      "state": "not-implemented",
+      "evidence": []
+    },
+    {
+      "id": "TPL-R02",
+      "repo": "Templates",
+      "area": "Release",
+      "dimension": "release",
+      "title": "End-to-end authentication verification and MFA policy",
+      "weight": 3,
+      "state": "partial",
+      "fraction": 0.5,
+      "evidence": [
+        "test:Templates:apps/api/test/mfa.test.ts",
+        "test:Templates:apps/api/test/sso.test.ts"
+      ],
+      "note": "README lists end-to-end verification and MFA policy as open."
+    },
+    {
+      "id": "TPL-R03",
+      "repo": "Templates",
+      "area": "Release",
+      "dimension": "release",
+      "title": "Template release lifecycle (publish, diff, update plan)",
+      "weight": 2,
+      "state": "tested",
+      "evidence": [
+        "test:Templates:apps/web/e2e/zz-release-lifecycle.spec.ts",
+        "test:Templates:apps/api/test/template-update.test.ts",
+        "ci:Templates:CI"
+      ]
+    },
+    {
+      "id": "PRT-D01",
+      "repo": "Portfolio",
+      "area": "Public site",
+      "dimension": "development",
+      "title": "Four profile-specific public experiences with SEO and JSON-LD",
+      "weight": 4,
+      "state": "tested",
+      "evidence": [
+        "pr:Portfolio#46",
+        "test:Portfolio:src/test/viewer-profiles.test.ts",
+        "test:Portfolio:src/test/seo.test.ts",
+        "test:Portfolio:src/test/published-seo-http.test.ts",
+        "ci:Portfolio:Portfolio CI and Artifact Integrity"
+      ]
+    },
+    {
+      "id": "PRT-D02",
+      "repo": "Portfolio",
+      "area": "Admin CMS",
+      "dimension": "development",
+      "title": "Owner Admin CMS: content, personas, publication history",
+      "weight": 4,
+      "state": "tested",
+      "evidence": [
+        "test:Portfolio:src/test/cms-admin-flow.test.ts",
+        "test:Portfolio:src/test/cms-profile-matrix.test.ts",
+        "ci:Portfolio:Portfolio CI and Artifact Integrity"
+      ]
+    },
+    {
+      "id": "PRT-D03",
+      "repo": "Portfolio",
+      "area": "Admin CMS",
+      "dimension": "development",
+      "title": "Image upload validation and lifecycle",
+      "weight": 3,
+      "state": "tested",
+      "evidence": [
+        "pr:Portfolio#44",
+        "test:Portfolio:src/test/image-failure-paths.test.ts",
+        "test:Portfolio:src/test/image-resource-lifecycle.test.ts",
+        "ci:Portfolio:Portfolio CI and Artifact Integrity"
+      ]
+    },
+    {
+      "id": "PRT-D04",
+      "repo": "Portfolio",
+      "area": "Admin CMS",
+      "dimension": "development",
+      "title": "Private resume storage, publish and history (R2 contract)",
+      "weight": 3,
+      "state": "tested",
+      "evidence": [
+        "test:Portfolio:src/test/resume-publish-history.test.ts",
+        "test:Portfolio:src/test/storage-r2-contract.test.ts",
+        "test:Portfolio:src/test/miniflare-r2.test.ts",
+        "ci:Portfolio:Portfolio CI and Artifact Integrity"
+      ]
+    },
+    {
+      "id": "PRT-D05",
+      "repo": "Portfolio",
+      "area": "Admin CMS",
+      "dimension": "development",
+      "title": "Admin authentication, SSO and audit",
+      "weight": 3,
+      "state": "tested",
+      "evidence": [
+        "test:Portfolio:src/test/admin-auth-routes.test.ts",
+        "test:Portfolio:src/test/admin-sso.test.ts",
+        "test:Portfolio:src/test/admin-security-matrix.test.ts",
+        "ci:Portfolio:Portfolio CI and Artifact Integrity"
+      ]
+    },
+    {
+      "id": "PRT-D06",
+      "repo": "Portfolio",
+      "area": "AI chat",
+      "dimension": "development",
+      "title": "Profile-grounded AI chat via JARVIS with usage budget and offline fallback",
+      "weight": 4,
+      "state": "tested",
+      "evidence": [
+        "pr:Portfolio#33",
+        "test:Portfolio:src/test/chat-api.test.ts",
+        "test:Portfolio:src/test/ai-intro.test.tsx",
+        "file:Portfolio:src/lib/ai-usage.ts",
+        "ci:Portfolio:Portfolio CI and Artifact Integrity"
+      ]
+    },
+    {
+      "id": "PRT-D07",
+      "repo": "Portfolio",
+      "area": "Operations features",
+      "dimension": "development",
+      "title": "Backup, restore and storage recovery",
+      "weight": 2,
+      "state": "tested",
+      "evidence": [
+        "pr:Portfolio#47",
+        "test:Portfolio:src/test/admin-backup.test.ts",
+        "test:Portfolio:src/test/storage-recovery.test.ts",
+        "ci:Portfolio:Portfolio CI and Artifact Integrity"
+      ]
+    },
+    {
+      "id": "PRT-D08",
+      "repo": "Portfolio",
+      "area": "Accessibility",
+      "dimension": "development",
+      "title": "Accessibility of public pages (automated checks; no manual review)",
+      "weight": 2,
+      "state": "partial",
+      "fraction": 0.6,
+      "evidence": [
+        "test:Portfolio:src/test/a11y-pages.test.tsx",
+        "test:Portfolio:scripts/browser-audit.mjs"
+      ],
+      "note": "INP above target per README; manual accessibility review not done."
+    },
+    {
+      "id": "PRT-T01",
+      "repo": "Portfolio",
+      "area": "Unit and integration",
+      "dimension": "testing",
+      "title": "Vitest suite (about 60 test files) and on-site change detection in CI",
+      "weight": 5,
+      "state": "tested",
+      "evidence": [
+        "test:Portfolio:src/test/secret-leak-guard.test.ts",
+        "test:Portfolio:scripts/on-site-change-detection.test.mjs",
+        "ci:Portfolio:Portfolio CI and Artifact Integrity"
+      ]
+    },
+    {
+      "id": "PRT-T02",
+      "repo": "Portfolio",
+      "area": "Browser",
+      "dimension": "testing",
+      "title": "Playwright E2E and browser audit in CI",
+      "weight": 3,
+      "state": "tested",
+      "evidence": [
+        "test:Portfolio:e2e/admin.spec.ts",
+        "test:Portfolio:e2e/admin-profiles.spec.ts",
+        "ci:Portfolio:Portfolio CI and Artifact Integrity"
+      ]
+    },
+    {
+      "id": "PRT-T03",
+      "repo": "Portfolio",
+      "area": "Security",
+      "dimension": "testing",
+      "title": "Security headers, request limits and secret-leak guard",
+      "weight": 3,
+      "state": "tested",
+      "evidence": [
+        "test:Portfolio:src/test/public-security-headers.test.ts",
+        "test:Portfolio:src/test/request-body-limit.test.ts",
+        "test:Portfolio:src/test/secret-leak-guard.test.ts",
+        "ci:Portfolio:Portfolio CI and Artifact Integrity"
+      ]
+    },
+    {
+      "id": "PRT-T04",
+      "repo": "Portfolio",
+      "area": "Acceptance",
+      "dimension": "testing",
+      "title": "Hosted R2 acceptance",
+      "weight": 3,
+      "state": "not-implemented",
+      "evidence": []
+    },
+    {
+      "id": "PRT-T05",
+      "repo": "Portfolio",
+      "area": "Acceptance",
+      "dimension": "testing",
+      "title": "Manual accessibility review and owner sign-off",
+      "weight": 2,
+      "state": "not-implemented",
+      "evidence": []
+    },
+    {
+      "id": "PRT-T06",
+      "repo": "Portfolio",
+      "area": "Performance",
+      "dimension": "testing",
+      "title": "Performance budgets (INP measured, still above target)",
+      "weight": 2,
+      "state": "partial",
+      "fraction": 0.5,
+      "evidence": [
+        "file:Portfolio:scripts/bundle-budget.mjs",
+        "file:Portfolio:scripts/performance-budget.json"
+      ]
+    },
+    {
+      "id": "PRT-O01",
+      "repo": "Portfolio",
+      "area": "CI",
+      "dimension": "devops",
+      "title": "CI and artifact integrity: typecheck, lint, tests, build, budget, E2E, browser audit",
+      "weight": 5,
+      "state": "tested",
+      "evidence": [
+        "file:Portfolio:.github/workflows/verify-portfolio.yml",
+        "file:Portfolio:.github/workflows/artifact-integrity.yml",
+        "ci:Portfolio:Portfolio CI and Artifact Integrity"
+      ]
+    },
+    {
+      "id": "PRT-O02",
+      "repo": "Portfolio",
+      "area": "Deployment",
+      "dimension": "devops",
+      "title": "Cloudflare dry-run and local production release scripts",
+      "weight": 3,
+      "state": "implemented-untested",
+      "evidence": [
+        "file:Portfolio:scripts/cf-dry-run.mjs",
+        "file:Portfolio:scripts/local-prod.mjs",
+        "file:Portfolio:scripts/release-local.mjs"
+      ]
+    },
+    {
+      "id": "PRT-O03",
+      "repo": "Portfolio",
+      "area": "Operations",
+      "dimension": "devops",
+      "title": "Health endpoint, environment check and verified restore",
+      "weight": 3,
+      "state": "tested",
+      "evidence": [
+        "pr:Portfolio#47",
+        "test:Portfolio:src/test/health-and-log.test.ts",
+        "test:Portfolio:src/test/env-check.test.ts",
+        "ci:Portfolio:Portfolio CI and Artifact Integrity"
+      ]
+    },
+    {
+      "id": "PRT-O04",
+      "repo": "Portfolio",
+      "area": "Operations",
+      "dimension": "devops",
+      "title": "Release integrity: SBOM, policy signature, customer verifier",
+      "weight": 3,
+      "state": "tested",
+      "evidence": [
+        "file:Portfolio:scripts/artifact-integrity.mjs",
+        "file:Portfolio:scripts/policy-signature.mjs",
+        "file:Portfolio:scripts/customer-release-verifier.mjs",
+        "ci:Portfolio:Portfolio CI and Artifact Integrity"
+      ]
+    },
+    {
+      "id": "PRT-O05",
+      "repo": "Portfolio",
+      "area": "Deployment",
+      "dimension": "devops",
+      "title": "Staging deployment and hosted R2 operation",
+      "weight": 4,
+      "state": "not-implemented",
+      "evidence": []
+    },
+    {
+      "id": "PRT-I01",
+      "repo": "Portfolio",
+      "area": "Ecosystem",
+      "dimension": "integration",
+      "title": "JARVIS gateway client (resolveAiProvider) with mock-server and contract tests",
+      "weight": 4,
+      "state": "tested",
+      "evidence": [
+        "file:Portfolio:src/lib/ai-provider.ts",
+        "test:Portfolio:src/test/jarvis-mock-server.test.ts",
+        "test:Portfolio:src/test/chat-gateway-contract.test.ts",
+        "pr:Portfolio#45",
+        "ci:Portfolio:Portfolio CI and Artifact Integrity"
+      ]
+    },
+    {
+      "id": "PRT-I02",
+      "repo": "Portfolio",
+      "area": "Ecosystem",
+      "dimension": "integration",
+      "title": "ASAA event producer with client credentials and service manifest",
+      "weight": 3,
+      "state": "tested",
+      "evidence": [
+        "file:Portfolio:src/lib/asaa-events.ts",
+        "test:Portfolio:src/test/asaa-events.test.ts",
+        "test:Portfolio:src/test/service-manifest.test.ts",
+        "ci:Portfolio:Portfolio CI and Artifact Integrity"
+      ]
+    },
+    {
+      "id": "PRT-I03",
+      "repo": "Portfolio",
+      "area": "Ecosystem",
+      "dimension": "integration",
+      "title": "Admin single sign-on against the shared realm (portfolio-admin)",
+      "weight": 2,
+      "state": "tested",
+      "evidence": [
+        "file:Portfolio:src/lib/admin-sso.ts",
+        "test:Portfolio:src/test/admin-sso.test.ts",
+        "ci:Portfolio:Portfolio CI and Artifact Integrity"
+      ]
+    },
+    {
+      "id": "PRT-I04",
+      "repo": "Portfolio",
+      "area": "Ecosystem",
+      "dimension": "integration",
+      "title": "Live cross-project run against a running JARVIS and ASAA",
+      "weight": 3,
+      "state": "not-implemented",
+      "evidence": []
+    },
+    {
+      "id": "PRT-R01",
+      "repo": "Portfolio",
+      "area": "Release",
+      "dimension": "release",
+      "title": "Owner acceptance and release decision (README: NOT ACCEPTED / NO-GO)",
+      "weight": 5,
+      "state": "not-implemented",
+      "evidence": []
+    },
+    {
+      "id": "PRT-R02",
+      "repo": "Portfolio",
+      "area": "Release",
+      "dimension": "release",
+      "title": "Release gate scripts (disposition, release index, verifier)",
+      "weight": 3,
+      "state": "partial",
+      "fraction": 0.5,
+      "evidence": [
+        "file:Portfolio:scripts/release-disposition.mjs",
+        "file:Portfolio:scripts/release-index.mjs",
+        "file:Portfolio:docs/RELEASE_READINESS.md"
+      ]
+    },
+    {
+      "id": "PRT-R03",
+      "repo": "Portfolio",
+      "area": "Release",
+      "dimension": "release",
+      "title": "Upload-security and runtime acceptance on a hosted environment",
+      "weight": 2,
+      "state": "not-implemented",
+      "evidence": []
+    },
+    {
+      "id": "CFG-D01",
+      "repo": "Configuration",
+      "area": "Policy and environment",
+      "dimension": "development",
+      "title": "Data-locality, dependency approval, schema, drift and secret-reference checks",
+      "weight": 4,
+      "state": "tested",
+      "evidence": [
+        "file:Configuration:checks/check-all.mjs",
+        "test:Configuration:checks/test/dependency-approval.test.mjs",
+        "test:Configuration:checks/test/compose.test.mjs",
+        "ci:Configuration:ASAA Organization Policy CI"
+      ]
+    },
+    {
+      "id": "CFG-D02",
+      "repo": "Configuration",
+      "area": "Policy and environment",
+      "dimension": "development",
+      "title": "Read-only Configuration service API (loopback)",
+      "weight": 2,
+      "state": "tested",
+      "evidence": [
+        "pr:Configuration#23",
+        "file:Configuration:api/config-service.openapi.json",
+        "test:Configuration:checks/test/service.test.mjs",
+        "ci:Configuration:ASAA Organization Policy CI"
+      ]
+    },
+    {
+      "id": "CFG-D03",
+      "repo": "Configuration",
+      "area": "Identity",
+      "dimension": "development",
+      "title": "Local Keycloak realm, loopback Compose and user-management scripts",
+      "weight": 4,
+      "state": "implemented-untested",
+      "evidence": [
+        "file:Configuration:identity/realm/asaa-realm.json",
+        "file:Configuration:identity/docker-compose.yml",
+        "test:Configuration:checks/test/compose.test.mjs"
+      ],
+      "note": "Realm import and TOTP flow not run against a live Keycloak in this snapshot."
+    },
+    {
+      "id": "CFG-D04",
+      "repo": "Configuration",
+      "area": "Platform backend",
+      "dimension": "development",
+      "title": "Core domain libraries: policy, catalog, packages, rollout, audit, override",
+      "weight": 4,
+      "state": "tested",
+      "evidence": [
+        "pr:Configuration#21",
+        "test:Configuration:platform/test/core/policy.test.mjs",
+        "test:Configuration:platform/test/core/catalog-packages.test.mjs",
+        "local:Configuration:node --test platform/test/server platform/test/core: 121 pass, 0 fail at b161b9d (2026-11-30)"
+      ]
+    },
+    {
+      "id": "CFG-D05",
+      "repo": "Configuration",
+      "area": "Platform backend",
+      "dimension": "development",
+      "title": "Central backend: device enrollment, signed device auth, policy distribution, packages, monitoring, audit",
+      "weight": 5,
+      "state": "tested",
+      "evidence": [
+        "pr:Configuration#26",
+        "test:Configuration:platform/test/server/devices.test.mjs",
+        "test:Configuration:platform/test/server/policy.test.mjs",
+        "test:Configuration:platform/test/server/packages.test.mjs",
+        "local:Configuration:node --test platform/test/server platform/test/core: 121 pass, 0 fail at b161b9d (2026-11-30)"
+      ]
+    },
+    {
+      "id": "CFG-D06",
+      "repo": "Configuration",
+      "area": "Platform backend",
+      "dimension": "development",
+      "title": "Employee TOTP MFA, lifecycle, session expiry and package revocation",
+      "weight": 3,
+      "state": "tested",
+      "evidence": [
+        "pr:Configuration#27",
+        "test:Configuration:platform/test/server/gaps.test.mjs",
+        "test:Configuration:platform/test/server/auth-employees.test.mjs",
+        "local:Configuration:node --test platform/test/server platform/test/core: 121 pass, 0 fail at b161b9d (2026-11-30)"
+      ]
+    },
+    {
+      "id": "CFG-D07",
+      "repo": "Configuration",
+      "area": "Platform web",
+      "dimension": "development",
+      "title": "Administrator dashboard and company portal (MFA, lifecycle, revoke UI)",
+      "weight": 4,
+      "state": "tested",
+      "evidence": [
+        "pr:Configuration#24",
+        "pr:Configuration#28",
+        "pr:Configuration#30",
+        "test:Configuration:platform/test/web/portal-logic.test.mjs",
+        "test:Configuration:platform/test/web/real-backend.test.mjs",
+        "local:Configuration:node --test platform/test/web: 79 pass, 7 skipped, 0 fail at b161b9d (2026-11-30)"
+      ]
+    },
+    {
+      "id": "CFG-D08",
+      "repo": "Configuration",
+      "area": "Windows agent",
+      "dimension": "development",
+      "title": "Windows endpoint agent: enrollment, policy enforcement, app inventory, package install, tamper detection, self-update",
+      "weight": 5,
+      "state": "implemented-untested",
+      "evidence": [
+        "pr:Configuration#22",
+        "file:Configuration:agent/windows/src/CfgAgent/Engine.cs",
+        "file:Configuration:agent/windows/src/CfgAgent/Enrollment.cs",
+        "test:Configuration:platform/test/e2e/workflow.test.mjs"
+      ],
+      "note": "No .NET build or unit-test step in CI; E2E dry-run exists but was not run in this snapshot."
+    },
+    {
+      "id": "CFG-D09",
+      "repo": "Configuration",
+      "area": "Platform backend",
+      "dimension": "development",
+      "title": "Google Authenticator TOTP and enterprise identity flow end to end with Keycloak",
+      "weight": 3,
+      "state": "partial",
+      "fraction": 0.6,
+      "evidence": [
+        "file:Configuration:platform/server/services/mfa.mjs",
+        "file:Configuration:platform/server/keycloak.mjs"
+      ],
+      "note": "Server verifies Keycloak JWTs; live realm flow unverified."
+    },
+    {
+      "id": "CFG-T01",
+      "repo": "Configuration",
+      "area": "Policy checks",
+      "dimension": "testing",
+      "title": "Policy unit tests and check-all in CI",
+      "weight": 4,
+      "state": "tested",
+      "evidence": [
+        "test:Configuration:checks/test/architecture-contract.test.mjs",
+        "test:Configuration:checks/test/service.test.mjs",
+        "ci:Configuration:ASAA Organization Policy CI"
+      ]
+    },
+    {
+      "id": "CFG-T02",
+      "repo": "Configuration",
+      "area": "Platform tests",
+      "dimension": "testing",
+      "title": "Platform server, core and web test suites (121 + 79 passing locally)",
+      "weight": 5,
+      "state": "tested",
+      "evidence": [
+        "test:Configuration:platform/test/server/contract.test.mjs",
+        "test:Configuration:platform/test/web/smoke.test.mjs",
+        "local:Configuration:node --test platform/test/server platform/test/core: 121 pass, 0 fail at b161b9d (2026-11-30)",
+        "local:Configuration:node --test platform/test/web: 79 pass, 7 skipped, 0 fail at b161b9d (2026-11-30)"
+      ],
+      "note": "Local run by the progress snapshot; not wired into CI."
+    },
+    {
+      "id": "CFG-T03",
+      "repo": "Configuration",
+      "area": "Platform tests",
+      "dimension": "testing",
+      "title": "Agent-to-backend employee workflow E2E",
+      "weight": 3,
+      "state": "implemented-untested",
+      "evidence": [
+        "pr:Configuration#29",
+        "test:Configuration:platform/test/e2e/workflow.test.mjs"
+      ]
+    },
+    {
+      "id": "CFG-T04",
+      "repo": "Configuration",
+      "area": "Agent tests",
+      "dimension": "testing",
+      "title": ".NET agent unit tests and real-device enrollment test on Windows",
+      "weight": 4,
+      "state": "not-implemented",
+      "evidence": []
+    },
+    {
+      "id": "CFG-O01",
+      "repo": "Configuration",
+      "area": "CI",
+      "dimension": "devops",
+      "title": "Organization Policy CI (policy tests and check-all)",
+      "weight": 4,
+      "state": "tested",
+      "evidence": [
+        "file:Configuration:.github/workflows/organization-policy-ci.yml",
+        "ci:Configuration:ASAA Organization Policy CI"
+      ]
+    },
+    {
+      "id": "CFG-O02",
+      "repo": "Configuration",
+      "area": "CI",
+      "dimension": "devops",
+      "title": "CI for platform tests, web tests and the .NET agent build",
+      "weight": 4,
+      "state": "not-implemented",
+      "evidence": []
+    },
+    {
+      "id": "CFG-O03",
+      "repo": "Configuration",
+      "area": "Packaging",
+      "dimension": "devops",
+      "title": "Agent build, install, uninstall and dev-certificate scripts",
+      "weight": 3,
+      "state": "implemented-untested",
+      "evidence": [
+        "file:Configuration:agent/windows/build.ps1",
+        "file:Configuration:agent/windows/install.ps1"
+      ]
+    },
+    {
+      "id": "CFG-O04",
+      "repo": "Configuration",
+      "area": "Operations",
+      "dimension": "devops",
+      "title": "Platform database migrate, backup and restore commands",
+      "weight": 2,
+      "state": "tested",
+      "evidence": [
+        "file:Configuration:platform/server/cli-db.mjs",
+        "test:Configuration:platform/test/server/db-audit.test.mjs",
+        "local:Configuration:node --test platform/test/server platform/test/core: 121 pass, 0 fail at b161b9d (2026-11-30)"
+      ]
+    },
+    {
+      "id": "CFG-O05",
+      "repo": "Configuration",
+      "area": "Operations",
+      "dimension": "devops",
+      "title": "Production signing-key management and agent code signing",
+      "weight": 3,
+      "state": "not-implemented",
+      "evidence": []
+    },
+    {
+      "id": "CFG-I01",
+      "repo": "Configuration",
+      "area": "Ecosystem",
+      "dimension": "integration",
+      "title": "Shared Keycloak realm clients for ASAA, JARVIS, Templates and Portfolio (portal, API, events, identity sync)",
+      "weight": 4,
+      "state": "implemented-untested",
+      "evidence": [
+        "file:Configuration:identity/realm/asaa-realm.json"
+      ],
+      "note": "Clients are defined in the realm file; activation in each consumer is tested against fakes in the consumer repositories."
+    },
+    {
+      "id": "CFG-I02",
+      "repo": "Configuration",
+      "area": "Ecosystem",
+      "dimension": "integration",
+      "title": "Per-project environment expectations checked in CI (OIDC issuer equality)",
+      "weight": 3,
+      "state": "implemented-untested",
+      "evidence": [
+        "file:Configuration:environments/base.json",
+        "file:Configuration:checks/check-drift.mjs",
+        "ci:Configuration:ASAA Organization Policy CI"
+      ]
+    },
+    {
+      "id": "CFG-I03",
+      "repo": "Configuration",
+      "area": "Ecosystem",
+      "dimension": "integration",
+      "title": "Read-only ASAA employee/department client and sync",
+      "weight": 3,
+      "state": "partial",
+      "fraction": 0.3,
+      "evidence": [
+        "file:Configuration:platform/server/asaa-client.mjs",
+        "file:Configuration:platform/server/services/asaa-sync.mjs"
+      ],
+      "note": "Consumer exists; ASAA does not expose the paths it calls on new."
+    },
+    {
+      "id": "CFG-I04",
+      "repo": "Configuration",
+      "area": "Ecosystem",
+      "dimension": "integration",
+      "title": "Agent signed requests to the backend (device auth contract with fixtures)",
+      "weight": 2,
+      "state": "partial",
+      "fraction": 0.5,
+      "evidence": [
+        "file:Configuration:platform/contracts/openapi.v1.json",
+        "test:Configuration:platform/test/server/contract.test.mjs",
+        "local:Configuration:node --test platform/test/server platform/test/core: 121 pass, 0 fail at b161b9d (2026-11-30)"
+      ]
+    },
+    {
+      "id": "CFG-R01",
+      "repo": "Configuration",
+      "area": "Release",
+      "dimension": "release",
+      "title": "Owner acceptance of the endpoint-management product",
+      "weight": 5,
+      "state": "not-implemented",
+      "evidence": []
+    },
+    {
+      "id": "CFG-R02",
+      "repo": "Configuration",
+      "area": "Release",
+      "dimension": "release",
+      "title": "Production identity acceptance and policy-owner review",
+      "weight": 3,
+      "state": "not-implemented",
+      "evidence": []
+    },
+    {
+      "id": "CFG-R03",
+      "repo": "Configuration",
+      "area": "Release",
+      "dimension": "release",
+      "title": "Architecture and API contract documented",
+      "weight": 2,
+      "state": "partial",
+      "fraction": 0.3,
+      "evidence": [
+        "file:Configuration:docs/ARCHITECTURE-endpoint.md",
+        "file:Configuration:platform/contracts/architecture.v1.json"
+      ]
+    },
+    {
+      "id": "ORG-D01",
+      "repo": "organization",
+      "area": "Governance registry",
+      "dimension": "development",
+      "title": "Governance registry, model, contracts, risks and validation",
+      "weight": 5,
+      "state": "tested",
+      "evidence": [
+        "file:organization:governance/registry/projects.json",
+        "test:organization:scripts/registry.test.mjs",
+        "test:organization:scripts/validate-governance.test.mjs",
+        "ci:organization:Organization governance CI"
+      ]
+    },
+    {
+      "id": "ORG-D02",
+      "repo": "organization",
+      "area": "Governance registry",
+      "dimension": "development",
+      "title": "Change control and delivery checkpoints",
+      "weight": 3,
+      "state": "tested",
+      "evidence": [
+        "file:organization:scripts/lib/changecontrol.mjs",
+        "file:organization:scripts/lib/checkpoints.mjs",
+        "test:organization:scripts/validate-governance.test.mjs",
+        "ci:organization:Organization governance CI"
+      ]
+    },
+    {
+      "id": "ORG-D03",
+      "repo": "organization",
+      "area": "Dashboard",
+      "dimension": "development",
+      "title": "Local governance dashboard",
+      "weight": 2,
+      "state": "tested",
+      "evidence": [
+        "test:organization:scripts/dashboard.test.mjs",
+        "file:organization:scripts/dashboard.mjs",
+        "ci:organization:Organization governance CI"
+      ]
+    },
+    {
+      "id": "ORG-D04",
+      "repo": "organization",
+      "area": "Documentation",
+      "dimension": "development",
+      "title": "Six project profiles, architecture, integration register and onboarding verified against each repo",
+      "weight": 4,
+      "state": "partial",
+      "fraction": 0.65,
+      "evidence": [
+        "pr:organization#20",
+        "pr:organization#21",
+        "pr:organization#22",
+        "file:organization:projects/README.md",
+        "file:organization:projects/ASAA/ARCHITECTURE.md"
+      ],
+      "note": "Profile paths, npm scripts and counts re-checked against each origin/new 2026-12-01; stale Express/FastAPI wording replaced in docs/portfolio and docs/team-member-guide. Owner acceptance and later repository changes remain."
+    },
+    {
+      "id": "ORG-D05",
+      "repo": "organization",
+      "area": "Documentation",
+      "dimension": "development",
+      "title": "Requirement-based progress model and generated status",
+      "weight": 3,
+      "state": "implemented-untested",
+      "evidence": [
+        "file:organization:scripts/docs/progress.mjs",
+        "test:organization:test/docs/progress.test.mjs"
+      ],
+      "note": "Local run 2026-12-01: test/docs 56 pass. generate-status --check exit 1 with valid JSON is handled (test added). Not on new yet."
+    },
+    {
+      "id": "ORG-D06",
+      "repo": "organization",
+      "area": "Documentation",
+      "dimension": "development",
+      "title": "Documentation validation, status generation, setup check, changelog and backup tooling",
+      "weight": 3,
+      "state": "implemented-untested",
+      "evidence": [
+        "file:organization:scripts/docs/validate.mjs",
+        "test:organization:test/docs/links.test.mjs"
+      ],
+      "note": "Local run 2026-12-01: links, format, references, consistency, onboarding, setup, changelog, backup all exit 0. Broken internal links now fail the run (error severity). Windows 8.3 path and rm -rf deny-list defects fixed. Not on new yet."
+    },
+    {
+      "id": "ORG-T01",
+      "repo": "organization",
+      "area": "Governance tests",
+      "dimension": "testing",
+      "title": "Governance, registry and dashboard tests",
+      "weight": 4,
+      "state": "tested",
+      "evidence": [
+        "test:organization:scripts/registry.test.mjs",
+        "test:organization:scripts/dashboard.test.mjs",
+        "ci:organization:Organization governance CI"
+      ]
+    },
+    {
+      "id": "ORG-T02",
+      "repo": "organization",
+      "area": "Docs tests",
+      "dimension": "testing",
+      "title": "Docs tooling tests (links, format, references, setup, backup, progress)",
+      "weight": 3,
+      "state": "implemented-untested",
+      "evidence": [
+        "test:organization:test/docs/references.test.mjs",
+        "test:organization:test/docs/setup.test.mjs",
+        "test:organization:test/docs/links.test.mjs"
+      ],
+      "note": "Local run 2026-12-01: 56 pass, 0 fail. PR #22 docs CI was red (Linux rm -rf, Windows 8.3 temp path, markdownlint); fixed in the follow-up PR; the green run on new is still needed."
+    },
+    {
+      "id": "ORG-O01",
+      "repo": "organization",
+      "area": "CI",
+      "dimension": "devops",
+      "title": "Organization governance CI",
+      "weight": 5,
+      "state": "tested",
+      "evidence": [
+        "file:organization:.github/workflows/governance-ci.yml",
+        "ci:organization:Organization governance CI"
+      ]
+    },
+    {
+      "id": "ORG-O02",
+      "repo": "organization",
+      "area": "CI",
+      "dimension": "devops",
+      "title": "Docs CI workflow (validate, status check, setup check)",
+      "weight": 3,
+      "state": "implemented-untested",
+      "evidence": [
+        "file:organization:.github/workflows/docs.yml"
+      ],
+      "note": "docs.yml runs on pull requests into new, dev and main. It was red on PR #22 for the three defects above; the run on the follow-up PR must be green before this is tested."
+    },
+    {
+      "id": "ORG-O03",
+      "repo": "organization",
+      "area": "CI",
+      "dimension": "devops",
+      "title": "Change-control workflow",
+      "weight": 2,
+      "state": "tested",
+      "evidence": [
+        "file:organization:.github/workflows/change-control.yml",
+        "ci:organization:Organization governance CI"
+      ]
+    },
+    {
+      "id": "ORG-O04",
+      "repo": "organization",
+      "area": "Branch protection",
+      "dimension": "devops",
+      "title": "Enforced branch protection on new, dev and main (recorded as a permission limitation)",
+      "weight": 4,
+      "state": "partial",
+      "evidence": [
+        "file:organization:governance/BRANCH_PROTECTION_STATUS.md"
+      ],
+      "fraction": 0.4,
+      "note": "All 18 branches were unprotected; minimal no-force-push, no-deletion rule applied 2026-12-01. Required reviews, status checks and promotion restrictions are an owner decision."
+    },
+    {
+      "id": "ORG-O05",
+      "repo": "organization",
+      "area": "Operations",
+      "dimension": "devops",
+      "title": "Documentation backup tooling",
+      "weight": 1,
+      "state": "implemented-untested",
+      "evidence": [
+        "file:organization:scripts/docs/backup.mjs",
+        "test:organization:test/docs/backup.test.mjs"
+      ],
+      "note": "create, restore to a temp dir and verify run 2026-12-01: 81 files archived, 81 verified."
+    },
+    {
+      "id": "ORG-I01",
+      "repo": "organization",
+      "area": "Registry coverage",
+      "dimension": "integration",
+      "title": "Registry covers all six repositories and the ecosystem contracts",
+      "weight": 3,
+      "state": "tested",
+      "evidence": [
+        "file:organization:governance/registry/contracts.json",
+        "test:organization:scripts/registry.test.mjs",
+        "ci:organization:Organization governance CI"
+      ]
+    },
+    {
+      "id": "ORG-I02",
+      "repo": "organization",
+      "area": "Registry coverage",
+      "dimension": "integration",
+      "title": "Governance report reads sibling clones for progress and checkpoints",
+      "weight": 3,
+      "state": "implemented-untested",
+      "evidence": [
+        "file:organization:scripts/lib/progress.mjs",
+        "file:organization:scripts/lib/inventory.mjs",
+        "test:organization:test/docs/progress.test.mjs"
+      ],
+      "note": "Report and progress run against all six clones 2026-12-01 (exit 1: one secret-scan error from a local JARVIS working-tree file that is not on origin/new)."
+    },
+    {
+      "id": "ORG-I03",
+      "repo": "organization",
+      "area": "Registry coverage",
+      "dimension": "integration",
+      "title": "CI results ingested into the progress snapshot",
+      "weight": 2,
+      "state": "implemented-untested",
+      "evidence": [
+        "file:organization:scripts/docs/progress.mjs",
+        "test:organization:test/docs/progress.test.mjs"
+      ],
+      "note": "refresh-ci now records run id, full head SHA and the head of new; --verify audits 178 records (ids, dimensions, evidence paths, run commits, promoted states). A same-day ordering bug that kept stale runs was fixed."
+    },
+    {
+      "id": "ORG-D07",
+      "repo": "organization",
+      "area": "Governance registry",
+      "dimension": "development",
+      "title": "Named owners assigned for every risk, dependency and decision (register lists owners as \"To assign\")",
+      "weight": 3,
+      "state": "partial",
+      "evidence": [
+        "file:organization:reports/RISK_AND_DEPENDENCY_REGISTER.md"
+      ],
+      "fraction": 0.4,
+      "note": "Owner assignment status listed; ORG-R02 resolved from the existing record; all other owners are unresolved owner decisions."
+    },
+    {
+      "id": "ORG-D08",
+      "repo": "organization",
+      "area": "Documentation",
+      "dimension": "development",
+      "title": "Open questions and validation items resolved",
+      "weight": 2,
+      "state": "partial",
+      "fraction": 0.5,
+      "evidence": [
+        "file:organization:reports/OPEN_QUESTIONS_AND_VALIDATION.md"
+      ],
+      "note": "Each entry resolved with evidence or recorded as an owner decision or external validation."
+    },
+    {
+      "id": "ORG-T03",
+      "repo": "organization",
+      "area": "Integration tests",
+      "dimension": "testing",
+      "title": "Cross-repository integration test run (ASAA, JARVIS, Templates, Portfolio, Configuration together)",
+      "weight": 3,
+      "state": "not-implemented",
+      "evidence": []
+    },
+    {
+      "id": "ORG-O06",
+      "repo": "organization",
+      "area": "CI",
+      "dimension": "devops",
+      "title": "Scheduled refresh of the progress snapshot and generated status in CI",
+      "weight": 2,
+      "state": "implemented-untested",
+      "evidence": [
+        "file:organization:.github/workflows/docs-refresh.yml"
+      ],
+      "note": "Weekly cron plus manual dispatch, GITHUB_TOKEN only, opens a PR into new; not yet run on GitHub and needs the Actions PR-creation setting."
+    },
+    {
+      "id": "ORG-R01",
+      "repo": "organization",
+      "area": "Release",
+      "dimension": "release",
+      "title": "Owner acceptance of the governance model, registers and documentation set",
+      "weight": 4,
+      "state": "not-implemented",
+      "evidence": []
+    },
+    {
+      "id": "ORG-R02",
+      "repo": "organization",
+      "area": "Release",
+      "dimension": "release",
+      "title": "Promotion new to dev to main executed under owner authorization",
+      "weight": 4,
+      "state": "integrated-accepted",
+      "evidence": [
+        "pr:organization#12",
+        "pr:organization#15",
+        "pr:organization#16",
+        "test:organization:scripts/validate-governance.test.mjs",
+        "ci:organization:Organization governance CI",
+        "acceptance:organization:owner-authorized promotion PRs 12, 15 and 16 merged"
+      ]
+    },
+    {
+      "id": "ORG-R03",
+      "repo": "organization",
+      "area": "Release",
+      "dimension": "release",
+      "title": "Organization status reporting and decision register current",
+      "weight": 3,
+      "state": "partial",
+      "fraction": 0.4,
+      "evidence": [
+        "file:organization:reports/DECISION_REGISTER.md",
+        "file:organization:reports/ORGANIZATION_STATUS_2026-11-27.md"
+      ]
+    }
+  ],
+  "ciHeads": {
+    "Configuration": {
+      "sha": "b161b9daac8747e02b68068975beaa66737f1c7b",
+      "checkedAt": "2026-11-30T19:26:30.425Z"
+    },
+    "organization": {
+      "sha": "41cefc426c05693de8166514b1b0525c6d345fed",
+      "checkedAt": "2026-11-30T19:26:32.944Z"
+    },
+    "ASAA": {
+      "sha": "5b934f1b888a3aa3a0d62b36589c961f5c7be7e5",
+      "checkedAt": "2026-11-30T19:26:35.837Z"
+    },
+    "JARVIS": {
+      "sha": "9e28ac9d7200c45a00369814189379744ac01930",
+      "checkedAt": "2026-11-30T19:26:39.866Z"
+    },
+    "Templates": {
+      "sha": "a770600c5006ba9d7c1183d71c42f55ea76a4da6",
+      "checkedAt": "2026-11-30T19:26:43.222Z"
+    },
+    "Portfolio": {
+      "sha": "c43783b6d9229f16e67e4a20bd6a32c35f3402e5",
+      "checkedAt": "2026-11-30T19:26:46.484Z"
+    }
+  }
+}
