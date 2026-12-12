@@ -17,11 +17,16 @@ export function missingSections(body, cc) {
 // pr: { number, title, baseRefName, headRefName, body, labels: [{name}], headRepository? }. Returns findings.
 // enforce=true (pull request CI) makes a promotion without the owner-authorization marker an error, so the required
 // check blocks the merge until the owner adds the marker. Reports over open pull requests keep it a warning.
+// The label names that count as owner authorization (markers written as label:<name>).
+export function authorizationLabels(cc) {
+  return cc.promotionAuthorization.acceptedMarkers.filter((m) => m.startsWith('label:')).map((m) => m.slice(6));
+}
+
 export function evaluatePullRequest(pr, cc, { project = null, enforce = false, repository = null } = {}) {
   const out = [];
   const subject = `${project ?? ''}#${pr.number}`;
   const labels = new Set((pr.labels ?? []).map((l) => (typeof l === 'string' ? l : l.name)));
-  const authorized = cc.promotionAuthorization.acceptedMarkers.some((m) => m.startsWith('label:') && labels.has(m.slice(6)));
+  const authorized = authorizationLabels(cc).some((l) => labels.has(l));
   const base = pr.baseRefName;
   const head = pr.headRefName;
 
@@ -30,7 +35,9 @@ export function evaluatePullRequest(pr, cc, { project = null, enforce = false, r
     if (!allowed) {
       out.push(finding({ code: 'PR-PROTECTED-BASE', category: 'change-control', severity: 'error', project, subject, message: `PR #${pr.number} targets protected ${base} from ${head}; only ${cc.allowedPromotions.map((p) => `${p.from}->${p.to}`).join(', ')} promotions may target protected branches`, remediation: `retarget the pull request to ${cc.routinePullRequestBase}` }));
     } else if (!authorized) {
-      out.push(finding({ code: 'PR-PROMOTION-UNAUTHORIZED', category: 'change-control', severity: enforce ? 'error' : 'warning', project, subject, message: `promotion PR #${pr.number} (${head}->${base}) has no owner-authorization marker`, remediation: 'do not merge until the owner authorizes the promotion' }));
+      const required = authorizationLabels(cc);
+      const named = required.map((l) => `"${l}"`).join(' or ');
+      out.push(finding({ code: 'PR-PROMOTION-UNAUTHORIZED', category: 'change-control', severity: enforce ? 'error' : 'warning', project, subject, message: `promotion PR #${pr.number} (${head}->${base}) is not owner-authorized: it does not carry the label ${named}`, remediation: `do not merge until the repository owner reviews the promotion and adds the label ${named}; adding the label starts a new check run (re-running an old run reuses its original labels)`, data: { requiredLabels: required, presentLabels: [...labels].sort() } }));
     }
     // A promotion must come from the same repository's branch, never from a fork that happens to use the same name.
     if (allowed && repository && pr.headRepository && pr.headRepository !== repository) {
