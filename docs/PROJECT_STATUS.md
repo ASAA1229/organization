@@ -1,8 +1,8 @@
 # organization — ASAA Organization Knowledge and Governance — Project Status
 
-**Review date:** 2026-12-14  
-**Reporting window:** 2026-12-13 00:00–23:59 Asia/Kolkata  
-**Working branch:** new  
+**Review date:** 2026-12-14
+**Reporting window:** 2026-12-13 00:00–23:59 Asia/Kolkata
+**Working branch:** new
 **Evidence head before this documentation update:** 3e4b8eb6d356ce5d5554607e3dd45ad1e1f68a05
 
 ## Purpose and boundary
@@ -56,9 +56,7 @@ These JSON registries are not modified by this documentation-only update. Their 
 ## Current-state snapshot
 
 - Repository: public, unarchived; default branch main.
-- Standard branches present: fix, test, new, dev, main.
-- Branch heads at code-evidence snapshot before this documentation-only update: main 708200? (see branch inventory in daily report); dev 695e24?; new 3e4b8eb6d356ce5d5554607e3dd45ad1e1f68a05; fix/test and exact main/dev heads are recorded in the branch inventory. 
-- Open issues: 0. Open PR: #38, head 6f25c81163cdd1206ae8f13b85a3a29c7e21e344, base new. GitHub releases: none.
+- Standard branches present: fix, test, new, dev, main.- Open issues: 0. Open PR: #38, head 6f25c81163cdd1206ae8f13b85a3a29c7e21e344, base new. GitHub releases: none.
 - Governance/docs validation passes on the inspected new head; current PR #38 governance CI passes.
 - No software deployment is applicable to this governance/documentation repository. Jenkins execution: NOT VERIFIED.
 
