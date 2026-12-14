@@ -1,24 +1,21 @@
 # Pending Work Register — organization — ASAA Organization Knowledge and Governance
 
-**Review date:** 2026-12-13  
-**Branch:** `new`
+**Review date:** 2026-12-14  
+**Reporting window:** 2026-12-13 Asia/Kolkata  
+**Evidence head:** new / 3e4b8eb6d356ce5d5554607e3dd45ad1e1f68a05
 
-Items remain **to be verified** until reviewed against repository evidence.
+| ID | Priority | Area | Pending work | State | Evidence / acceptance required |
+|---|---|---|---|---|---|
+| ORG-PW-01 | Critical | Project registry | Add cloud to the authoritative seven-project registry through an authorized JSON change. | BLOCKED | projects.json currently lists ASAA, JARVIS, Templates, Portfolio, organization and Configuration only. JSON was not modified in this documentation-only pass. |
+| ORG-PW-02 | Critical | Progress registry | Reconcile requirements-progress.json with current evidence and all seven repositories. | BLOCKED | asOf is 2026-11-30 and repository list contains six projects; baseline estimates are historical. |
+| ORG-PW-03 | High | Knowledge catalogue | Complete project-specific overview, scope, features, epics and architecture references. | PARTIALLY COMPLETE | Current Markdown inventory is limited; seven-project catalogue is incomplete. |
+| ORG-PW-04 | High | Onboarding | Create contributor/fresher onboarding, access and contribution path. | NOT STARTED | No complete onboarding path found. |
+| ORG-PW-05 | Critical | Ownership / risks | Assign accountable owners and complete probability, impact, trigger, due date and residual-risk fields. | BLOCKED | risks.json contains null owner/scoring/date fields; evidence records are not owner-reviewed. |
+| ORG-PW-06 | Critical | Change control | Require owner-authorized-promotion and complete PR body sections before promotion. | BLOCKED | PR #35 run 49024012117 failed for missing label and body fields, then PR was merged. |
+| ORG-PW-07 | High | Branch governance | Verify detailed protection rules and required reviews/status checks for all standard branches. | NOT VERIFIED | Branch protected flags are not proof of detailed rules. |
+| ORG-PW-08 | Medium | Cross-project dependencies | Reconcile Configuration-to-ASAA sync and CI artifact contract status. | PARTIALLY COMPLETE | dependencies.json still marks these dependencies planned. |
+| ORG-PW-09 | Medium | Open PR | Review PR #38 and obtain owner acceptance before any merge. | IMPLEMENTED BUT NOT VERIFIED | Governance CI 49158892474 passed; PR remains open. |
 
-| ID | Area | Pending work | Status |
-|---|---|---|---|
-| PW-01 | Requirements | Reconcile approved scope, requirements and acceptance criteria with current repository contents. | To be verified |
-| PW-02 | Delivery | Reconcile the repository against the current seven-repository organization scope. | To be verified |
-| PW-03 | Delivery | Map each epic and story to delivered, partial and missing outcomes. | To be verified |
-| PW-04 | Quality | Inventory relevant automated/manual validation; record passed, failed and skipped separately. | To be verified |
-| PW-05 | DevOps / Publishing | Review CI, artifact, publishing and deployment evidence where applicable. | To be verified |
-| PW-06 | Security / Operations | Review access, secrets, monitoring, ownership, backup and recovery evidence. | To be verified |
-| PW-07 | Release / Governance | Prepare applicable readiness gates, approval record and rollback or publication-recovery guidance. | To be verified |
+## Scope boundary
 
-## Detailed review focus
-
-Reconcile the repository against the current seven-repository organization scope; establish authoritative project pages for ASAA, JARVIS, Templates, Portfolio, Configuration and cloud; document the cloud/central-governance boundary; refresh onboarding and contribution guidance; reconcile approved policies and standards; define consistent status and epic reporting; verify links, ownership, freshness and documentation quality. This repository has no software implementation, test suite or deployment release gate; document its publishing and review process instead.
-
-## Evidence policy
-
-Link the exact file, issue, pull request, test run or CI run that proves each status. Do not mark skipped tests as passed. This scope does not authorize code, script, workflow, test, configuration or dependency changes.
+This repository is assessed as the documentation/governance repository. Do not treat software deployment as its release gate; its release process is document review, registry validation and owner-approved publication. Do not modify JSON registries, scripts or workflows within this monitoring update.
