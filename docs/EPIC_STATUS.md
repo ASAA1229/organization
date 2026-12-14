@@ -1,23 +1,23 @@
 # Epic Status — organization — ASAA Organization Knowledge and Governance
 
-**Review date:** 2026-12-13  
-**Branch:** `new`
+**Review date:** 2026-12-14  
+**Reporting window:** 2026-12-13 Asia/Kolkata  
+**Evidence head:** new / 3e4b8eb6d356ce5d5554607e3dd45ad1e1f68a05
 
-Epic states are planning/revalidation states, not claims of completed delivery.
+| Epic | State | Score | Evidence / next acceptance |
+|---|---|---:|---|
+| ORG-EPIC-01 — Organization overview and operating model | PARTIALLY COMPLETE | 0.50 | Governance registry/RACI exist; named owner and risk scoring fields incomplete. |
+| ORG-EPIC-02 — Project knowledge catalogue | PARTIALLY COMPLETE | 0.50 | Registry lists six projects; cloud is missing and project overviews are incomplete. |
+| ORG-EPIC-03 — Fresher and contributor onboarding | NOT STARTED | 0.00 | Complete onboarding path not found. |
+| ORG-EPIC-04 — Policies, standards and governance | PARTIALLY COMPLETE | 0.50 | Change-control registry exists; PR #35 failed owner authorization and body completeness checks. |
+| ORG-EPIC-05 — Organization-wide monitoring and reporting | IMPLEMENTED BUT NOT VERIFIED | 0.75 | Governance/docs/cross-project report jobs pass; underlying registry is stale and evidence is not owner-reviewed. |
 
-| Epic | Name | Status | Exit evidence |
-|---|---|---|---|
-| ORG-EPIC-01 | Organization overview and operating model | Planned / revalidation required | Approved scope, acceptance criteria, traceability and quality evidence |
-| ORG-EPIC-02 | Project knowledge catalogue | In progress / revalidation required | Approved scope, acceptance criteria, traceability and quality evidence |
-| ORG-EPIC-03 | Fresher and contributor onboarding | Planned / revalidation required | Approved scope, acceptance criteria, traceability and quality evidence |
-| ORG-EPIC-04 | Policies, standards and governance | Planned / revalidation required | Approved scope, acceptance criteria, traceability and quality evidence |
-| ORG-EPIC-05 | Organization-wide monitoring and reporting | Planned / revalidation required | Approved scope, acceptance criteria, traceability and quality evidence |
+**Overall:** 45.0% = (0.50 + 0.50 + 0 + 0.50 + 0.75) / 5.
 
-## Status rules
+## Reporting-window change-control exception
 
-- **Planned:** accepted scope exists; delivery is not verified.
-- **In progress:** work is known, but acceptance evidence is incomplete or unverified.
-- **Blocked:** a documented dependency prevents progress; record dependency and owner.
-- **Complete:** every approved acceptance criterion is verified and evidence is linked.
+PR #35 attempted new → dev without the required owner-authorized-promotion label and omitted required body sections. Run 49024012117 failed its change-control job; the PR was later merged. This is an observed governance exception. This monitor did not authorize or perform the promotion.
 
-No epic is marked complete by this documentation pass.
+## Current open change
+
+PR #38, dashboard mobile layout/non-blocking report builds, remains open. Governance CI 49158892474 passed. Merge/owner acceptance is NOT VERIFIED.
