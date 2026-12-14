@@ -1,20 +1,21 @@
 # Release Readiness — organization — ASAA Organization Knowledge and Governance
 
-**Review date:** 2026-12-13  
-**Branch:** `new`  
-**Overall assessment:** **Not assessed — evidence collection required.**
+**Review date:** 2026-12-14  
+**Evidence head:** new / 3e4b8eb6d356ce5d5554607e3dd45ad1e1f68a05  
+**Overall assessment:** **NO-GO for governance promotion/publication until registry scope and owner change-control are reconciled.** Software deployment is not applicable.
 
-| Gate | Required evidence | Status |
+| Gate | State | Evidence |
 |---|---|---|
-| Scope | Approved scope, exclusions and acceptance criteria | Not assessed |
-| Delivery | Epics mapped to delivered outcomes | Not assessed |
-| Quality | Required validation complete; failures and skips resolved or accepted | Not assessed |
-| CI / Publishing | Required jobs pass and artifacts/content are traceable | Not assessed |
-| Security / Governance | Access, privacy, policy and approval review complete | Not assessed |
-| Operations | Ownership, monitoring, support and recovery procedures documented | Not assessed |
-| Rollback / Recovery | Tested recovery or publication rollback procedure | Not assessed |
-| Approval | Designated reviewers approve the exact release/publishing candidate | Not assessed |
+| Organization/project scope | PARTIALLY COMPLETE | Registry currently covers six projects and omits cloud. |
+| Governance registry | PARTIALLY COMPLETE | Project, dependency, risk and change-control registries exist; requirements-progress is stale at 2026-11-30. |
+| Documentation quality | VERIFIED COMPLETE for current new-head scope | Run 49024012135 passed Markdown formatting, links, references, generated status and onboarding checks. |
+| Governance data validation | VERIFIED COMPLETE for current new-head scope | Governance run 49024008078 passed registry and governance tests. |
+| Cross-project health reporting | VERIFIED COMPLETE for current job scope | Cross-project report job in 49024012117 passed. |
+| Change control | BLOCKED | PR #35 run 49024012117 failed because owner-authorized-promotion and required PR body sections were absent; PR later merged. |
+| Current open PR #38 | IMPLEMENTED BUT NOT VERIFIED | Governance run 49158892474 passed; PR remains open and owner acceptance is not evidenced. |
+| Ownership and risk acceptance | BLOCKED | Risk owners, probability/impact, due dates and residual risk remain incomplete. |
+| Publication approval | NOT STARTED | No owner-approved governance release record. |
 
 ## Release decision
 
-This document does not approve a release. Mark ready only after applicable gates have evidence and designated approvers accept the candidate. Promotion follows `new → dev → main` through pull requests. For the organization knowledge repository, treat publication and document review as the release process; software deployment gates are not applicable.
+Do not treat governance CI success as approval to promote. Reconcile the seven-project registry and progress data, complete owner/risk fields, review PR #38 and enforce owner authorization before future promotion. No branch promotion, merge, deployment or registry JSON change was performed by this monitor.
