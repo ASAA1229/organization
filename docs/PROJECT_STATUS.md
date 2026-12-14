@@ -29,7 +29,8 @@ Calculation: (3 × 0.50 + 0 + 0.75) / 5 = 45.0%. The old 22% estimate is histori
 
 ## Previous-day activity — 13 December
 
-- PRs #31–#37 merged for governance baseline, registry and branch synchronization/promotion.
+- GitHub activity: 10 commits on new; 6 merged PRs (#32–#37).
+- PRs #32–#37 merged for governance baseline, registry and branch synchronization/promotion.
 - Merge commit on new: 3e4b8eb6d356ce5d5554607e3dd45ad1e1f68a05 (PR #36, dev to new synchronization).
 - PR #35 change-control run 49024012117 failed: new-to-dev promotion lacked owner-authorized-promotion and the PR body omitted required sections. The PR was subsequently merged; this is recorded as a governance-control exception, not as monitor-authorized promotion.
 - No issue was open. PR #38 was opened after the reporting window and remains open.
