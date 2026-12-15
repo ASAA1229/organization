@@ -19,3 +19,8 @@
 ## Release decision
 
 Do not treat governance CI success as approval to promote. Reconcile the seven-project registry and progress data, complete owner/risk fields, review PR #38 and enforce owner authorization before future promotion. No branch promotion, merge, deployment or registry JSON change was performed by this monitor.
+
+
+## Monitoring addendum — 2026-12-15
+
+**Decision remains NO-GO for governance promotion/publication.** PR #38 dashboard changes passed governance run 49158892474 but remain open and owner acceptance is NOT VERIFIED. The Markdown lint failure in run 49205901604 was MD009 trailing whitespace at `docs/PROJECT_STATUS.md:60`; later runs 49205916923 and 49206033841 passed. Current-day scheduled main refresh 49369804803 passed. Seven-project registry/progress data, owner/risk completeness and owner-authorized change-control remain open; no promotion or publication was performed.
