@@ -20,7 +20,6 @@
 
 This repository is assessed as the documentation/governance repository. Do not treat software deployment as its release gate; its release process is document review, registry validation and owner-approved publication. Do not modify JSON registries, scripts or workflows within this monitoring update.
 
-
 ## Monitoring addendum — 2026-12-15
 
 - **PR #38 review:** `fix-dashboard-mobile-ui` → `new`, commit `6f25c81163cdd1206ae8f13b85a3a29c7e21e344`; governance run 49158892474 passed. PR remains open; review/owner acceptance is NOT VERIFIED.
