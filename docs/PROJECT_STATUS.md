@@ -71,3 +71,10 @@ These JSON registries are not modified by this documentation-only update. Their 
 6. Review open PR #38 and verify branch protection settings through an authorized owner/admin readback.
 
 No governance registry JSON, scripts, workflows or implementation files were changed. Branch promotion remains owner-controlled. Paid Nexus integration remains paused and is not a blocker.
+
+
+## Monitoring addendum — 2026-12-15
+
+**Previous-day window:** 2026-12-14 00:00–23:59 Asia/Kolkata. PR #38 (`fix-dashboard-mobile-ui` → `new`) was opened at 01:50 IST with commit `6f25c81163cdd1206ae8f13b85a3a29c7e21e344` (4 files; responsive dashboard/mobile layout and non-blocking report builds). Governance run 49158892474 passed. New-branch governance run 49205901604 initially failed Markdown lint because `docs/PROJECT_STATUS.md:60` had one trailing space (MD009); later runs 49205916923 and 49206033841 passed. Cross-project health/risk reporting passed in the failed-run matrix; governance validation itself passed. No issue changes or merges were found.
+
+**Current-state snapshot (2026-12-15 08:17 IST):** PR #38 remains open. Scheduled main-branch refresh run 49369804803 passed at 00:43 IST today. Progress remains 45.0%; governance scope, registry, ownership, onboarding and change-control acceptance states are unchanged. Cloud remains absent from the six-entry project registry and requirements-progress data remains stale.
