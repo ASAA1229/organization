@@ -19,3 +19,10 @@
 ## Scope boundary
 
 This repository is assessed as the documentation/governance repository. Do not treat software deployment as its release gate; its release process is document review, registry validation and owner-approved publication. Do not modify JSON registries, scripts or workflows within this monitoring update.
+
+
+## Monitoring addendum — 2026-12-15
+
+- **PR #38 review:** `fix-dashboard-mobile-ui` → `new`, commit `6f25c81163cdd1206ae8f13b85a3a29c7e21e344`; governance run 49158892474 passed. PR remains open; review/owner acceptance is NOT VERIFIED.
+- **Markdown hygiene:** run 49205901604 failed MD009 for one trailing space at `docs/PROJECT_STATUS.md:60`; later new-branch runs 49205916923 and 49206033841 passed. Keep lint green on subsequent docs changes.
+- Existing critical governance work remains: add cloud to project registry; refresh seven-project progress data; complete onboarding; assign risk owners/scoring/dates; enforce owner-authorized promotion; verify detailed branch rules; reconcile cross-project dependencies.
