@@ -2,47 +2,371 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0a0f1d" />
     <title>ASAA1229 Organization Dashboard</title>
     <style>
-      :root { color-scheme: dark; --bg:#0b1020; --panel:#151b2d; --line:#29324a; --ok:#59d499; --warn:#f6c85f; --bad:#ff7b72; --text:#eef2ff; }
-      body { margin:0; font-family:Segoe UI,Arial,sans-serif; background:var(--bg); color:var(--text); }
-      main { max-width:1200px; margin:auto; padding:24px; }
-      h1 { margin:0 0 6px; } .muted { color:#aab3c8; } .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; }
-      .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px; }
-      .health-green { color:var(--ok); } .health-amber { color:var(--warn); } .health-red { color:var(--bad); }
-      table { width:100%; border-collapse:collapse; } th,td { text-align:left; border-bottom:1px solid var(--line); padding:8px; }
-      button { background:#27324e; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:8px 10px; cursor:pointer; }
+      :root {
+        color-scheme: dark;
+        --bg: #0a0f1d; --raised: #0f1628; --panel: #131b30; --panel-2: #18223b; --line: #253150; --line-2: #33426a;
+        --text: #eef2ff; --soft: #c4cce0; --muted: #8e99b5;
+        --accent: #7aa2ff; --accent-soft: rgba(122, 162, 255, .14);
+        --ok: #4fd18b; --ok-soft: rgba(79, 209, 139, .14); --warn: #f4c25b; --warn-soft: rgba(244, 194, 91, .14);
+        --bad: #ff7b72; --bad-soft: rgba(255, 123, 114, .14); --info: #7cc7ff; --info-soft: rgba(124, 199, 255, .13);
+        --radius: 12px; --radius-sm: 8px; --gutter: clamp(14px, 4vw, 32px);
+        --font: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+      }
+      *, *::before, *::after { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; scroll-padding-top: 120px; }
+      body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 var(--font); -webkit-font-smoothing: antialiased; }
+      h1, h2, h3, p { margin: 0; }
+      button, input, select { font: inherit; color: inherit; }
+      :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+      [hidden] { display: none !important; }
+      .muted { color: var(--muted); }
+      svg.i { width: 18px; height: 18px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+      /* App bar + section tabs */
+      .appbar { position: sticky; top: 0; z-index: 20; background: rgba(10, 15, 29, .88); backdrop-filter: saturate(140%) blur(10px); border-bottom: 1px solid var(--line); }
+      .appbar-row { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; gap: 12px; padding: 12px var(--gutter); padding-top: max(12px, env(safe-area-inset-top)); }
+      .logo { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0; background: linear-gradient(140deg, #7aa2ff, #5be0c2); color: #071229; font-weight: 800; font-size: 15px; }
+      .title { min-width: 0; flex: 1; }
+      .title h1 { font-size: 17px; font-weight: 700; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .title p { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .icon-btn { display: inline-grid; place-items: center; width: 40px; height: 40px; flex-shrink: 0; border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--panel); cursor: pointer; }
+      .icon-btn:hover { border-color: var(--line-2); }
+      .icon-btn.spinning svg { animation: spin 1s linear infinite; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      .tabs { max-width: 1200px; margin: 0 auto; display: flex; gap: 6px; padding: 0 var(--gutter) 10px; overflow-x: auto; scrollbar-width: none; }
+      .tabs::-webkit-scrollbar { display: none; }
+      .tabs a { flex-shrink: 0; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--soft); font-size: 13px; text-decoration: none; }
+      .tabs a:hover { border-color: var(--line-2); color: var(--text); }
+
+      main { max-width: 1200px; margin: 0 auto; padding: 20px var(--gutter) max(32px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 28px; }
+      section { display: flex; flex-direction: column; gap: 12px; }
+      .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+      .section-head h2 { font-size: 18px; font-weight: 700; }
+      .section-head p { font-size: 13px; color: var(--muted); }
+      .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
+
+      /* Pills */
+      .pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; text-transform: capitalize; background: var(--panel-2); color: var(--soft); }
+      .pill::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+      .tone-ok { color: var(--ok); background: var(--ok-soft); }
+      .tone-warn { color: var(--warn); background: var(--warn-soft); }
+      .tone-bad { color: var(--bad); background: var(--bad-soft); }
+      .tone-info { color: var(--info); background: var(--info-soft); }
+      .t-ok { color: var(--ok); } .t-warn { color: var(--warn); } .t-bad { color: var(--bad); } .t-info { color: var(--info); }
+
+      /* Loading / error states */
+      .state { display: flex; align-items: center; gap: 14px; padding: 18px; }
+      .state .spinner { width: 26px; height: 26px; border-radius: 50%; border: 3px solid var(--line-2); border-top-color: var(--accent); animation: spin .9s linear infinite; flex-shrink: 0; }
+      .state strong { display: block; }
+      .state.error { border-color: rgba(255, 123, 114, .4); background: var(--bad-soft); }
+      .skeleton { height: 92px; border-radius: var(--radius); background: linear-gradient(90deg, #141c31, #1b2642, #141c31); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
+      @keyframes shimmer { to { background-position: -200% 0; } }
+
+      /* KPIs */
+      .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 10px; }
+      .kpi { padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+      .kpi span { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+      .kpi strong { font-size: 28px; line-height: 1.1; font-weight: 700; }
+      .kpi.gate strong { text-transform: uppercase; }
+
+      /* Category bars */
+      .bars { padding: 6px 16px; }
+      .bar-row { display: grid; grid-template-columns: minmax(110px, 160px) 1fr 44px; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+      .bar-row:last-child { border-bottom: 0; }
+      .bar-row .label { color: var(--soft); text-transform: capitalize; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .bar-row .n { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+      .track { height: 8px; border-radius: 99px; background: var(--panel-2); overflow: hidden; display: flex; }
+      .track > i { display: block; height: 100%; }
+      .fill-accent { background: var(--accent); } .fill-ok { background: var(--ok); } .fill-warn { background: var(--warn); } .fill-bad { background: var(--bad); } .fill-info { background: var(--info); } .fill-muted { background: #4b5a80; } .fill-violet { background: #b18cff; } .fill-teal { background: #5be0c2; }
+
+      /* Projects */
+      .projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 12px; }
+      .project { padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+      .project-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+      .project-head h3 { font-size: 16px; font-weight: 700; }
+      .project-head p { font-size: 12px; color: var(--muted); word-break: break-all; }
+      .metric { display: flex; flex-direction: column; gap: 6px; }
+      .metric-top { display: flex; justify-content: space-between; font-size: 13px; color: var(--soft); }
+      .metric-top b { color: var(--text); font-variant-numeric: tabular-nums; }
+      .legend { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 12px; color: var(--muted); }
+      .legend span { display: inline-flex; align-items: center; gap: 5px; }
+      .legend i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+      .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .fact { padding: 8px 10px; border-radius: var(--radius-sm); background: var(--raised); border: 1px solid var(--line); }
+      .fact span { display: block; font-size: 11px; color: var(--muted); }
+      .fact b { font-size: 16px; font-variant-numeric: tabular-nums; }
+      details > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--soft); min-height: 32px; }
+      details > summary::-webkit-details-marker { display: none; }
+      details > summary .chev { transition: transform .15s; }
+      details[open] > summary .chev { transform: rotate(90deg); }
+      .reasons { margin: 6px 0 0; padding-left: 18px; font-size: 12.5px; color: var(--muted); display: flex; flex-direction: column; gap: 6px; }
+
+      /* Checkpoints */
+      .checkpoints { padding: 4px 16px; }
+      .checkpoint { border-bottom: 1px solid var(--line); padding: 12px 0; }
+      .checkpoint:last-child { border-bottom: 0; }
+      .checkpoint > summary { gap: 12px; color: var(--text); font-size: 14px; }
+      .step { display: grid; place-items: center; width: 32px; height: 32px; flex-shrink: 0; border-radius: 50%; border: 1px solid var(--line-2); font-weight: 700; font-size: 13px; color: var(--muted); }
+      .checkpoint .name { flex: 1; min-width: 0; font-weight: 600; }
+      .criteria { list-style: none; margin: 10px 0 0 44px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+      .criteria li { display: flex; gap: 8px; font-size: 13px; color: var(--soft); }
+      .criteria li small { display: block; color: var(--muted); font-size: 12px; }
+      .criteria .met { color: var(--ok); } .criteria .not-met { color: var(--bad); } .criteria .other { color: var(--warn); }
+
+      /* Findings explorer */
+      .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+      .segmented { display: inline-flex; padding: 3px; border-radius: 10px; background: var(--raised); border: 1px solid var(--line); overflow-x: auto; max-width: 100%; }
+      .segmented button { border: 0; background: transparent; padding: 6px 12px; border-radius: 7px; cursor: pointer; font-size: 13px; color: var(--soft); white-space: nowrap; }
+      .segmented button[aria-pressed="true"] { background: var(--panel-2); color: var(--text); box-shadow: 0 0 0 1px var(--line-2) inset; }
+      .segmented button b { margin-left: 4px; font-weight: 600; color: var(--muted); }
+      .control { min-height: 40px; padding: 8px 12px; border-radius: var(--radius-sm); border: 1px solid var(--line-2); background: var(--raised); }
+      .search { flex: 1 1 200px; min-width: 0; }
+      .findings { list-style: none; margin: 0; padding: 0; }
+      .finding { display: flex; gap: 12px; padding: 13px 16px; border-bottom: 1px solid var(--line); }
+      .finding:last-child { border-bottom: 0; }
+      .dot { width: 9px; height: 9px; border-radius: 50%; margin-top: 7px; flex-shrink: 0; }
+      .dot.error { background: var(--bad); } .dot.warning { background: var(--warn); } .dot.info { background: var(--info); }
+      .finding-body { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 4px; }
+      .finding-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 11.5px; color: var(--muted); }
+      .finding-meta code { font: 600 11.5px ui-monospace, Consolas, monospace; color: var(--soft); background: var(--panel-2); padding: 1px 6px; border-radius: 5px; }
+      .finding-msg { font-size: 13.5px; overflow-wrap: anywhere; }
+      .finding-fix { font-size: 12.5px; color: var(--muted); overflow-wrap: anywhere; }
+      .list-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 16px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+      .btn { min-height: 38px; padding: 0 14px; border-radius: var(--radius-sm); border: 1px solid var(--line-2); background: var(--panel-2); cursor: pointer; font-weight: 600; font-size: 13px; }
+      .btn:hover { border-color: var(--accent); }
+      .empty { padding: 26px 16px; text-align: center; color: var(--muted); font-size: 14px; }
+      footer { text-align: center; font-size: 12px; color: #6b7798; }
+
+      @media (min-width: 900px) { .bars { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; } .bar-row:nth-last-child(2):nth-child(odd) { border-bottom: 0; } }
+      @media (max-width: 600px) {
+        body { font-size: 14px; }
+        .kpi strong { font-size: 24px; }
+        .bar-row { grid-template-columns: 124px 1fr 34px; gap: 10px; }
+        .hide-sm, #gate-pill { display: none !important; }
+        .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .kpi.gate { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; }
+        .criteria { margin-left: 0; }
+        .toolbar .control:not(.search) { flex: 1 1 140px; }
+      }
+      @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
     </style>
   </head>
   <body>
+    <header class="appbar">
+      <div class="appbar-row">
+        <div class="logo" aria-hidden="true">A</div>
+        <div class="title">
+          <h1><span class="hide-sm">ASAA1229 </span>Organization Dashboard</h1>
+          <p id="generated">Loading evidence…</p>
+        </div>
+        <span id="gate-pill" class="pill" hidden></span>
+        <button id="refresh" class="icon-btn" type="button" aria-label="Refresh" title="Rebuild the report">
+          <svg class="i" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+        </button>
+      </div>
+      <nav class="tabs" aria-label="Sections">
+        <a href="#overview">Overview</a><a href="#projects-section">Projects</a><a href="#checkpoints-section">Checkpoints</a><a href="#findings-section">Findings</a>
+      </nav>
+    </header>
+
     <main>
-      <h1>ASAA1229 Organization Dashboard</h1>
-      <p class="muted" id="generated">Loading evidence...</p>
-      <button id="refresh">Refresh</button>
-      <section class="grid" id="summary"></section>
-      <h2>Projects</h2>
-      <div class="card"><table><thead><tr><th>Project</th><th>Health</th><th>Compliance</th><th>Lifecycle</th><th>Risk exposure</th></tr></thead><tbody id="projects"></tbody></table></div>
-      <h2>Checkpoints</h2>
-      <div class="card" id="checkpoints"></div>
+      <div id="state" class="card state" role="status">
+        <span class="spinner" aria-hidden="true"></span>
+        <div><strong>Building the governance report…</strong><span class="muted">The first build reads every project and takes about a minute. This page updates by itself.</span></div>
+      </div>
+
+      <section id="overview" aria-labelledby="overview-title">
+        <div class="section-head"><div><h2 id="overview-title">Overview</h2><p>Gate result and findings across all projects.</p></div></div>
+        <div id="summary" class="kpis"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+        <div id="categories" class="card bars" hidden></div>
+      </section>
+
+      <section id="projects-section" aria-labelledby="projects-title">
+        <div class="section-head"><div><h2 id="projects-title">Projects</h2><p>Health, compliance and delivery lifecycle per project.</p></div></div>
+        <div id="projects" class="projects"><div class="skeleton"></div><div class="skeleton"></div></div>
+      </section>
+
+      <section id="checkpoints-section" aria-labelledby="checkpoints-title">
+        <div class="section-head"><div><h2 id="checkpoints-title">Checkpoints</h2><p>Organization delivery checkpoints and their criteria.</p></div></div>
+        <div id="checkpoints" class="card checkpoints"><div class="empty">Waiting for the report…</div></div>
+      </section>
+
+      <section id="findings-section" aria-labelledby="findings-title">
+        <div class="section-head"><div><h2 id="findings-title">Findings</h2><p>Every finding with its remediation. Filter by severity, project or text.</p></div></div>
+        <div class="toolbar">
+          <div id="severity" class="segmented" role="group" aria-label="Severity"></div>
+          <select id="project-filter" class="control" aria-label="Project"><option value="">All projects</option></select>
+          <input id="search" class="control search" type="search" placeholder="Search code, message or remediation" aria-label="Search findings" />
+        </div>
+        <div class="card">
+          <ul id="findings" class="findings"><li class="empty">Waiting for the report…</li></ul>
+          <div id="findings-foot" class="list-foot" hidden><span id="findings-count"></span><button id="more" class="btn" type="button">Show more</button></div>
+        </div>
+      </section>
+
+      <footer id="footer">Read-only local view · loopback only</footer>
     </main>
+
     <script>
-      async function refresh() {
-        const report = await (await fetch('/api/report')).json();
-        document.querySelector('#generated').textContent = `Generated ${report.generatedAt || 'unknown'} - source: ${report.sources?.github ? 'GitHub' : 'local'}`;
-        document.querySelector('#summary').innerHTML = `
-          <div class="card"><b>Gate</b><div>${report.gate}</div></div>
-          <div class="card"><b>Findings</b><div>${report.summary?.total ?? 0}</div></div>
-          <div class="card"><b>Errors</b><div>${report.summary?.bySeverity?.error ?? 0}</div></div>
-          <div class="card"><b>Warnings</b><div>${report.summary?.bySeverity?.warning ?? 0}</div></div>`;
-        document.querySelector('#projects').innerHTML = report.projects.map(p => {
-          const l = p.progress?.byLifecycle || {};
-          return `<tr><td>${p.name}</td><td class="health-${p.health.rating}">${p.health.rating}</td><td>${p.complianceScore ?? 'n/a'}%</td><td>${l.tested ?? 0} tested / ${l.accepted ?? 0} accepted / ${l.released ?? 0} released</td><td>${p.riskExposure}</td></tr>`;
-        }).join('');
-        document.querySelector('#checkpoints').innerHTML = report.checkpoints.map(c => `<p><b>${c.id}. ${c.name}</b>: ${c.status}</p>`).join('');
+      const $ = (selector) => document.querySelector(selector);
+      const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      const tone = (value) => ({ green: 'ok', pass: 'ok', met: 'ok', complete: 'ok', completed: 'ok', passed: 'ok', amber: 'warn', warning: 'warn', 'in progress': 'warn', red: 'bad', fail: 'bad', error: 'bad', blocked: 'bad', 'not-met': 'bad', info: 'info' }[String(value ?? '').toLowerCase()] || '');
+      const pill = (text, t = tone(text)) => `<span class="pill ${t ? 'tone-' + t : ''}">${esc(text)}</span>`;
+      const chevron = '<svg class="i chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
+      const LIFECYCLE = [
+        ['not-started', 'Not started', 'fill-muted'], ['in-development', 'In development', 'fill-warn'], ['implemented-unverified', 'Unverified', 'fill-violet'],
+        ['integrated', 'Integrated', 'fill-accent'], ['tested', 'Tested', 'fill-info'], ['accepted', 'Accepted', 'fill-teal'], ['released', 'Released', 'fill-ok'],
+      ];
+      const PAGE = 30;
+      const RANK = { error: 0, warning: 1, info: 2 };
+      const view = { report: null, severity: 'all', project: '', query: '', limit: PAGE };
+
+      function relativeTime(iso) {
+        const t = Date.parse(iso); if (!t) return 'unknown time';
+        const minutes = Math.round((Date.now() - t) / 60000);
+        if (minutes < 1) return 'just now';
+        if (minutes < 60) return `${minutes} min ago`;
+        const hours = Math.round(minutes / 60);
+        return hours < 24 ? `${hours} h ago` : new Date(t).toLocaleString();
       }
-      document.querySelector('#refresh').addEventListener('click', refresh);
-      refresh().catch(error => { document.querySelector('#generated').textContent = `Dashboard unavailable: ${error.message}`; });
+
+      function renderSummary(report) {
+        const s = report.summary || {}; const sev = s.bySeverity || {};
+        const kpi = (label, value, t, cls = '') => `<div class="card kpi ${cls}"><span>${esc(label)}</span><strong class="${t ? 't-' + t : ''}">${esc(value)}</strong></div>`;
+        $('#summary').innerHTML = kpi('Gate', report.gate ?? 'n/a', tone(report.gate), 'gate') + kpi('Findings', s.total ?? 0) +
+          kpi('Errors', sev.error ?? 0, (sev.error ?? 0) ? 'bad' : 'ok') + kpi('Warnings', sev.warning ?? 0, (sev.warning ?? 0) ? 'warn' : '') + kpi('Info', sev.info ?? 0, 'info');
+        const categories = Object.entries(s.byCategory || {}).sort((a, b) => b[1] - a[1]);
+        const max = Math.max(1, ...categories.map(([, n]) => n));
+        $('#categories').hidden = categories.length === 0;
+        $('#categories').innerHTML = categories.map(([name, n]) =>
+          `<div class="bar-row"><span class="label" title="${esc(name)}">${esc(name.replace(/-/g, ' '))}</span><span class="track"><i class="fill-accent" style="width:${(n / max) * 100}%"></i></span><span class="n">${n}</span></div>`).join('');
+        const gate = $('#gate-pill');
+        gate.hidden = !report.gate; gate.className = `pill ${tone(report.gate) ? 'tone-' + tone(report.gate) : ''}`; gate.textContent = `Gate ${report.gate ?? ''}`;
+      }
+
+      function renderProjects(report) {
+        const projects = report.projects || [];
+        if (!projects.length) { $('#projects').innerHTML = '<div class="card empty">No projects in this report.</div>'; return; }
+        $('#projects').innerHTML = projects.map((p) => {
+          const life = p.progress?.byLifecycle || {};
+          const total = LIFECYCLE.reduce((sum, [key]) => sum + (Number(life[key]) || 0), 0);
+          const done = ['tested', 'accepted', 'released'].reduce((sum, key) => sum + (Number(life[key]) || 0), 0);
+          const segments = total ? LIFECYCLE.filter(([key]) => life[key]).map(([key, label, cls]) => `<i class="${cls}" style="width:${(life[key] / total) * 100}%" title="${esc(label)}: ${life[key]}"></i>`).join('') : '';
+          const legend = LIFECYCLE.filter(([key]) => life[key]).map(([key, label, cls]) => `<span><i class="${cls}"></i>${esc(label)} ${life[key]}</span>`).join('');
+          const compliance = Number(p.complianceScore);
+          const reasons = p.health?.reasons || [];
+          const errors = p.health?.errors ?? 0; const warnings = p.health?.warnings ?? 0;
+          return `<article class="card project">
+            <div class="project-head"><div><h3>${esc(p.name)}</h3><p>${esc(p.slug || p.project || '')}</p></div>${pill(p.health?.rating ?? 'unknown')}</div>
+            <div class="metric"><div class="metric-top"><span>Compliance</span><b>${Number.isFinite(compliance) ? compliance + '%' : 'n/a'}</b></div>
+              <span class="track"><i class="${compliance >= 90 ? 'fill-ok' : compliance >= 60 ? 'fill-warn' : 'fill-bad'}" style="width:${Number.isFinite(compliance) ? compliance : 0}%"></i></span></div>
+            <div class="metric"><div class="metric-top"><span>Delivery lifecycle</span><b>${done}/${total} verified</b></div>
+              <span class="track">${segments}</span><div class="legend">${legend || '<span>No tasks recorded</span>'}</div></div>
+            <div class="facts"><div class="fact"><span>Errors</span><b class="${errors ? 't-bad' : ''}">${errors}</b></div>
+              <div class="fact"><span>Warnings</span><b>${warnings}</b></div><div class="fact"><span>Risk</span><b>${esc(p.riskExposure ?? 0)}</b></div></div>
+            ${reasons.length ? `<details><summary>${chevron}Why ${esc(p.health?.rating ?? '')} (${reasons.length})</summary><ul class="reasons">${reasons.slice(0, 8).map((r) => `<li>${esc(r)}</li>`).join('')}${reasons.length > 8 ? `<li>…and ${reasons.length - 8} more in Findings</li>` : ''}</ul></details>` : ''}
+          </article>`;
+        }).join('');
+      }
+
+      function renderCheckpoints(report) {
+        const list = report.checkpoints || [];
+        if (!list.length) { $('#checkpoints').innerHTML = '<div class="empty">No checkpoints defined.</div>'; return; }
+        $('#checkpoints').innerHTML = list.map((c) => {
+          const criteria = c.criteria || [];
+          const met = criteria.filter((k) => k.state === 'met').length;
+          const mark = (state) => state === 'met' ? '<svg class="i met" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>' : state === 'not-met' ? '<svg class="i not-met" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>' : '<svg class="i other" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg>';
+          return `<details class="checkpoint"><summary><span class="step">${esc(c.id)}</span><span class="name">${esc(c.name)}<br><small class="muted">${met}/${criteria.length} criteria met</small></span>${pill(c.status)}</summary>
+            <ul class="criteria">${criteria.map((k) => `<li>${mark(k.state)}<div>${esc(k.label)}${k.detail ? `<small>${esc(k.detail)}</small>` : ''}</div></li>`).join('')}</ul></details>`;
+        }).join('');
+      }
+
+      function filteredFindings() {
+        const q = view.query.trim().toLowerCase();
+        return (view.report?.findings || []).filter((f) =>
+          (view.severity === 'all' || f.severity === view.severity) &&
+          (!view.project || (f.project ?? '_org') === view.project) &&
+          (!q || [f.code, f.message, f.remediation, f.category].some((v) => String(v ?? '').toLowerCase().includes(q))))
+          .sort((a, b) => (RANK[a.severity] ?? 9) - (RANK[b.severity] ?? 9));
+      }
+
+      function renderFindingControls(report) {
+        const all = report.findings || [];
+        const count = (sev) => all.filter((f) => sev === 'all' || f.severity === sev).length;
+        $('#severity').innerHTML = [['all', 'All'], ['error', 'Errors'], ['warning', 'Warnings'], ['info', 'Info']].map(([key, label]) =>
+          `<button type="button" data-severity="${key}" aria-pressed="${view.severity === key}">${label}<b>${count(key)}</b></button>`).join('');
+        const names = Object.fromEntries((report.projects || []).map((p) => [p.project, p.name]));
+        const projects = [...new Set(all.map((f) => f.project ?? '_org'))].sort();
+        $('#project-filter').innerHTML = '<option value="">All projects</option>' + projects.map((p) =>
+          `<option value="${esc(p)}"${p === view.project ? ' selected' : ''}>${esc(p === '_org' ? 'Organization-wide' : names[p] || p)}</option>`).join('');
+      }
+
+      function renderFindings() {
+        const items = filteredFindings();
+        const shown = items.slice(0, view.limit);
+        $('#findings').innerHTML = shown.length ? shown.map((f) => `<li class="finding"><span class="dot ${esc(f.severity)}" aria-label="${esc(f.severity)}"></span><div class="finding-body">
+            <div class="finding-meta"><code>${esc(f.code)}</code><span>${esc(f.category)}</span>${f.project ? `<span>· ${esc(f.project)}</span>` : ''}</div>
+            <p class="finding-msg">${esc(f.message)}</p>${f.remediation ? `<p class="finding-fix">→ ${esc(f.remediation)}</p>` : ''}</div></li>`).join('')
+          : '<li class="empty">No findings match these filters.</li>';
+        $('#findings-foot').hidden = items.length === 0;
+        $('#findings-count').textContent = `Showing ${shown.length} of ${items.length}`;
+        $('#more').hidden = shown.length >= items.length;
+      }
+
+      function render(report) {
+        view.report = report;
+        $('#state').hidden = true;
+        const source = report.sources?.github ? 'GitHub' : 'local evidence';
+        $('#generated').textContent = `Generated ${relativeTime(report.generatedAt)} · ${source}`;
+        $('#generated').title = report.generatedAt || '';
+        $('#footer').textContent = `Read-only local view · ${source}${report.sources?.integratedRef ? ' · ' + report.sources.integratedRef : ''} · generated ${report.generatedAt ? new Date(report.generatedAt).toLocaleString() : 'unknown'}`;
+        renderSummary(report); renderProjects(report); renderCheckpoints(report); renderFindingControls(report); renderFindings();
+      }
+
+      function showState(kind, title, detail) {
+        const box = $('#state');
+        box.hidden = false; box.className = `card state ${kind === 'error' ? 'error' : ''}`;
+        box.innerHTML = `${kind === 'error' ? '' : '<span class="spinner" aria-hidden="true"></span>'}<div><strong>${esc(title)}</strong><span class="muted">${esc(detail)}</span></div>`;
+      }
+
+      let polling = null;
+      let waiting = false;
+      async function load(force = false) {
+        const button = $('#refresh');
+        button.classList.add('spinning'); button.disabled = true;
+        if (force) showState('busy', 'Rebuilding the report…', 'Reading every project again; this takes about a minute.');
+        try {
+          const response = await fetch(force ? '/api/report?refresh=1' : '/api/report?wait=0', { cache: 'no-store' });
+          if (response.status === 202) { waiting = true; clearTimeout(polling); polling = setTimeout(() => load(false), 3000); return; }
+          waiting = false;
+          const body = await response.json();
+          if (!response.ok) throw new Error(body.detail || body.error || `HTTP ${response.status}`);
+          render(body);
+        } catch (error) {
+          waiting = false;
+          showState('error', 'Dashboard unavailable', error.message);
+          $('#generated').textContent = 'Report unavailable';
+        } finally {
+          if (!waiting) { button.classList.remove('spinning'); button.disabled = false; }
+        }
+      }
+
+      $('#refresh').addEventListener('click', () => load(true));
+      $('#severity').addEventListener('click', (event) => {
+        const b = event.target.closest('button[data-severity]'); if (!b) return;
+        view.severity = b.dataset.severity; view.limit = PAGE;
+        document.querySelectorAll('#severity button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        renderFindings();
+      });
+      $('#project-filter').addEventListener('change', (event) => { view.project = event.target.value; view.limit = PAGE; renderFindings(); });
+      let typing = null;
+      $('#search').addEventListener('input', (event) => { clearTimeout(typing); typing = setTimeout(() => { view.query = event.target.value; view.limit = PAGE; renderFindings(); }, 150); });
+      $('#more').addEventListener('click', () => { view.limit += PAGE; renderFindings(); });
+      load();
     </script>
   </body>
 </html>
