@@ -25,3 +25,10 @@ This repository is assessed as the documentation/governance repository. Do not t
 - **PR #38 review:** `fix-dashboard-mobile-ui` → `new`, commit `6f25c81163cdd1206ae8f13b85a3a29c7e21e344`; governance run 49158892474 passed. PR remains open; review/owner acceptance is NOT VERIFIED.
 - **Markdown hygiene:** run 49205901604 failed MD009 for one trailing space at `docs/PROJECT_STATUS.md:60`; later new-branch runs 49205916923 and 49206033841 passed. Keep lint green on subsequent docs changes.
 - Existing critical governance work remains: add cloud to project registry; refresh seven-project progress data; complete onboarding; assign risk owners/scoring/dates; enforce owner-authorized promotion; verify detailed branch rules; reconcile cross-project dependencies.
+
+## Monitoring addendum — 2026-12-16
+
+- **High — dependency advisory triage:** workflow 49450316111 reported 6 npm vulnerabilities (3 low, 1 moderate, 2 high) during `npm ci`. The log did not include package/advisory details; run a full `npm audit`, identify affected direct/transitive packages, assign remediation and rerun governance CI. State: NOT VERIFIED.
+- **Documentation lint:** early 2026-12-15 runs failed MD012 in `docs/RELEASE_READINESS.md:23`; the spacing was corrected and final run 49450316111 passed Markdown lint and relative-link checks.
+- Scheduled main refresh 49369804803 passed at 00:43 IST. Final `new` head `d0c2037ee67aed8f70109aaba03603485b13551a` passed governance, registry/data-model and cross-project health-report jobs; change-control was skipped on this push run.
+- Critical governance work remains: add cloud to the authoritative project catalogue; refresh seven-project requirements-progress data; complete onboarding; assign risk owners/scoring/dates; enforce owner-authorized promotion; verify detailed branch rules; reconcile cross-project dependencies. PR #38 remains open and unchanged.
