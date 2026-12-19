@@ -34,7 +34,6 @@ This repository is assessed as the documentation/governance repository. Do not t
 - Scheduled main refresh 49369804803 passed at 00:43 IST. Final `new` head `d0c2037ee67aed8f70109aaba03603485b13551a` passed governance, registry/data-model and cross-project health-report jobs; change-control was skipped on this push run.
 - Critical governance work remains: add cloud to the authoritative project catalogue; refresh seven-project requirements-progress data; complete onboarding; assign risk owners/scoring/dates; enforce owner-authorized promotion; verify detailed branch rules; reconcile cross-project dependencies. PR #38 remains open and unchanged.
 
-
 ## Monitoring addendum — 2026-12-19 (reporting window 2026-12-18)
 
 - **ORG-PW-09 — Current change:** PR #38 is merged to `new` (2026-12-17 01:52 IST), not open; owner acceptance and any promotion to dev/main remain NOT VERIFIED. Keep the change-control gate owner-controlled.
