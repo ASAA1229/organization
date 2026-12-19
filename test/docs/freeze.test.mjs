@@ -23,9 +23,12 @@ test('freezeActive needs an explicit switch, a date and a rule list', () => {
   }
 });
 
-test('the repository configuration records the owner-declared freeze and limits it to absent-document rules', () => {
+test('the repository configuration records the owner-lifted freeze and limits it to absent-document rules', () => {
   const cfg = loadConfig(process.cwd());
-  assert.equal(freezeActive(cfg), true);
+  // Declared 2026-12-12, lifted by the owner 2026-12-19: absent required documents are errors again.
+  assert.equal(freezeActive(cfg), false);
+  assert.equal(cfg.freeze.active, false);
+  assert.equal(cfg.freeze.liftedOn, '2026-12-19');
   assert.deepEqual([...cfg.freeze.rules].sort(), ['onboarding-file-missing', 'project-profile-missing', 'required-missing']);
   assert.equal(cfg.severity['required-missing'], 'error');
 });

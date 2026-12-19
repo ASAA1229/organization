@@ -42,3 +42,7 @@
 ## Completion rule
 
 The organization repository is a knowledge/governance project. Governance automation validates the registers and documentation; it is not a product application release. Use the five evidence states and keep owner approval separate from implementation.
+
+## Update — 2026-12-19
+
+PR #38 (`fix-dashboard-mobile-ui`, responsive dashboard and non-blocking report builds) was merged into `new` as `2e6046e` on 2026-12-17. On 2026-12-19 the owner lifted the documentation freeze (`scripts/docs/config.json` `freeze.active: false`, `liftedOn: 2026-12-19`) and asked for documentation to be synchronized with code. The documentation pull request adds an onboarding path (ORG-EPIC-03) and per-repository profiles (ORG-EPIC-02); states change only after it is merged and reviewed. ORG-EPIC-02 still needs `cloud` added to the registry.

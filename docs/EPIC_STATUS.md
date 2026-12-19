@@ -33,3 +33,7 @@ No 2026-12-15 evidence crossed a governance-epic acceptance threshold. Overall r
 ## Monitoring addendum — 2026-12-19 (reporting window 2026-12-18)
 
 Overall remains **45.0%**: ORG-EPIC-01/02/04 PARTIALLY COMPLETE (0.50), ORG-EPIC-03 NOT STARTED (0.00), ORG-EPIC-05 IMPLEMENTED BUT NOT VERIFIED (0.75). PR #38's dashboard/report-build change merged to `new` on 2026-12-17 but is not owner acceptance or promotion to main. Registry completeness, current seven-project/Vercel reporting, onboarding, risk ownership/scoring, dependency reconciliation and owner-enforced change control remain open; no epic threshold crossed.
+
+## Update — 2026-12-19
+
+PR #38 (`fix-dashboard-mobile-ui`, responsive dashboard and non-blocking report builds) was merged into `new` as `2e6046e` on 2026-12-17. On 2026-12-19 the owner lifted the documentation freeze (`scripts/docs/config.json` `freeze.active: false`, `liftedOn: 2026-12-19`) and asked for documentation to be synchronized with code. Overall remains **45.0%** until the documentation pull request is merged and reviewed. When it is, ORG-EPIC-03 (onboarding) has a documented onboarding path to assess (`onboarding/FRESHER_GUIDE.md`, `DEVELOPER_SETUP.md`, `CONTRIBUTION_GUIDE.md`, `DEVELOPMENT_WORKFLOW.md`), and ORG-EPIC-02 has registry-based profiles for all six registered repositories. `cloud` is still not registered.
