@@ -1,20 +1,37 @@
 # Release Readiness — organization — ASAA Organization Knowledge and Governance
 
-**Review date:** 2026-12-13  
-**Branch:** `new`  
-**Overall assessment:** **Not assessed — evidence collection required.**
+**Review date:** 2026-12-14  
+**Evidence head:** new / 3e4b8eb6d356ce5d5554607e3dd45ad1e1f68a05  
+**Overall assessment:** **NO-GO for governance promotion/publication until registry scope and owner change-control are reconciled.** Software deployment is not applicable.
 
-| Gate | Required evidence | Status |
+| Gate | State | Evidence |
 |---|---|---|
-| Scope | Approved scope, exclusions and acceptance criteria | Not assessed |
-| Delivery | Epics mapped to delivered outcomes | Not assessed |
-| Quality | Required validation complete; failures and skips resolved or accepted | Not assessed |
-| CI / Publishing | Required jobs pass and artifacts/content are traceable | Not assessed |
-| Security / Governance | Access, privacy, policy and approval review complete | Not assessed |
-| Operations | Ownership, monitoring, support and recovery procedures documented | Not assessed |
-| Rollback / Recovery | Tested recovery or publication rollback procedure | Not assessed |
-| Approval | Designated reviewers approve the exact release/publishing candidate | Not assessed |
+| Organization/project scope | PARTIALLY COMPLETE | Registry currently covers six projects and omits cloud. |
+| Governance registry | PARTIALLY COMPLETE | Project, dependency, risk and change-control registries exist; requirements-progress is stale at 2026-11-30. |
+| Documentation quality | VERIFIED COMPLETE for current new-head scope | Run 49024012135 passed Markdown formatting, links, references, generated status and onboarding checks. |
+| Governance data validation | VERIFIED COMPLETE for current new-head scope | Governance run 49024008078 passed registry and governance tests. |
+| Cross-project health reporting | VERIFIED COMPLETE for current job scope | Cross-project report job in 49024012117 passed. |
+| Change control | BLOCKED | PR #35 run 49024012117 failed because owner-authorized-promotion and required PR body sections were absent; PR later merged. |
+| Current open PR #38 | IMPLEMENTED BUT NOT VERIFIED | Governance run 49158892474 passed; PR remains open and owner acceptance is not evidenced. |
+| Ownership and risk acceptance | BLOCKED | Risk owners, probability/impact, due dates and residual risk remain incomplete. |
+| Publication approval | NOT STARTED | No owner-approved governance release record. |
 
 ## Release decision
 
-This document does not approve a release. Mark ready only after applicable gates have evidence and designated approvers accept the candidate. Promotion follows `new → dev → main` through pull requests. For the organization knowledge repository, treat publication and document review as the release process; software deployment gates are not applicable.
+Do not treat governance CI success as approval to promote. Reconcile the seven-project registry and progress data, complete owner/risk fields, review PR #38 and enforce owner authorization before future promotion. No branch promotion, merge, deployment or registry JSON change was performed by this monitor.
+
+## Monitoring addendum — 2026-12-15
+
+**Decision remains NO-GO for governance promotion/publication.** PR #38 dashboard changes passed governance run 49158892474 but remain open and owner acceptance is NOT VERIFIED. The Markdown lint failure in run 49205901604 was MD009 trailing whitespace at `docs/PROJECT_STATUS.md:60`; later runs 49205916923 and 49206033841 passed. Current-day scheduled main refresh 49369804803 passed. Seven-project registry/progress data, owner/risk completeness and owner-authorized change-control remain open; no promotion or publication was performed.
+
+## Monitoring addendum — 2026-12-16
+
+**Decision remains NO-GO for governance publication/promotion.** Scheduled refresh 49369804803 and final governance CI 49450316111 passed Markdown lint/link checks, governance tests, registry/data-model validation and cross-project health reporting. Earlier documentation lint failures (MD012 in `docs/RELEASE_READINESS.md:23`) were corrected. However, `npm ci` reported 6 vulnerabilities (3 low, 1 moderate, 2 high); package-level advisory triage is NOT VERIFIED. The authoritative registry still omits cloud, requirements-progress is stale, risk/owner fields are incomplete, and owner-authorized change-control remains unaccepted. No publication, merge or promotion occurred.
+
+## Update — 2026-12-19
+
+**Decision remains NO-GO for governance promotion/publication.** PR #38 (`fix-dashboard-mobile-ui`, responsive dashboard and non-blocking report builds) was merged into `new` as `2e6046e` on 2026-12-17. On 2026-12-19 the owner lifted the documentation freeze (`scripts/docs/config.json` `freeze.active: false`, `liftedOn: 2026-12-19`) and asked for documentation to be synchronized with code. The PR #38 gate is closed (merged). Remaining: seven-repository registry scope, progress refresh, owner and risk fields, owner-authorized change control, and review of the documentation pull request. `npm audit` findings are confined to the development dependency `markdownlint-cli2`.
+
+## Monitoring addendum — 2026-12-19 (reporting window 2026-12-18)
+
+**Decision remains NO-GO for governance publication/promotion.** PR #38's dashboard/report-build change is merged to `new`, but main remains at `7082006e` and no owner acceptance/promotion is evidenced. The six-project registry omits cloud and Vercel scope; progress data is stale (2026-11-30); 10 risk records lack required owner/scoring/date fields; dependencies remain planned; and the latest governance install reported 6 npm vulnerabilities (including 2 high) without package-level triage. Owner-authorized change control and detailed branch protection remain NOT VERIFIED.
