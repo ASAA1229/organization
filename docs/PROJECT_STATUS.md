@@ -86,7 +86,6 @@ The same workflow's `npm ci` audit summary reported **6 vulnerabilities (3 low, 
 
 **Current-state snapshot (2026-12-16 08:50 IST):** This repository remains documentation/governance only; no software deployment is applicable. No GitHub release is recorded. Owner/risk completeness, seven-project registry reconciliation, onboarding and authorized change control remain open.
 
-
 ## Monitoring addendum — 2026-12-19 (reporting window 2026-12-18)
 
 - No qualifying commit, PR/issue change, merge, release or Actions run occurred within the 2026-12-18 reporting window. Current `new` head `2e6046ec` contains PR #38's dashboard/report-build change merged on 2026-12-17 at 01:52 IST; it is not promoted to main. PR #38 is no longer open. New-head governance CI #297 / run 49895990549 passed on 2026-12-17 at 01:52 IST. Main head `7082006e` remains unchanged; its latest scheduled refresh #1 / run 49369804803 was 2026-12-15 at 00:43 IST.
