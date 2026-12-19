@@ -14,7 +14,8 @@
 | ORG-PW-06 | Critical | Change control | Require owner-authorized-promotion and complete PR body sections before promotion. | BLOCKED | PR #35 run 49024012117 failed for missing label and body fields, then PR was merged. |
 | ORG-PW-07 | High | Branch governance | Verify detailed protection rules and required reviews/status checks for all standard branches. | NOT VERIFIED | Branch protected flags are not proof of detailed rules. |
 | ORG-PW-08 | Medium | Cross-project dependencies | Reconcile Configuration-to-ASAA sync and CI artifact contract status. | PARTIALLY COMPLETE | dependencies.json still marks these dependencies planned. |
-| ORG-PW-09 | Medium | Open PR | Review PR #38 and obtain owner acceptance before any merge. | IMPLEMENTED BUT NOT VERIFIED | Governance CI 49158892474 passed; PR remains open. |
+| ORG-PW-09 | Medium | Current change | Review PR #38's merge into `new` and obtain owner acceptance before promotion to dev/main. | IMPLEMENTED BUT NOT VERIFIED | PR #38 merged to `new` on 2026-12-17 01:52 IST; it is not promoted to main and owner acceptance is NOT VERIFIED. |
+| ORG-PW-10 | High | Monitoring scope | Reconcile the authoritative registry/reporting scope with all seven repositories plus the Vercel team/projects dashboard. | BLOCKED | `projects.json` lists six repositories and omits cloud; Vercel has five projects not represented in the registry. The monitor covered these scopes, but no JSON registry change was authorized. |
 
 ## Scope boundary
 
@@ -32,3 +33,9 @@ This repository is assessed as the documentation/governance repository. Do not t
 - **Documentation lint:** early 2026-12-15 runs failed MD012 in `docs/RELEASE_READINESS.md:23`; the spacing was corrected and final run 49450316111 passed Markdown lint and relative-link checks.
 - Scheduled main refresh 49369804803 passed at 00:43 IST. Final `new` head `d0c2037ee67aed8f70109aaba03603485b13551a` passed governance, registry/data-model and cross-project health-report jobs; change-control was skipped on this push run.
 - Critical governance work remains: add cloud to the authoritative project catalogue; refresh seven-project requirements-progress data; complete onboarding; assign risk owners/scoring/dates; enforce owner-authorized promotion; verify detailed branch rules; reconcile cross-project dependencies. PR #38 remains open and unchanged.
+
+
+## Monitoring addendum — 2026-12-19 (reporting window 2026-12-18)
+
+- **ORG-PW-09 — Current change:** PR #38 is merged to `new` (2026-12-17 01:52 IST), not open; owner acceptance and any promotion to dev/main remain NOT VERIFIED. Keep the change-control gate owner-controlled.
+- **ORG-PW-10 — Monitoring scope (High, BLOCKED):** reconcile the authoritative registry/reporting scope with all seven repositories plus the Vercel team/projects dashboard. Current `projects.json` lists six repositories and omits cloud; Vercel has five projects not represented in the registry. The monitor covered these scopes, but no JSON registry change was authorized.
