@@ -1,24 +1,49 @@
 # Pending Work Register — organization — ASAA Organization Knowledge and Governance
 
-**Review date:** 2026-12-13  
-**Branch:** `new`
+**Review date:** 2026-12-14  
+**Reporting window:** 2026-12-13 Asia/Kolkata  
+**Evidence head:** new / 3e4b8eb6d356ce5d5554607e3dd45ad1e1f68a05
 
-Items remain **to be verified** until reviewed against repository evidence.
+| ID | Priority | Area | Pending work | State | Evidence / acceptance required |
+|---|---|---|---|---|---|
+| ORG-PW-01 | Critical | Project registry | Add cloud to the authoritative seven-project registry through an authorized JSON change. | BLOCKED | projects.json currently lists ASAA, JARVIS, Templates, Portfolio, organization and Configuration only. JSON was not modified in this documentation-only pass. |
+| ORG-PW-02 | Critical | Progress registry | Reconcile requirements-progress.json with current evidence and all seven repositories. | BLOCKED | asOf is 2026-11-30 and repository list contains six projects; baseline estimates are historical. |
+| ORG-PW-03 | High | Knowledge catalogue | Complete project-specific overview, scope, features, epics and architecture references. | PARTIALLY COMPLETE | Current Markdown inventory is limited; seven-project catalogue is incomplete. |
+| ORG-PW-04 | High | Onboarding | Create contributor/fresher onboarding, access and contribution path. | NOT STARTED | No complete onboarding path found. |
+| ORG-PW-05 | Critical | Ownership / risks | Assign accountable owners and complete probability, impact, trigger, due date and residual-risk fields. | BLOCKED | risks.json contains null owner/scoring/date fields; evidence records are not owner-reviewed. |
+| ORG-PW-06 | Critical | Change control | Require owner-authorized-promotion and complete PR body sections before promotion. | BLOCKED | PR #35 run 49024012117 failed for missing label and body fields, then PR was merged. |
+| ORG-PW-07 | High | Branch governance | Verify detailed protection rules and required reviews/status checks for all standard branches. | NOT VERIFIED | Branch protected flags are not proof of detailed rules. |
+| ORG-PW-08 | Medium | Cross-project dependencies | Reconcile Configuration-to-ASAA sync and CI artifact contract status. | PARTIALLY COMPLETE | dependencies.json still marks these dependencies planned. |
+| ORG-PW-09 | Medium | Current change | Review PR #38's merge into `new` and obtain owner acceptance before promotion to dev/main. | IMPLEMENTED BUT NOT VERIFIED | PR #38 merged to `new` on 2026-12-17 01:52 IST; it is not promoted to main and owner acceptance is NOT VERIFIED. |
+| ORG-PW-10 | High | Monitoring scope | Reconcile the authoritative registry/reporting scope with all seven repositories plus the Vercel team/projects dashboard. | BLOCKED | `projects.json` lists six repositories and omits cloud; Vercel has five projects not represented in the registry. The monitor covered these scopes, but no JSON registry change was authorized. |
 
-| ID | Area | Pending work | Status |
-|---|---|---|---|
-| PW-01 | Requirements | Reconcile approved scope, requirements and acceptance criteria with current repository contents. | To be verified |
-| PW-02 | Delivery | Reconcile the repository against the current seven-repository organization scope. | To be verified |
-| PW-03 | Delivery | Map each epic and story to delivered, partial and missing outcomes. | To be verified |
-| PW-04 | Quality | Inventory relevant automated/manual validation; record passed, failed and skipped separately. | To be verified |
-| PW-05 | DevOps / Publishing | Review CI, artifact, publishing and deployment evidence where applicable. | To be verified |
-| PW-06 | Security / Operations | Review access, secrets, monitoring, ownership, backup and recovery evidence. | To be verified |
-| PW-07 | Release / Governance | Prepare applicable readiness gates, approval record and rollback or publication-recovery guidance. | To be verified |
+## Scope boundary
 
-## Detailed review focus
+This repository is assessed as the documentation/governance repository. Do not treat software deployment as its release gate; its release process is document review, registry validation and owner-approved publication. Do not modify JSON registries, scripts or workflows within this monitoring update.
 
-Reconcile the repository against the current seven-repository organization scope; establish authoritative project pages for ASAA, JARVIS, Templates, Portfolio, Configuration and cloud; document the cloud/central-governance boundary; refresh onboarding and contribution guidance; reconcile approved policies and standards; define consistent status and epic reporting; verify links, ownership, freshness and documentation quality. This repository has no software implementation, test suite or deployment release gate; document its publishing and review process instead.
+## Monitoring addendum — 2026-12-15
 
-## Evidence policy
+- **PR #38 review:** `fix-dashboard-mobile-ui` → `new`, commit `6f25c81163cdd1206ae8f13b85a3a29c7e21e344`; governance run 49158892474 passed. PR remains open; review/owner acceptance is NOT VERIFIED.
+- **Markdown hygiene:** run 49205901604 failed MD009 for one trailing space at `docs/PROJECT_STATUS.md:60`; later new-branch runs 49205916923 and 49206033841 passed. Keep lint green on subsequent docs changes.
+- Existing critical governance work remains: add cloud to project registry; refresh seven-project progress data; complete onboarding; assign risk owners/scoring/dates; enforce owner-authorized promotion; verify detailed branch rules; reconcile cross-project dependencies.
 
-Link the exact file, issue, pull request, test run or CI run that proves each status. Do not mark skipped tests as passed. This scope does not authorize code, script, workflow, test, configuration or dependency changes.
+## Monitoring addendum — 2026-12-16
+
+- **High — dependency advisory triage:** workflow 49450316111 reported 6 npm vulnerabilities (3 low, 1 moderate, 2 high) during `npm ci`. The log did not include package/advisory details; run a full `npm audit`, identify affected direct/transitive packages, assign remediation and rerun governance CI. State: NOT VERIFIED.
+- **Documentation lint:** early 2026-12-15 runs failed MD012 in `docs/RELEASE_READINESS.md:23`; the spacing was corrected and final run 49450316111 passed Markdown lint and relative-link checks.
+- Scheduled main refresh 49369804803 passed at 00:43 IST. Final `new` head `d0c2037ee67aed8f70109aaba03603485b13551a` passed governance, registry/data-model and cross-project health-report jobs; change-control was skipped on this push run.
+- Critical governance work remains: add cloud to the authoritative project catalogue; refresh seven-project requirements-progress data; complete onboarding; assign risk owners/scoring/dates; enforce owner-authorized promotion; verify detailed branch rules; reconcile cross-project dependencies. PR #38 remains open and unchanged.
+
+## Update — 2026-12-19
+
+- PR #38 (`fix-dashboard-mobile-ui`, responsive dashboard and non-blocking report builds) was merged into `new` as `2e6046e` on 2026-12-17. On 2026-12-19 the owner lifted the documentation freeze (`scripts/docs/config.json` `freeze.active: false`, `liftedOn: 2026-12-19`) and asked for documentation to be synchronized with code.
+- **ORG-PW-09 (PR #38):** merged 2026-12-17 (`2e6046e`); no longer open.
+- **ORG-PW-04 (onboarding):** onboarding documents restored and rewritten in the `fix-docs-sync` pull request; pending review and merge.
+- **Dependency advisories:** full `npm audit` now identifies the 6 findings as `markdown-it` advisories through `markdownlint-cli2` 0.18.1 (development dependency only). Remediation needs a major upgrade to `markdownlint-cli2` 0.25.0 and owner approval. State: NOT VERIFIED.
+- **DEP-CONFIG-ASAA-SYNC:** Configuration's client on `new` now calls ASAA's `/api/v1/hr` and `/api/v1/administration` paths, which ASAA declares; the registry entry still says `planned` "until PR #39 is merged" and needs an authorized registry update.
+- Still open: add `cloud` to the registry (ORG-PW-01), refresh requirements-progress (ORG-PW-02), risk owners and scoring (ORG-PW-05), branch-rule verification (ORG-PW-07).
+
+## Monitoring addendum — 2026-12-19 (reporting window 2026-12-18)
+
+- **ORG-PW-09 — Current change:** PR #38 is merged to `new` (2026-12-17 01:52 IST), not open; owner acceptance and any promotion to dev/main remain NOT VERIFIED. Keep the change-control gate owner-controlled.
+- **ORG-PW-10 — Monitoring scope (High, BLOCKED):** reconcile the authoritative registry/reporting scope with all seven repositories plus the Vercel team/projects dashboard. Current `projects.json` lists six repositories and omits cloud; Vercel has five projects not represented in the registry. The monitor covered these scopes, but no JSON registry change was authorized.
