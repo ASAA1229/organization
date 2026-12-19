@@ -32,3 +32,12 @@ This repository is assessed as the documentation/governance repository. Do not t
 - **Documentation lint:** early 2026-12-15 runs failed MD012 in `docs/RELEASE_READINESS.md:23`; the spacing was corrected and final run 49450316111 passed Markdown lint and relative-link checks.
 - Scheduled main refresh 49369804803 passed at 00:43 IST. Final `new` head `d0c2037ee67aed8f70109aaba03603485b13551a` passed governance, registry/data-model and cross-project health-report jobs; change-control was skipped on this push run.
 - Critical governance work remains: add cloud to the authoritative project catalogue; refresh seven-project requirements-progress data; complete onboarding; assign risk owners/scoring/dates; enforce owner-authorized promotion; verify detailed branch rules; reconcile cross-project dependencies. PR #38 remains open and unchanged.
+
+## Update — 2026-12-19
+
+- PR #38 (`fix-dashboard-mobile-ui`, responsive dashboard and non-blocking report builds) was merged into `new` as `2e6046e` on 2026-12-17. On 2026-12-19 the owner lifted the documentation freeze (`scripts/docs/config.json` `freeze.active: false`, `liftedOn: 2026-12-19`) and asked for documentation to be synchronized with code.
+- **ORG-PW-09 (PR #38):** merged 2026-12-17 (`2e6046e`); no longer open.
+- **ORG-PW-04 (onboarding):** onboarding documents restored and rewritten in the `fix-docs-sync` pull request; pending review and merge.
+- **Dependency advisories:** full `npm audit` now identifies the 6 findings as `markdown-it` advisories through `markdownlint-cli2` 0.18.1 (development dependency only). Remediation needs a major upgrade to `markdownlint-cli2` 0.25.0 and owner approval. State: NOT VERIFIED.
+- **DEP-CONFIG-ASAA-SYNC:** Configuration's client on `new` now calls ASAA's `/api/v1/hr` and `/api/v1/administration` paths, which ASAA declares; the registry entry still says `planned` "until PR #39 is merged" and needs an authorized registry update.
+- Still open: add `cloud` to the registry (ORG-PW-01), refresh requirements-progress (ORG-PW-02), risk owners and scoring (ORG-PW-05), branch-rule verification (ORG-PW-07).

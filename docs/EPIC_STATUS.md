@@ -29,3 +29,7 @@ PR #38, dashboard mobile layout/non-blocking report builds, remains open. Govern
 ## Monitoring addendum — 2026-12-16
 
 No 2026-12-15 evidence crossed a governance-epic acceptance threshold. Overall remains **45.0%**: ORG-EPIC-01, 02 and 04 PARTIALLY COMPLETE; ORG-EPIC-03 NOT STARTED; ORG-EPIC-05 IMPLEMENTED BUT NOT VERIFIED. Scheduled refresh 49369804803 and final governance CI 49450316111 passed; registry validation and cross-project health reporting passed, but the registry still omits cloud and its progress data is stale. The final CI install log also reported 6 dependency vulnerabilities, including 2 high; package-level triage remains NOT VERIFIED. No epic state is upgraded.
+
+## Update — 2026-12-19
+
+PR #38 (`fix-dashboard-mobile-ui`, responsive dashboard and non-blocking report builds) was merged into `new` as `2e6046e` on 2026-12-17. On 2026-12-19 the owner lifted the documentation freeze (`scripts/docs/config.json` `freeze.active: false`, `liftedOn: 2026-12-19`) and asked for documentation to be synchronized with code. Overall remains **45.0%** until the documentation pull request is merged and reviewed. When it is, ORG-EPIC-03 (onboarding) has a documented onboarding path to assess (`onboarding/FRESHER_GUIDE.md`, `DEVELOPER_SETUP.md`, `CONTRIBUTION_GUIDE.md`, `DEVELOPMENT_WORKFLOW.md`), and ORG-EPIC-02 has registry-based profiles for all six registered repositories. `cloud` is still not registered.

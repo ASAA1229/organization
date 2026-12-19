@@ -57,7 +57,8 @@ These JSON registries are not modified by this documentation-only update. Their 
 ## Current-state snapshot
 
 - Repository: public, unarchived; default branch main.
-- Standard branches present: fix, test, new, dev, main.- Open issues: 0. Open PR: #38, head 6f25c81163cdd1206ae8f13b85a3a29c7e21e344, base new. GitHub releases: none.
+- Standard branches present: fix, test, new, dev, main.
+- Open issues: 0. Open PR: #38, head 6f25c81163cdd1206ae8f13b85a3a29c7e21e344, base new. GitHub releases: none.
 - Governance/docs validation passes on the inspected new head; current PR #38 governance CI passes.
 - No software deployment is applicable to this governance/documentation repository. Jenkins execution: NOT VERIFIED.
 
@@ -85,3 +86,11 @@ No governance registry JSON, scripts, workflows or implementation files were cha
 The same workflow's `npm ci` audit summary reported **6 vulnerabilities (3 low, 1 moderate, 2 high)**. Package-level advisory details were not emitted in the job log; remediation status is NOT VERIFIED and requires a full `npm audit` review. No issue or PR changed. PR #38 remains open and unchanged. The registry still covers six projects and omits cloud; requirements-progress remains dated 2026-11-30. The 45.0% score and five governance-epic states remain unchanged.
 
 **Current-state snapshot (2026-12-16 08:50 IST):** This repository remains documentation/governance only; no software deployment is applicable. No GitHub release is recorded. Owner/risk completeness, seven-project registry reconciliation, onboarding and authorized change control remain open.
+
+## Update — 2026-12-19
+
+PR #38 (`fix-dashboard-mobile-ui`, responsive dashboard and non-blocking report builds) was merged into `new` as `2e6046e` on 2026-12-17. On 2026-12-19 the owner lifted the documentation freeze (`scripts/docs/config.json` `freeze.active: false`, `liftedOn: 2026-12-19`) and asked for documentation to be synchronized with code. The `fix-docs-sync` pull request restores the required documents (README, overview, `organization/`, `onboarding/`, `architecture/`, `governance/*.md`, `reports/`, `projects/`) rewritten against the current registry and code, and regenerates the status documents with the tooling. Until it is merged and reviewed, the epic states and the 45.0% score above are unchanged.
+
+- Registry still lists six repositories; `cloud` is not registered. `requirements-progress.json` is still dated 2026-11-30.
+- `npm audit` on 2026-12-19: 6 vulnerabilities (3 low, 1 moderate, 2 high), all through the development dependency `markdownlint-cli2` 0.18.1 (`markdown-it` advisories). The fix offered is `markdownlint-cli2` 0.25.0, a major upgrade; not applied (dependency changes need owner approval). The tool only runs in CI and locally on repository Markdown.
+- Governance report run locally on 2026-12-19: gate fail, 3 errors, all Portfolio contract drift.
