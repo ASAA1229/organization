@@ -85,3 +85,10 @@ No governance registry JSON, scripts, workflows or implementation files were cha
 The same workflow's `npm ci` audit summary reported **6 vulnerabilities (3 low, 1 moderate, 2 high)**. Package-level advisory details were not emitted in the job log; remediation status is NOT VERIFIED and requires a full `npm audit` review. No issue or PR changed. PR #38 remains open and unchanged. The registry still covers six projects and omits cloud; requirements-progress remains dated 2026-11-30. The 45.0% score and five governance-epic states remain unchanged.
 
 **Current-state snapshot (2026-12-16 08:50 IST):** This repository remains documentation/governance only; no software deployment is applicable. No GitHub release is recorded. Owner/risk completeness, seven-project registry reconciliation, onboarding and authorized change control remain open.
+
+
+## Monitoring addendum — 2026-12-19 (reporting window 2026-12-18)
+
+- No qualifying commit, PR/issue change, merge, release or Actions run occurred within the 2026-12-18 reporting window. Current `new` head `2e6046ec` contains PR #38's dashboard/report-build change merged on 2026-12-17 at 01:52 IST; it is not promoted to main. PR #38 is no longer open. New-head governance CI #297 / run 49895990549 passed on 2026-12-17 at 01:52 IST. Main head `7082006e` remains unchanged; its latest scheduled refresh #1 / run 49369804803 was 2026-12-15 at 00:43 IST.
+- Governance data remains stale: `projects.json` lists six projects and omits cloud; `requirements-progress.json` is as of 2026-11-30 and contains six repositories; `risks.json` has 10 records with required owner/scoring/date fields missing; `dependencies.json` has 10 entries, all planned, and omits cloud.
+- The latest install log on new-head governance CI #297 reported 6 npm vulnerabilities (3 low, 1 moderate, 2 high); package-level advisory triage is NOT VERIFIED. Overall remains 45.0%; this repository is documentation/governance, not a coding-project progress score.
