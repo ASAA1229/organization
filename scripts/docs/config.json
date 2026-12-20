@@ -73,7 +73,7 @@
       "governance/POLICIES.md", "governance/DECISIONS.md", "governance/STANDARDS.md",
       "reports/ORGANIZATION_STATUS.md", "reports/PROJECT_STATUS.md", "reports/DEPENDENCY_REGISTER.md", "reports/DEVELOPMENT_CHECKPOINTS.md"
     ],
-    "projectDirs": ["ASAA", "JARVIS", "Templates", "Portfolio", "Configuration", "organization"],
+    "projectDirs": ["ASAA", "JARVIS", "Templates", "Configuration", "organization"],
     "projectsRoot": "projects",
     "projectFiles": ["README.md"],
     "indexFiles": ["README.md", "INDEX.md"]

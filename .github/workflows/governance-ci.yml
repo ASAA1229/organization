@@ -70,8 +70,6 @@ jobs:
         with: { repository: ASAA1229/JARVIS, ref: new, path: JARVIS, fetch-depth: 0 }
       - uses: actions/checkout@v5
         with: { repository: ASAA1229/Templates, ref: new, path: Templates, fetch-depth: 0 }
-      - uses: actions/checkout@v5
-        with: { repository: ASAA1229/Portfolio, ref: new, path: portfolio, fetch-depth: 0 }
       - name: Set up Node.js
         uses: actions/setup-node@v5
         with:

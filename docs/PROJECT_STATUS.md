@@ -22,7 +22,7 @@ Calculation: (3 × 0.50 + 0 + 0.75) / 5 = 45.0%. The old 22% estimate is histori
 | Epic | State | Evidence / remaining acceptance |
 |---|---|---|
 | ORG-EPIC-01 — Organization overview and operating model | PARTIALLY COMPLETE | Governance registry and RACI structures exist; named owners and decision records remain incomplete. |
-| ORG-EPIC-02 — Project knowledge catalogue | PARTIALLY COMPLETE | Registry covers six repositories but omits cloud; project-specific overviews/onboarding references are incomplete. |
+| ORG-EPIC-02 — Project knowledge catalogue | PARTIALLY COMPLETE | Registry covers five repositories but omits cloud; project-specific overviews/onboarding references are incomplete. |
 | ORG-EPIC-03 — Fresher and contributor onboarding | NOT STARTED | No complete onboarding path was present in the current Markdown inventory. |
 | ORG-EPIC-04 — Policies, standards and governance | PARTIALLY COMPLETE | Change-control rules and policy registries exist; promotion authorization failures and incomplete risk ownership remain. |
 | ORG-EPIC-05 — Organization-wide monitoring and reporting | IMPLEMENTED BUT NOT VERIFIED | Governance, registry, docs and cross-project report jobs pass; registry/progress data are stale and not owner-accepted. |
@@ -45,8 +45,8 @@ Calculation: (3 × 0.50 + 0 + 0.75) / 5 = 45.0%. The old 22% estimate is histori
 
 ## Registry and governance gaps
 
-- governance/registry/projects.json currently lists six repositories and omits cloud.
-- governance/registry/requirements-progress.json has asOf 2026-11-30 and covers six repositories; its baseline percentages are historical planning estimates.
+- governance/registry/projects.json currently lists five repositories and omits cloud (Portfolio removed on 2026-12-20 by owner directive).
+- governance/registry/requirements-progress.json has asOf 2026-11-30 and covers five repositories; its baseline percentages are historical planning estimates.
 - governance/evidence/evidence.json records reviewed tasks as development-agent evidence, not owner-reviewed acceptance.
 - governance/registry/risks.json has missing probability, impact, due date, residual risk and/or owner fields.
 - governance/registry/change-control.json requires owner-authorized-promotion and complete PR body sections; PR #35 did not satisfy these controls.
@@ -64,8 +64,8 @@ These JSON registries are not modified by this documentation-only update. Their 
 
 ## Highest-impact remaining work
 
-1. Add cloud to the authoritative project catalogue and refresh seven-project progress data through an authorized registry change.
-2. Reconcile requirements-progress to the current evidence and seven-repository scope.
+1. Add cloud to the authoritative project catalogue and refresh six-project progress data through an authorized registry change.
+2. Reconcile requirements-progress to the current evidence and six-repository scope.
 3. Complete contributor/fresher onboarding and project overview pages.
 4. Assign accountable owners and complete risk probability/impact/due-date/residual-risk fields.
 5. Enforce owner-authorized promotion and complete PR change-control sections before future promotions.
@@ -100,3 +100,17 @@ PR #38 (`fix-dashboard-mobile-ui`, responsive dashboard and non-blocking report 
 - No qualifying commit, PR/issue change, merge, release or Actions run occurred within the 2026-12-18 reporting window. Current `new` head `2e6046ec` contains PR #38's dashboard/report-build change merged on 2026-12-17 at 01:52 IST; it is not promoted to main. PR #38 is no longer open. New-head governance CI #297 / run 49895990549 passed on 2026-12-17 at 01:52 IST. Main head `7082006e` remains unchanged; its latest scheduled refresh #1 / run 49369804803 was 2026-12-15 at 00:43 IST.
 - Governance data remains stale: `projects.json` lists six projects and omits cloud; `requirements-progress.json` is as of 2026-11-30 and contains six repositories; `risks.json` has 10 records with required owner/scoring/date fields missing; `dependencies.json` has 10 entries, all planned, and omits cloud.
 - The latest install log on new-head governance CI #297 reported 6 npm vulnerabilities (3 low, 1 moderate, 2 high); package-level advisory triage is NOT VERIFIED. Overall remains 45.0%; this repository is documentation/governance, not a coding-project progress score.
+
+## Monitoring addendum — 2026-12-20 (reporting window 2026-12-19)
+
+- Previous-day governance/documentation activity: 12 commits; PR #39 (documentation freeze lifted and code/docs sync) merged at 13:57 IST, PR #40 (new → dev) merged at 15:14 IST, and PR #41 (dev → main) merged at 15:14 IST. No issue activity, GitHub release, or software deployment occurred.
+- Actions window: 15 runs — 4 governance CI successes, 9 governance CI failures, and 2 documentation-check failures. Main-head governance CI #50472317053 passed on SHA `2c540d4016`. New-head governance CI #50472252618 failed Change control on SHA `a284290a78`; Documentation checks #50472252569 failed because `reports/DEVELOPMENT_CHECKPOINTS.md` is stale. Dev-head governance CI #50472302186 also failed Change control and Documentation checks #50472302141 failed the same generated-report check.
+- Current snapshot: main `2c540d4016`, dev `a8c7094da8`, new `a284290a78`. Exact `fix` and `test` branches are absent; main/dev/new branch protection flags are true, but detailed classic rules remain NOT VERIFIED (GitHub integration 403; repository rulesets empty).
+- Progress remains 45.0%; epic states unchanged. Governance promotion/publication remains NO-GO.
+- Scope correction required: the authoritative registry still has six project entries and omits cloud. Portfolio remains an included project by owner instruction, but GitHub currently resolves it to `Guda-Abhishek/Portfolio`, outside the ASAA1229 organization. The registry must be reconciled to all seven monitored projects and the five Vercel projects through an owner-authorized JSON change; this monitor did not edit registry JSON.
+- Highest-priority remediation: regenerate the generated checkpoint report with `node scripts/docs/generate-status.mjs`, rerun documentation/governance CI, reconcile the project/Vercel registry, complete risk owner/scoring/date fields, and require owner authorization plus complete PR body sections before any promotion.
+
+## Evidence refinement — 2026-12-20 (branch protection inspection)
+
+- Across ASAA, JARVIS, Templates, Portfolio, organization and Configuration, the GitHub branch-detail API reports `protected=true` on main/dev/new but `required_status_checks.enforcement_level=off` with empty `contexts`/`checks`. Repository rulesets are empty. The full classic branch-protection endpoint returns 403 to this integration, so required review count, admin enforcement and push restrictions remain NOT VERIFIED.
+- cloud’s exact fix/test/new/dev/main branches are all `protected=false`; no repository rulesets exist. This is a confirmed fail-closed CI/review enforcement gap, not just a missing status report.

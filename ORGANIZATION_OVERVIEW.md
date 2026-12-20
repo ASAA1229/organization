@@ -6,7 +6,7 @@ ASAA1229 is the GitHub organization for the ASAA ecosystem. Its organization ide
 
 ## Registered repositories
 
-The authoritative project list is `governance/registry/projects.json`. It registers six repositories:
+The authoritative project list is `governance/registry/projects.json`. It registers five repositories:
 
 | Repository | Kind | Responsibilities (registry) | Profile |
 |---|---|---|---|
@@ -15,9 +15,12 @@ The authoritative project list is `governance/registry/projects.json`. It regist
 | ASAA | product | enterprise platform, identity lifecycle, workforce, finance workflows, reporting, ecosystem events | [profile](projects/ASAA/README.md) |
 | JARVIS | product | assistant, agent automation, voice, device sessions, AI gateway, CI artifact interfaces | [profile](projects/JARVIS/README.md) |
 | Templates | product | template authoring, generation, export, environment snapshot, CI artifact connectors | [profile](projects/Templates/README.md) |
-| Portfolio | product | profiles, media storage, AI introduction chat, publishing | [profile](projects/Portfolio/README.md) |
 
 The GitHub organization also has a `cloud` repository. It is **not** in the registry yet, so the governance engine does not inventory, score or report it. Adding it needs a registry change through a pull request into `new` (pending work ORG-PW-01 in [docs/PENDING_WORK_REGISTER.md](docs/PENDING_WORK_REGISTER.md)).
+
+## Changes
+
+- Portfolio removed from the organisation on 2026-12-20 by owner directive.
 
 ## Operating model in brief
 

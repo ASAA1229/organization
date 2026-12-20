@@ -6,7 +6,7 @@ Welcome to ASAA1229. This guide takes a new developer from repository access to 
 
 ## 1. Understand the organization
 
-Read the [organization overview](../ORGANIZATION_OVERVIEW.md) and the [operating model](../organization/OPERATING_MODEL.md). The registry lists six repositories: four products (ASAA, JARVIS, Templates, Portfolio) and two shared foundations (organization, Configuration). A seventh repository, `cloud`, exists but is not registered yet.
+Read the [organization overview](../ORGANIZATION_OVERVIEW.md) and the [operating model](../organization/OPERATING_MODEL.md). The registry lists five repositories: three products (ASAA, JARVIS, Templates) and two shared foundations (organization, Configuration). A sixth repository, `cloud`, exists but is not registered yet.
 
 ## 2. Choose a project
 
@@ -15,7 +15,6 @@ Read the [organization overview](../ORGANIZATION_OVERVIEW.md) and the [operating
 | Enterprise workflows, APIs | [ASAA](../projects/ASAA/README.md) | React and Vite web portal, Python API (`apps/ap-api`), PostgreSQL |
 | AI assistants, automation, TypeScript | [JARVIS](../projects/JARVIS/README.md) | Node, TypeScript, Ollama, Android app |
 | Internal developer tooling | [Templates](../projects/Templates/README.md) | npm workspaces, TypeScript API and web, PostgreSQL |
-| Front-end, content, design | [Portfolio](../projects/Portfolio/README.md) | React, Vite, TypeScript |
 | Identity, policy, endpoints | [Configuration](../projects/Configuration/README.md) | Node standard library, Keycloak, .NET Windows agent |
 | Governance, reporting, docs | [organization](../projects/organization/README.md) | Node scripts, JSON registry, Markdown |
 
