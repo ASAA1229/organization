@@ -55,3 +55,8 @@ This repository is assessed as the documentation/governance repository. Do not t
 - **Critical — change control (BLOCKED):** PR #41’s Change control job failed because the promotion lacked `owner-authorized-promotion` and complete required body sections; the PR nevertheless merged. Require a fresh owner-authorized check before future promotions and verify fail-closed enforcement.
 - **High — governance data quality (BLOCKED):** refresh requirements-progress data and complete risk owner, probability, impact, trigger, due-date and residual-risk fields.
 - Current branch evidence: main `2c540d4016` governance CI #50472317053 passed; dev `a8c7094da8` and new `a284290a78` have Change control failures; docs-check runs #50472302141/#50472252569 fail on the stale generated checkpoint. Overall progress remains 45.0%.
+
+## Evidence refinement — 2026-12-20 (branch protection inspection)
+
+- Across ASAA, JARVIS, Templates, Portfolio, organization and Configuration, the GitHub branch-detail API reports `protected=true` on main/dev/new but `required_status_checks.enforcement_level=off` with empty `contexts`/`checks`. Repository rulesets are empty. The full classic branch-protection endpoint returns 403 to this integration, so required review count, admin enforcement and push restrictions remain NOT VERIFIED.
+- cloud’s exact fix/test/new/dev/main branches are all `protected=false`; no repository rulesets exist. This is a confirmed fail-closed CI/review enforcement gap, not just a missing status report.
