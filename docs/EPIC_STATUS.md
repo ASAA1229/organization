@@ -43,3 +43,8 @@ PR #38 (`fix-dashboard-mobile-ui`, responsive dashboard and non-blocking report 
 Overall remains **45.0%**. ORG-EPIC-01/02/04 remain PARTIALLY COMPLETE (0.50), ORG-EPIC-03 remains NOT STARTED (0.00), and ORG-EPIC-05 remains IMPLEMENTED BUT NOT VERIFIED (0.75). No epic crossed an acceptance threshold.
 
 Evidence: PR #39 (docs sync), #40 (new → dev), and #41 (dev → main) merged on 2026-12-19. Main governance CI #50472317053 passed. New-head Change control #50472252618 failed for missing owner authorization/required PR body sections; Documentation checks #50472252569 failed because generated `reports/DEVELOPMENT_CHECKPOINTS.md` was stale. Current project registry still omits cloud and must be reconciled to the owner’s seven-project scope, including Portfolio’s current canonical repository outside the org.
+
+## Evidence refinement — 2026-12-20 (branch protection inspection)
+
+- Across ASAA, JARVIS, Templates, Portfolio, organization and Configuration, the GitHub branch-detail API reports `protected=true` on main/dev/new but `required_status_checks.enforcement_level=off` with empty `contexts`/`checks`. Repository rulesets are empty. The full classic branch-protection endpoint returns 403 to this integration, so required review count, admin enforcement and push restrictions remain NOT VERIFIED.
+- cloud’s exact fix/test/new/dev/main branches are all `protected=false`; no repository rulesets exist. This is a confirmed fail-closed CI/review enforcement gap, not just a missing status report.
