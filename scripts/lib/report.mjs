@@ -18,7 +18,7 @@ import { contractsReport } from './contracts.mjs';
 
 export const GOVERNANCE_REPORT_SCHEMA = 'asaa.governance.report.v1';
 
-const CONFIG_REPO_NAMES = { ASAA: 'asaa', JARVIS: 'jarvis', Templates: 'templates', Portfolio: 'portfolio', configuration: 'configuration' };
+const CONFIG_REPO_NAMES = { ASAA: 'asaa', JARVIS: 'jarvis', Templates: 'templates', configuration: 'configuration' };
 
 // Loads the Configuration policy report from a file, or runs Configuration's check-all in the sibling checkout.
 export function loadConfigurationReport({ file = null, root = WORKSPACE_ROOT, run = true } = {}) {

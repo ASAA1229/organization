@@ -37,7 +37,7 @@
 - **Objective:** Consolidate project health, epics, pending work, testing, DevOps and release readiness.
 - **State:** IMPLEMENTED BUT NOT VERIFIED
 - **Evidence:** Documentation run 49024012135, governance run 49024008078 and cross-project health/risk job in 49024012117 passed. Current PR #38 governance run 49158892474 passed.
-- **Remaining:** Refresh stale six-project registries to seven projects, owner-review evidence and complete daily report reconciliation.
+- **Remaining:** Refresh stale registries to the six current repositories (add cloud), owner-review evidence and complete daily report reconciliation.
 
 ## Completion rule
 

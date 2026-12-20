@@ -6,16 +6,16 @@
 
 | ID | Priority | Area | Pending work | State | Evidence / acceptance required |
 |---|---|---|---|---|---|
-| ORG-PW-01 | Critical | Project registry | Add cloud to the authoritative seven-project registry through an authorized JSON change. | BLOCKED | projects.json currently lists ASAA, JARVIS, Templates, Portfolio, organization and Configuration only. JSON was not modified in this documentation-only pass. |
-| ORG-PW-02 | Critical | Progress registry | Reconcile requirements-progress.json with current evidence and all seven repositories. | BLOCKED | asOf is 2026-11-30 and repository list contains six projects; baseline estimates are historical. |
-| ORG-PW-03 | High | Knowledge catalogue | Complete project-specific overview, scope, features, epics and architecture references. | PARTIALLY COMPLETE | Current Markdown inventory is limited; seven-project catalogue is incomplete. |
+| ORG-PW-01 | Critical | Project registry | Add cloud to the authoritative six-project registry through an authorized JSON change. | BLOCKED | projects.json currently lists ASAA, JARVIS, Templates, organization and Configuration only (Portfolio removed from the organisation on 2026-12-20 by owner directive). |
+| ORG-PW-02 | Critical | Progress registry | Reconcile requirements-progress.json with current evidence and all six repositories. | BLOCKED | asOf is 2026-11-30 and repository list contains five projects; baseline estimates are historical. |
+| ORG-PW-03 | High | Knowledge catalogue | Complete project-specific overview, scope, features, epics and architecture references. | PARTIALLY COMPLETE | Current Markdown inventory is limited; six-project catalogue is incomplete. |
 | ORG-PW-04 | High | Onboarding | Create contributor/fresher onboarding, access and contribution path. | NOT STARTED | No complete onboarding path found. |
 | ORG-PW-05 | Critical | Ownership / risks | Assign accountable owners and complete probability, impact, trigger, due date and residual-risk fields. | BLOCKED | risks.json contains null owner/scoring/date fields; evidence records are not owner-reviewed. |
 | ORG-PW-06 | Critical | Change control | Require owner-authorized-promotion and complete PR body sections before promotion. | BLOCKED | PR #35 run 49024012117 failed for missing label and body fields, then PR was merged. |
 | ORG-PW-07 | High | Branch governance | Verify detailed protection rules and required reviews/status checks for all standard branches. | NOT VERIFIED | Branch protected flags are not proof of detailed rules. |
 | ORG-PW-08 | Medium | Cross-project dependencies | Reconcile Configuration-to-ASAA sync and CI artifact contract status. | PARTIALLY COMPLETE | dependencies.json still marks these dependencies planned. |
 | ORG-PW-09 | Medium | Current change | Review PR #38's merge into `new` and obtain owner acceptance before promotion to dev/main. | IMPLEMENTED BUT NOT VERIFIED | PR #38 merged to `new` on 2026-12-17 01:52 IST; it is not promoted to main and owner acceptance is NOT VERIFIED. |
-| ORG-PW-10 | High | Monitoring scope | Reconcile the authoritative registry/reporting scope with all seven repositories plus the Vercel team/projects dashboard. | BLOCKED | `projects.json` lists six repositories and omits cloud; Vercel has five projects not represented in the registry. The monitor covered these scopes, but no JSON registry change was authorized. |
+| ORG-PW-10 | High | Monitoring scope | Reconcile the authoritative registry/reporting scope with all six repositories plus the Vercel team/projects dashboard. | BLOCKED | `projects.json` lists five repositories and omits cloud; Vercel has five projects not represented in the registry. The monitor covered these scopes, but no JSON registry change was authorized. |
 
 ## Scope boundary
 

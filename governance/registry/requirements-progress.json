@@ -14,7 +14,6 @@
     "ASAA": 59,
     "JARVIS": 61,
     "Templates": 69,
-    "Portfolio": 61,
     "organization": 35,
     "Configuration": 15
   },
@@ -23,7 +22,6 @@
     "ASAA": "HR, payroll, leave, AP/procurement, reports and PostgreSQL migration tests (PRs 25-38) are merged with API, Web and PostgreSQL CI green; release, live integration and Configuration paths remain open.",
     "JARVIS": "Studio, VS Code and browser editions, RAG, language, research, memory layers, approvals and multi-LLM (PRs 89-107) are merged with CI green; device acceptance, live integration and owner GO remain open.",
     "Templates": "Little changed in verified evidence since the earlier estimate: SSO and hardening merged, CI green, but certification, multi-stack, UAT and release are still open.",
-    "Portfolio": "AI usage budget, JARVIS gateway tests, image and restore work (PRs 33-47) merged with CI green; hosted R2, staging, manual accessibility and sign-off are still open.",
     "organization": "Earlier figure predates the governance model, checkpoints, registers, dashboard and docs set; branch protection, named owners, integration tests and owner acceptance are still open.",
     "Configuration": "Earlier figure covered policy checks only; the endpoint platform (core, server, web, Windows agent; PRs 21-30) is merged, but only the policy checks run in CI and nothing is accepted."
   },
@@ -31,7 +29,6 @@
     "ASAA",
     "JARVIS",
     "Templates",
-    "Portfolio",
     "organization",
     "Configuration"
   ],
@@ -142,29 +139,6 @@
         "date": "2026-11-24",
         "runId": 45449175664,
         "headSha": "e4a70914c53ce1337f5f03fdc0a7389616597184"
-      }
-    },
-    "Portfolio": {
-      "Portfolio CI and Artifact Integrity": {
-        "conclusion": "success",
-        "sha": "c43783b",
-        "date": "2026-11-30",
-        "runId": 46392394652,
-        "headSha": "c43783b6d9229f16e67e4a20bd6a32c35f3402e5"
-      },
-      "Verify portfolio": {
-        "conclusion": "failure",
-        "sha": "5d40c43",
-        "date": "2026-11-24",
-        "runId": 45448694642,
-        "headSha": "5d40c436abe5844e42d15bf340822b9e7dc9a757"
-      },
-      "Organization gates": {
-        "conclusion": "failure",
-        "sha": "5d40c43",
-        "date": "2026-11-24",
-        "runId": 45448695127,
-        "headSha": "5d40c436abe5844e42d15bf340822b9e7dc9a757"
       }
     }
   },
@@ -622,7 +596,7 @@
       "repo": "ASAA",
       "area": "Ecosystem",
       "dimension": "integration",
-      "title": "Live cross-project run with JARVIS, Templates and Portfolio producing events into ASAA",
+      "title": "Live cross-project run with JARVIS and Templates producing events into ASAA",
       "weight": 3,
       "state": "not-implemented",
       "evidence": []
@@ -1098,20 +1072,6 @@
       ]
     },
     {
-      "id": "JRV-I02",
-      "repo": "JARVIS",
-      "area": "Ecosystem",
-      "dimension": "integration",
-      "title": "Portfolio chat contract through the site AI gateway",
-      "weight": 3,
-      "state": "tested",
-      "evidence": [
-        "pr:JARVIS#107",
-        "test:JARVIS:test/gateway_portfolio_contract.test.ts",
-        "ci:JARVIS:JARVIS CI"
-      ]
-    },
-    {
       "id": "JRV-I03",
       "repo": "JARVIS",
       "area": "Ecosystem",
@@ -1143,7 +1103,7 @@
       "repo": "JARVIS",
       "area": "Ecosystem",
       "dimension": "integration",
-      "title": "Live cross-project run (ASAA, Portfolio, Templates against a running JARVIS)",
+      "title": "Live cross-project run (ASAA and Templates against a running JARVIS)",
       "weight": 3,
       "state": "not-implemented",
       "evidence": []
@@ -1595,362 +1555,6 @@
       ]
     },
     {
-      "id": "PRT-D01",
-      "repo": "Portfolio",
-      "area": "Public site",
-      "dimension": "development",
-      "title": "Four profile-specific public experiences with SEO and JSON-LD",
-      "weight": 4,
-      "state": "tested",
-      "evidence": [
-        "pr:Portfolio#46",
-        "test:Portfolio:src/test/viewer-profiles.test.ts",
-        "test:Portfolio:src/test/seo.test.ts",
-        "test:Portfolio:src/test/published-seo-http.test.ts",
-        "ci:Portfolio:Portfolio CI and Artifact Integrity"
-      ]
-    },
-    {
-      "id": "PRT-D02",
-      "repo": "Portfolio",
-      "area": "Admin CMS",
-      "dimension": "development",
-      "title": "Owner Admin CMS: content, personas, publication history",
-      "weight": 4,
-      "state": "tested",
-      "evidence": [
-        "test:Portfolio:src/test/cms-admin-flow.test.ts",
-        "test:Portfolio:src/test/cms-profile-matrix.test.ts",
-        "ci:Portfolio:Portfolio CI and Artifact Integrity"
-      ]
-    },
-    {
-      "id": "PRT-D03",
-      "repo": "Portfolio",
-      "area": "Admin CMS",
-      "dimension": "development",
-      "title": "Image upload validation and lifecycle",
-      "weight": 3,
-      "state": "tested",
-      "evidence": [
-        "pr:Portfolio#44",
-        "test:Portfolio:src/test/image-failure-paths.test.ts",
-        "test:Portfolio:src/test/image-resource-lifecycle.test.ts",
-        "ci:Portfolio:Portfolio CI and Artifact Integrity"
-      ]
-    },
-    {
-      "id": "PRT-D04",
-      "repo": "Portfolio",
-      "area": "Admin CMS",
-      "dimension": "development",
-      "title": "Private resume storage, publish and history (R2 contract)",
-      "weight": 3,
-      "state": "tested",
-      "evidence": [
-        "test:Portfolio:src/test/resume-publish-history.test.ts",
-        "test:Portfolio:src/test/storage-r2-contract.test.ts",
-        "test:Portfolio:src/test/miniflare-r2.test.ts",
-        "ci:Portfolio:Portfolio CI and Artifact Integrity"
-      ]
-    },
-    {
-      "id": "PRT-D05",
-      "repo": "Portfolio",
-      "area": "Admin CMS",
-      "dimension": "development",
-      "title": "Admin authentication, SSO and audit",
-      "weight": 3,
-      "state": "tested",
-      "evidence": [
-        "test:Portfolio:src/test/admin-auth-routes.test.ts",
-        "test:Portfolio:src/test/admin-sso.test.ts",
-        "test:Portfolio:src/test/admin-security-matrix.test.ts",
-        "ci:Portfolio:Portfolio CI and Artifact Integrity"
-      ]
-    },
-    {
-      "id": "PRT-D06",
-      "repo": "Portfolio",
-      "area": "AI chat",
-      "dimension": "development",
-      "title": "Profile-grounded AI chat via JARVIS with usage budget and offline fallback",
-      "weight": 4,
-      "state": "tested",
-      "evidence": [
-        "pr:Portfolio#33",
-        "test:Portfolio:src/test/chat-api.test.ts",
-        "test:Portfolio:src/test/ai-intro.test.tsx",
-        "file:Portfolio:src/lib/ai-usage.ts",
-        "ci:Portfolio:Portfolio CI and Artifact Integrity"
-      ]
-    },
-    {
-      "id": "PRT-D07",
-      "repo": "Portfolio",
-      "area": "Operations features",
-      "dimension": "development",
-      "title": "Backup, restore and storage recovery",
-      "weight": 2,
-      "state": "tested",
-      "evidence": [
-        "pr:Portfolio#47",
-        "test:Portfolio:src/test/admin-backup.test.ts",
-        "test:Portfolio:src/test/storage-recovery.test.ts",
-        "ci:Portfolio:Portfolio CI and Artifact Integrity"
-      ]
-    },
-    {
-      "id": "PRT-D08",
-      "repo": "Portfolio",
-      "area": "Accessibility",
-      "dimension": "development",
-      "title": "Accessibility of public pages (automated checks; no manual review)",
-      "weight": 2,
-      "state": "partial",
-      "fraction": 0.6,
-      "evidence": [
-        "test:Portfolio:src/test/a11y-pages.test.tsx",
-        "test:Portfolio:scripts/browser-audit.mjs"
-      ],
-      "note": "INP above target per README; manual accessibility review not done."
-    },
-    {
-      "id": "PRT-T01",
-      "repo": "Portfolio",
-      "area": "Unit and integration",
-      "dimension": "testing",
-      "title": "Vitest suite (about 60 test files) and on-site change detection in CI",
-      "weight": 5,
-      "state": "tested",
-      "evidence": [
-        "test:Portfolio:src/test/secret-leak-guard.test.ts",
-        "test:Portfolio:scripts/on-site-change-detection.test.mjs",
-        "ci:Portfolio:Portfolio CI and Artifact Integrity"
-      ]
-    },
-    {
-      "id": "PRT-T02",
-      "repo": "Portfolio",
-      "area": "Browser",
-      "dimension": "testing",
-      "title": "Playwright E2E and browser audit in CI",
-      "weight": 3,
-      "state": "tested",
-      "evidence": [
-        "test:Portfolio:e2e/admin.spec.ts",
-        "test:Portfolio:e2e/admin-profiles.spec.ts",
-        "ci:Portfolio:Portfolio CI and Artifact Integrity"
-      ]
-    },
-    {
-      "id": "PRT-T03",
-      "repo": "Portfolio",
-      "area": "Security",
-      "dimension": "testing",
-      "title": "Security headers, request limits and secret-leak guard",
-      "weight": 3,
-      "state": "tested",
-      "evidence": [
-        "test:Portfolio:src/test/public-security-headers.test.ts",
-        "test:Portfolio:src/test/request-body-limit.test.ts",
-        "test:Portfolio:src/test/secret-leak-guard.test.ts",
-        "ci:Portfolio:Portfolio CI and Artifact Integrity"
-      ]
-    },
-    {
-      "id": "PRT-T04",
-      "repo": "Portfolio",
-      "area": "Acceptance",
-      "dimension": "testing",
-      "title": "Hosted R2 acceptance",
-      "weight": 3,
-      "state": "not-implemented",
-      "evidence": []
-    },
-    {
-      "id": "PRT-T05",
-      "repo": "Portfolio",
-      "area": "Acceptance",
-      "dimension": "testing",
-      "title": "Manual accessibility review and owner sign-off",
-      "weight": 2,
-      "state": "not-implemented",
-      "evidence": []
-    },
-    {
-      "id": "PRT-T06",
-      "repo": "Portfolio",
-      "area": "Performance",
-      "dimension": "testing",
-      "title": "Performance budgets (INP measured, still above target)",
-      "weight": 2,
-      "state": "partial",
-      "fraction": 0.5,
-      "evidence": [
-        "file:Portfolio:scripts/bundle-budget.mjs",
-        "file:Portfolio:scripts/performance-budget.json"
-      ]
-    },
-    {
-      "id": "PRT-O01",
-      "repo": "Portfolio",
-      "area": "CI",
-      "dimension": "devops",
-      "title": "CI and artifact integrity: typecheck, lint, tests, build, budget, E2E, browser audit",
-      "weight": 5,
-      "state": "tested",
-      "evidence": [
-        "file:Portfolio:.github/workflows/verify-portfolio.yml",
-        "file:Portfolio:.github/workflows/artifact-integrity.yml",
-        "ci:Portfolio:Portfolio CI and Artifact Integrity"
-      ]
-    },
-    {
-      "id": "PRT-O02",
-      "repo": "Portfolio",
-      "area": "Deployment",
-      "dimension": "devops",
-      "title": "Cloudflare dry-run and local production release scripts",
-      "weight": 3,
-      "state": "implemented-untested",
-      "evidence": [
-        "file:Portfolio:scripts/cf-dry-run.mjs",
-        "file:Portfolio:scripts/local-prod.mjs",
-        "file:Portfolio:scripts/release-local.mjs"
-      ]
-    },
-    {
-      "id": "PRT-O03",
-      "repo": "Portfolio",
-      "area": "Operations",
-      "dimension": "devops",
-      "title": "Health endpoint, environment check and verified restore",
-      "weight": 3,
-      "state": "tested",
-      "evidence": [
-        "pr:Portfolio#47",
-        "test:Portfolio:src/test/health-and-log.test.ts",
-        "test:Portfolio:src/test/env-check.test.ts",
-        "ci:Portfolio:Portfolio CI and Artifact Integrity"
-      ]
-    },
-    {
-      "id": "PRT-O04",
-      "repo": "Portfolio",
-      "area": "Operations",
-      "dimension": "devops",
-      "title": "Release integrity: SBOM, policy signature, customer verifier",
-      "weight": 3,
-      "state": "tested",
-      "evidence": [
-        "file:Portfolio:scripts/artifact-integrity.mjs",
-        "file:Portfolio:scripts/policy-signature.mjs",
-        "file:Portfolio:scripts/customer-release-verifier.mjs",
-        "ci:Portfolio:Portfolio CI and Artifact Integrity"
-      ]
-    },
-    {
-      "id": "PRT-O05",
-      "repo": "Portfolio",
-      "area": "Deployment",
-      "dimension": "devops",
-      "title": "Staging deployment and hosted R2 operation",
-      "weight": 4,
-      "state": "not-implemented",
-      "evidence": []
-    },
-    {
-      "id": "PRT-I01",
-      "repo": "Portfolio",
-      "area": "Ecosystem",
-      "dimension": "integration",
-      "title": "JARVIS gateway client (resolveAiProvider) with mock-server and contract tests",
-      "weight": 4,
-      "state": "tested",
-      "evidence": [
-        "file:Portfolio:src/lib/ai-provider.ts",
-        "test:Portfolio:src/test/jarvis-mock-server.test.ts",
-        "test:Portfolio:src/test/chat-gateway-contract.test.ts",
-        "pr:Portfolio#45",
-        "ci:Portfolio:Portfolio CI and Artifact Integrity"
-      ]
-    },
-    {
-      "id": "PRT-I02",
-      "repo": "Portfolio",
-      "area": "Ecosystem",
-      "dimension": "integration",
-      "title": "ASAA event producer with client credentials and service manifest",
-      "weight": 3,
-      "state": "tested",
-      "evidence": [
-        "file:Portfolio:src/lib/asaa-events.ts",
-        "test:Portfolio:src/test/asaa-events.test.ts",
-        "test:Portfolio:src/test/service-manifest.test.ts",
-        "ci:Portfolio:Portfolio CI and Artifact Integrity"
-      ]
-    },
-    {
-      "id": "PRT-I03",
-      "repo": "Portfolio",
-      "area": "Ecosystem",
-      "dimension": "integration",
-      "title": "Admin single sign-on against the shared realm (portfolio-admin)",
-      "weight": 2,
-      "state": "tested",
-      "evidence": [
-        "file:Portfolio:src/lib/admin-sso.ts",
-        "test:Portfolio:src/test/admin-sso.test.ts",
-        "ci:Portfolio:Portfolio CI and Artifact Integrity"
-      ]
-    },
-    {
-      "id": "PRT-I04",
-      "repo": "Portfolio",
-      "area": "Ecosystem",
-      "dimension": "integration",
-      "title": "Live cross-project run against a running JARVIS and ASAA",
-      "weight": 3,
-      "state": "not-implemented",
-      "evidence": []
-    },
-    {
-      "id": "PRT-R01",
-      "repo": "Portfolio",
-      "area": "Release",
-      "dimension": "release",
-      "title": "Owner acceptance and release decision (README: NOT ACCEPTED / NO-GO)",
-      "weight": 5,
-      "state": "not-implemented",
-      "evidence": []
-    },
-    {
-      "id": "PRT-R02",
-      "repo": "Portfolio",
-      "area": "Release",
-      "dimension": "release",
-      "title": "Release gate scripts (disposition, release index, verifier)",
-      "weight": 3,
-      "state": "partial",
-      "fraction": 0.5,
-      "evidence": [
-        "file:Portfolio:scripts/release-disposition.mjs",
-        "file:Portfolio:scripts/release-index.mjs",
-        "file:Portfolio:docs/RELEASE_READINESS.md"
-      ]
-    },
-    {
-      "id": "PRT-R03",
-      "repo": "Portfolio",
-      "area": "Release",
-      "dimension": "release",
-      "title": "Upload-security and runtime acceptance on a hosted environment",
-      "weight": 2,
-      "state": "not-implemented",
-      "evidence": []
-    },
-    {
       "id": "CFG-D01",
       "repo": "Configuration",
       "area": "Policy and environment",
@@ -2207,7 +1811,7 @@
       "repo": "Configuration",
       "area": "Ecosystem",
       "dimension": "integration",
-      "title": "Shared Keycloak realm clients for ASAA, JARVIS, Templates and Portfolio (portal, API, events, identity sync)",
+      "title": "Shared Keycloak realm clients for ASAA, JARVIS and Templates (portal, API, events, identity sync)",
       "weight": 4,
       "state": "implemented-untested",
       "evidence": [
@@ -2342,7 +1946,7 @@
       "repo": "organization",
       "area": "Documentation",
       "dimension": "development",
-      "title": "Six project profiles, architecture, integration register and onboarding verified against each repo",
+      "title": "Project profiles, architecture, integration register and onboarding verified against each repo",
       "weight": 4,
       "state": "partial",
       "fraction": 0.65,
@@ -2555,7 +2159,7 @@
       "repo": "organization",
       "area": "Integration tests",
       "dimension": "testing",
-      "title": "Cross-repository integration test run (ASAA, JARVIS, Templates, Portfolio, Configuration together)",
+      "title": "Cross-repository integration test run (ASAA, JARVIS, Templates, Configuration together)",
       "weight": 3,
       "state": "not-implemented",
       "evidence": []
@@ -2635,10 +2239,6 @@
     "Templates": {
       "sha": "a770600c5006ba9d7c1183d71c42f55ea76a4da6",
       "checkedAt": "2026-11-30T19:26:43.222Z"
-    },
-    "Portfolio": {
-      "sha": "c43783b6d9229f16e67e4a20bd6a32c35f3402e5",
-      "checkedAt": "2026-11-30T19:26:46.484Z"
     }
   }
 }

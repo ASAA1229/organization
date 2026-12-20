@@ -18,7 +18,7 @@
 
 ## Release decision
 
-Do not treat governance CI success as approval to promote. Reconcile the seven-project registry and progress data, complete owner/risk fields, review PR #38 and enforce owner authorization before future promotion. No branch promotion, merge, deployment or registry JSON change was performed by this monitor.
+Do not treat governance CI success as approval to promote. Reconcile the six-project registry and progress data, complete owner/risk fields, review PR #38 and enforce owner authorization before future promotion. No branch promotion, merge, deployment or registry JSON change was performed by this monitor.
 
 ## Monitoring addendum — 2026-12-15
 

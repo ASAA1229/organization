@@ -9,6 +9,5 @@ One profile per repository registered in `governance/registry/projects.json`. Ba
 | ASAA | product | [profile](ASAA/README.md) | 64% |
 | JARVIS | product | [profile](JARVIS/README.md) | 76% |
 | Templates | product | [profile](Templates/README.md) | 74% |
-| Portfolio | product | [profile](Portfolio/README.md) | 68% |
 
 The `cloud` repository has no profile because it is not registered. Cross-project links: [project integrations](../architecture/PROJECT_INTEGRATIONS.md).

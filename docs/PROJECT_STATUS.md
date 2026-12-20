@@ -22,7 +22,7 @@ Calculation: (3 × 0.50 + 0 + 0.75) / 5 = 45.0%. The old 22% estimate is histori
 | Epic | State | Evidence / remaining acceptance |
 |---|---|---|
 | ORG-EPIC-01 — Organization overview and operating model | PARTIALLY COMPLETE | Governance registry and RACI structures exist; named owners and decision records remain incomplete. |
-| ORG-EPIC-02 — Project knowledge catalogue | PARTIALLY COMPLETE | Registry covers six repositories but omits cloud; project-specific overviews/onboarding references are incomplete. |
+| ORG-EPIC-02 — Project knowledge catalogue | PARTIALLY COMPLETE | Registry covers five repositories but omits cloud; project-specific overviews/onboarding references are incomplete. |
 | ORG-EPIC-03 — Fresher and contributor onboarding | NOT STARTED | No complete onboarding path was present in the current Markdown inventory. |
 | ORG-EPIC-04 — Policies, standards and governance | PARTIALLY COMPLETE | Change-control rules and policy registries exist; promotion authorization failures and incomplete risk ownership remain. |
 | ORG-EPIC-05 — Organization-wide monitoring and reporting | IMPLEMENTED BUT NOT VERIFIED | Governance, registry, docs and cross-project report jobs pass; registry/progress data are stale and not owner-accepted. |
@@ -45,8 +45,8 @@ Calculation: (3 × 0.50 + 0 + 0.75) / 5 = 45.0%. The old 22% estimate is histori
 
 ## Registry and governance gaps
 
-- governance/registry/projects.json currently lists six repositories and omits cloud.
-- governance/registry/requirements-progress.json has asOf 2026-11-30 and covers six repositories; its baseline percentages are historical planning estimates.
+- governance/registry/projects.json currently lists five repositories and omits cloud (Portfolio removed on 2026-12-20 by owner directive).
+- governance/registry/requirements-progress.json has asOf 2026-11-30 and covers five repositories; its baseline percentages are historical planning estimates.
 - governance/evidence/evidence.json records reviewed tasks as development-agent evidence, not owner-reviewed acceptance.
 - governance/registry/risks.json has missing probability, impact, due date, residual risk and/or owner fields.
 - governance/registry/change-control.json requires owner-authorized-promotion and complete PR body sections; PR #35 did not satisfy these controls.
@@ -64,8 +64,8 @@ These JSON registries are not modified by this documentation-only update. Their 
 
 ## Highest-impact remaining work
 
-1. Add cloud to the authoritative project catalogue and refresh seven-project progress data through an authorized registry change.
-2. Reconcile requirements-progress to the current evidence and seven-repository scope.
+1. Add cloud to the authoritative project catalogue and refresh six-project progress data through an authorized registry change.
+2. Reconcile requirements-progress to the current evidence and six-repository scope.
 3. Complete contributor/fresher onboarding and project overview pages.
 4. Assign accountable owners and complete risk probability/impact/due-date/residual-risk fields.
 5. Enforce owner-authorized promotion and complete PR change-control sections before future promotions.

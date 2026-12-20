@@ -22,7 +22,7 @@ Accountable: organization-owner. Responsible: project-owner (no named holder). C
 
 | Direction | Dependency | Counterpart | Status |
 |---|---|---|---|
-| provides | DEP-EVENTS | JARVIS, Templates, Portfolio | active-in-code |
+| provides | DEP-EVENTS | JARVIS, Templates | active-in-code |
 | provides | DEP-CONFIG-ASAA-SYNC | Configuration | planned |
 | consumes | DEP-POLICY-GATE | Configuration | active-in-code |
 | consumes | DEP-IDENTITY | Configuration | active-in-code |
