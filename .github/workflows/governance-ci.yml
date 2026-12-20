@@ -24,7 +24,8 @@ jobs:
       - name: Validate repository governance
         run: node scripts/validate-governance.mjs
       - name: Run governance tests
-        run: node --test scripts/validate-governance.test.mjs
+        # Every governance unit test (validation, registry, change control, dashboard), not a hand-picked subset.
+        run: node --test scripts/*.test.mjs
       - name: Validate governance data model
         run: node scripts/governance.mjs model
       - name: Validate registry data

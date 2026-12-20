@@ -1955,7 +1955,8 @@
         "pr:organization#21",
         "pr:organization#22",
         "file:organization:projects/README.md",
-        "file:organization:projects/ASAA/ARCHITECTURE.md"
+        "file:organization:projects/ASAA/README.md",
+        "file:organization:architecture/PROJECT_INTEGRATIONS.md"
       ],
       "note": "Profile paths, npm scripts and counts re-checked against each origin/new 2026-12-01; stale Express/FastAPI wording replaced in docs/portfolio and docs/team-member-guide. Owner acceptance and later repository changes remain."
     },
@@ -2064,7 +2065,7 @@
       "weight": 4,
       "state": "partial",
       "evidence": [
-        "file:organization:governance/BRANCH_PROTECTION_STATUS.md"
+        "file:organization:docs/RELEASE_READINESS.md"
       ],
       "fraction": 0.4,
       "note": "All 18 branches were unprotected; minimal no-force-push, no-deletion rule applied 2026-12-01. Required reviews, status checks and promotion restrictions are an owner decision."
@@ -2135,7 +2136,8 @@
       "weight": 3,
       "state": "partial",
       "evidence": [
-        "file:organization:reports/RISK_AND_DEPENDENCY_REGISTER.md"
+        "file:organization:governance/registry/risks.json",
+        "file:organization:reports/DEPENDENCY_REGISTER.md"
       ],
       "fraction": 0.4,
       "note": "Owner assignment status listed; ORG-R02 resolved from the existing record; all other owners are unresolved owner decisions."
@@ -2150,7 +2152,7 @@
       "state": "partial",
       "fraction": 0.5,
       "evidence": [
-        "file:organization:reports/OPEN_QUESTIONS_AND_VALIDATION.md"
+        "file:organization:docs/PENDING_WORK_REGISTER.md"
       ],
       "note": "Each entry resolved with evidence or recorded as an owner decision or external validation."
     },
@@ -2214,8 +2216,8 @@
       "state": "partial",
       "fraction": 0.4,
       "evidence": [
-        "file:organization:reports/DECISION_REGISTER.md",
-        "file:organization:reports/ORGANIZATION_STATUS_2026-11-27.md"
+        "file:organization:governance/DECISIONS.md",
+        "file:organization:reports/ORGANIZATION_STATUS.md"
       ]
     }
   ],

@@ -1,12 +1,18 @@
 // Generates reports/PROJECT_STATUS.md and reports/DEVELOPMENT_CHECKPOINTS.md from the governance tooling.
 //
 //   node scripts/docs/generate-status.mjs [--check] [--require-complete] [--progress-file <json>] [--report-file <json>]
-//        [--root <dir>] [--workspace <dir>]
+//        [--root <dir>] [--workspace <dir>] [--strict]
 //
 // Only the text between <!-- BEGIN GENERATED:... --> and <!-- END GENERATED:... --> is rewritten; hand-written text
 // around the markers survives. --check fails (exit 1) when a file is missing or stale. The governance figures are
 // verified against sibling clones, so --check is skipped (exit 0, noted) when a clone is missing unless
 // --require-complete is given.
+//
+// The checkpoint document is computed from the live branch heads of the sibling repositories (for example "new is
+// promoted to dev" counts commits in every repo). Any merge in another repository changes it, so an organization pull
+// request cannot keep it current. Under --check a stale cross-repository section is therefore reported as a warning
+// (exit 0) unless --strict is given; the weekly docs-refresh workflow regenerates it. Sections computed from this
+// repository's own registers (project status) stay strict.
 
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -54,8 +60,16 @@ export function renderCheckpoints(report) {
 
 const SECTIONS = [
   { key: 'projectStatus', name: 'project-status', title: 'Project Status', intro: 'Current development status of every ASAA1229 project, taken from governance evidence. Add hand-written commentary above or below the generated section.' },
-  { key: 'checkpoints', name: 'development-checkpoints', title: 'Development Checkpoints', intro: 'The five delivery checkpoints evaluated against their exit criteria. Add hand-written commentary above or below the generated section.' },
+  { key: 'checkpoints', name: 'development-checkpoints', title: 'Development Checkpoints', intro: 'The five delivery checkpoints evaluated against their exit criteria. Add hand-written commentary above or below the generated section.', crossRepo: true },
 ];
+
+// Result of --check for one section: 'current', 'missing', 'stale' (fails) or 'drift' (cross-repository section that
+// differs from the live sibling state; a warning unless strict).
+export function checkSection(existing, section, body, { strict = false } = {}) {
+  if (existing === null) return 'missing';
+  if (sectionIsCurrent(existing, section.name, body)) return 'current';
+  return section.crossRepo && !strict ? 'drift' : 'stale';
+}
 
 export function applyGenerated(existing, section, body) {
   const preamble = `# ${section.title}\n\n${section.intro}\n\n`;
@@ -108,9 +122,12 @@ async function main() {
         console.log(`${config.status.files[s.key]} is absent and not required: documentation freeze since ${config.freeze.since} (not checked)`);
         continue;
       }
-      if (existing === null || !sectionIsCurrent(existing, s.name, bodies[s.key])) {
+      const state = checkSection(existing, s, bodies[s.key], { strict: flags.has('strict') });
+      if (state === 'drift') {
+        console.log(`::warning::${config.status.files[s.key]} differs from the live state of the sibling repositories (warning only; regenerate with node scripts/docs/generate-status.mjs or let docs-refresh do it)`);
+      } else if (state !== 'current') {
         stale++;
-        console.error(`${config.status.files[s.key]} is ${existing === null ? 'missing' : 'stale'}: run node scripts/docs/generate-status.mjs`);
+        console.error(`${config.status.files[s.key]} is ${state}: run node scripts/docs/generate-status.mjs`);
       } else console.log(`${config.status.files[s.key]} is current`);
       continue;
     }
