@@ -41,3 +41,8 @@ Do not treat governance CI success as approval to promote. Reconcile the seven-p
 **Decision remains NO-GO for governance promotion/publication.** Main governance CI #50472317053 passed on main SHA `2c540d4016`, but new/dev change-control checks failed and documentation validation failed because the generated `reports/DEVELOPMENT_CHECKPOINTS.md` is stale. PR #41 merged despite its missing owner-authorization label and incomplete body sections.
 
 Registry scope remains incomplete: the six-entry `projects.json` omits cloud; Portfolio must remain included per owner instruction but its canonical GitHub repository is now `Guda-Abhishek/Portfolio` outside the ASAA1229 organization. The five Vercel projects are not represented in the registry. Risk ownership/scoring/date fields and progress data remain incomplete. Software deployment is not applicable to this documentation/governance repository; no release or deployment was performed.
+
+## Evidence refinement — 2026-12-20 (branch protection inspection)
+
+- Across ASAA, JARVIS, Templates, Portfolio, organization and Configuration, the GitHub branch-detail API reports `protected=true` on main/dev/new but `required_status_checks.enforcement_level=off` with empty `contexts`/`checks`. Repository rulesets are empty. The full classic branch-protection endpoint returns 403 to this integration, so required review count, admin enforcement and push restrictions remain NOT VERIFIED.
+- cloud’s exact fix/test/new/dev/main branches are all `protected=false`; no repository rulesets exist. This is a confirmed fail-closed CI/review enforcement gap, not just a missing status report.
