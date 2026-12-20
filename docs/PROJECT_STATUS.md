@@ -109,3 +109,8 @@ PR #38 (`fix-dashboard-mobile-ui`, responsive dashboard and non-blocking report 
 - Progress remains 45.0%; epic states unchanged. Governance promotion/publication remains NO-GO.
 - Scope correction required: the authoritative registry still has six project entries and omits cloud. Portfolio remains an included project by owner instruction, but GitHub currently resolves it to `Guda-Abhishek/Portfolio`, outside the ASAA1229 organization. The registry must be reconciled to all seven monitored projects and the five Vercel projects through an owner-authorized JSON change; this monitor did not edit registry JSON.
 - Highest-priority remediation: regenerate the generated checkpoint report with `node scripts/docs/generate-status.mjs`, rerun documentation/governance CI, reconcile the project/Vercel registry, complete risk owner/scoring/date fields, and require owner authorization plus complete PR body sections before any promotion.
+
+## Evidence refinement — 2026-12-20 (branch protection inspection)
+
+- Across ASAA, JARVIS, Templates, Portfolio, organization and Configuration, the GitHub branch-detail API reports `protected=true` on main/dev/new but `required_status_checks.enforcement_level=off` with empty `contexts`/`checks`. Repository rulesets are empty. The full classic branch-protection endpoint returns 403 to this integration, so required review count, admin enforcement and push restrictions remain NOT VERIFIED.
+- cloud’s exact fix/test/new/dev/main branches are all `protected=false`; no repository rulesets exist. This is a confirmed fail-closed CI/review enforcement gap, not just a missing status report.
