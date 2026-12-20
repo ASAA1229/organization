@@ -37,3 +37,9 @@ Overall remains **45.0%**: ORG-EPIC-01/02/04 PARTIALLY COMPLETE (0.50), ORG-EPIC
 ## Update — 2026-12-19
 
 PR #38 (`fix-dashboard-mobile-ui`, responsive dashboard and non-blocking report builds) was merged into `new` as `2e6046e` on 2026-12-17. On 2026-12-19 the owner lifted the documentation freeze (`scripts/docs/config.json` `freeze.active: false`, `liftedOn: 2026-12-19`) and asked for documentation to be synchronized with code. Overall remains **45.0%** until the documentation pull request is merged and reviewed. When it is, ORG-EPIC-03 (onboarding) has a documented onboarding path to assess (`onboarding/FRESHER_GUIDE.md`, `DEVELOPER_SETUP.md`, `CONTRIBUTION_GUIDE.md`, `DEVELOPMENT_WORKFLOW.md`), and ORG-EPIC-02 has registry-based profiles for all six registered repositories. `cloud` is still not registered.
+
+## Monitoring addendum — 2026-12-20 (reporting window 2026-12-19)
+
+Overall remains **45.0%**. ORG-EPIC-01/02/04 remain PARTIALLY COMPLETE (0.50), ORG-EPIC-03 remains NOT STARTED (0.00), and ORG-EPIC-05 remains IMPLEMENTED BUT NOT VERIFIED (0.75). No epic crossed an acceptance threshold.
+
+Evidence: PR #39 (docs sync), #40 (new → dev), and #41 (dev → main) merged on 2026-12-19. Main governance CI #50472317053 passed. New-head Change control #50472252618 failed for missing owner authorization/required PR body sections; Documentation checks #50472252569 failed because generated `reports/DEVELOPMENT_CHECKPOINTS.md` was stale. Current project registry still omits cloud and must be reconciled to the owner’s seven-project scope, including Portfolio’s current canonical repository outside the org.
