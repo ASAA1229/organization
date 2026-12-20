@@ -56,7 +56,7 @@
           "commit": "d624007e73bccc6c26a44f9f905371a281eb00e5"
         }
       ],
-      "note": "identity register and check; Portfolio client credentials in Portfolio f384506; templates-web has no consumer (owner decision)"
+      "note": "identity register and check; templates-web has no consumer (owner decision)"
     },
     {
       "task": "E:D0.5",
@@ -920,169 +920,6 @@
       "note": "every router authorizes; authorization matrix test exists"
     },
     {
-      "task": "E:D6.1",
-      "kind": "development",
-      "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
-      "date": "2026-11-22T17:02:16.972Z",
-      "status": "IMPLEMENTED",
-      "refs": [
-        {
-          "repo": "portfolio",
-          "commit": "48fbf0dbfc2e6e9681a4c170689e7fd8e5becb0b"
-        }
-      ],
-      "note": "inspected in E2"
-    },
-    {
-      "task": "E:D6.2",
-      "kind": "development",
-      "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
-      "date": "2026-11-22T17:02:16.972Z",
-      "status": "IMPLEMENTED",
-      "refs": [
-        {
-          "repo": "portfolio",
-          "commit": "48fbf0dbfc2e6e9681a4c170689e7fd8e5becb0b"
-        }
-      ],
-      "note": "inspected in E2"
-    },
-    {
-      "task": "E:D6.3",
-      "kind": "development",
-      "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
-      "date": "2026-11-22T17:02:16.972Z",
-      "status": "IMPLEMENTED",
-      "refs": [
-        {
-          "repo": "portfolio",
-          "commit": "9929ee7343fa0de085e522f6b1132fa09ed4695b"
-        }
-      ],
-      "note": "inspected in E2"
-    },
-    {
-      "task": "E:D6.4",
-      "kind": "development",
-      "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
-      "date": "2026-11-22T17:02:16.972Z",
-      "status": "IMPLEMENTED",
-      "refs": [
-        {
-          "repo": "portfolio",
-          "commit": "555cb5e4fea6e834029bfb2d0c0bbf6c6a5cbc7a"
-        }
-      ],
-      "note": "generic public errors"
-    },
-    {
-      "task": "E:D6.5",
-      "kind": "development",
-      "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
-      "date": "2026-11-22T17:02:16.972Z",
-      "status": "IMPLEMENTED",
-      "refs": [
-        {
-          "repo": "portfolio",
-          "commit": "4ff529ed04e021ed75a0a5ea22ccedaf6f53f004"
-        }
-      ],
-      "note": "cap applies with no bucket (per-isolate approximation)"
-    },
-    {
-      "task": "E:D6.6",
-      "kind": "development",
-      "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
-      "date": "2026-11-22T17:02:16.972Z",
-      "status": "IMPLEMENTED",
-      "refs": [
-        {
-          "repo": "portfolio",
-          "commit": "f3845068a47b6737b0308cb3c739c8ab7879306d"
-        }
-      ],
-      "note": "client-credentials service identity; real gateway is an external dependency"
-    },
-    {
-      "task": "E:D6.7",
-      "kind": "development",
-      "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
-      "date": "2026-11-22T17:02:16.972Z",
-      "status": "IMPLEMENTED",
-      "refs": [
-        {
-          "repo": "portfolio",
-          "commit": "48fbf0dbfc2e6e9681a4c170689e7fd8e5becb0b"
-        }
-      ],
-      "note": "central admin guard; per-profile roles need owner role model"
-    },
-    {
-      "task": "E:D6.8",
-      "kind": "development",
-      "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
-      "date": "2026-11-22T17:02:16.972Z",
-      "status": "IMPLEMENTED",
-      "refs": [
-        {
-          "repo": "portfolio",
-          "commit": "9929ee7343fa0de085e522f6b1132fa09ed4695b"
-        }
-      ],
-      "note": "inspected in E2"
-    },
-    {
-      "task": "E:D6.9",
-      "kind": "development",
-      "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
-      "date": "2026-11-22T17:02:16.972Z",
-      "status": "IMPLEMENTED",
-      "refs": [
-        {
-          "repo": "portfolio",
-          "commit": "48fbf0dbfc2e6e9681a4c170689e7fd8e5becb0b"
-        }
-      ],
-      "note": "per-profile monitoring"
-    },
-    {
-      "task": "E:D6.10",
-      "kind": "development",
-      "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
-      "date": "2026-11-22T17:02:16.972Z",
-      "status": "IMPLEMENTED",
-      "refs": [
-        {
-          "repo": "portfolio",
-          "commit": "d4d1a2b043eb9323c33bb52c48d44425068ca351"
-        }
-      ],
-      "note": "inspected in E2; content approval belongs to the owner"
-    },
-    {
-      "task": "E:D6.11",
-      "kind": "development",
-      "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
-      "date": "2026-11-22T17:02:16.972Z",
-      "status": "DEFERRED — TESTING",
-      "refs": [],
-      "note": "repeated content reads per page view need measurement (cache attempt reverted 00fb52a)"
-    },
-    {
-      "task": "E:D6.12",
-      "kind": "development",
-      "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
-      "date": "2026-11-22T17:02:16.972Z",
-      "status": "IMPLEMENTED",
-      "refs": [
-        {
-          "repo": "portfolio",
-          "commit": "4ff529ed04e021ed75a0a5ea22ccedaf6f53f004"
-        }
-      ],
-      "note": "no-bucket path consistent with storage and AI boundaries"
-    },
-    {
       "task": "E2:D0.1",
       "kind": "development",
       "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
@@ -1109,20 +946,6 @@
         }
       ],
       "note": "optional templates-web SSO (existing accounts only, no roles from token); identity register maps the consumer"
-    },
-    {
-      "task": "E2:D0.3",
-      "kind": "development",
-      "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
-      "date": "2026-11-22T20:17:56.279Z",
-      "status": "IMPLEMENTED",
-      "refs": [
-        {
-          "repo": "portfolio",
-          "commit": "f3845068a47b6737b0308cb3c739c8ab7879306d"
-        }
-      ],
-      "note": "portfolio-events declared (ASAA_EVENTS_CLIENT_ID) with client-credentials delivery"
     },
     {
       "task": "E2:D0.4",
@@ -1201,7 +1024,7 @@
           "commit": "0fe9bb523959431f4200405c305d64a3293943e9"
         }
       ],
-      "note": "integration order derived from dependencies: organization, configuration, asaa, jarvis, templates+portfolio"
+      "note": "integration order derived from dependencies: organization, configuration, asaa, jarvis, templates"
     },
     {
       "task": "E2:D1.1",
@@ -1925,141 +1748,6 @@
       "note": "every router authorizes; SSO keeps roles in Templates"
     },
     {
-      "task": "E2:D6.1",
-      "kind": "development",
-      "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
-      "date": "2026-11-22T20:17:56.279Z",
-      "status": "IMPLEMENTED",
-      "refs": [
-        {
-          "repo": "portfolio",
-          "commit": "48fbf0dbfc2e6e9681a4c170689e7fd8e5becb0b"
-        }
-      ],
-      "note": "focused review found no break"
-    },
-    {
-      "task": "E2:D6.2",
-      "kind": "development",
-      "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
-      "date": "2026-11-22T20:17:56.279Z",
-      "status": "BLOCKED — OWNER",
-      "refs": [],
-      "blocker": "per-profile admin roles need the owner role model"
-    },
-    {
-      "task": "E2:D6.3",
-      "kind": "development",
-      "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
-      "date": "2026-11-22T20:17:56.279Z",
-      "status": "IMPLEMENTED",
-      "refs": [
-        {
-          "repo": "portfolio",
-          "commit": "9929ee7343fa0de085e522f6b1132fa09ed4695b"
-        }
-      ],
-      "note": "focused review found no break"
-    },
-    {
-      "task": "E2:D6.4",
-      "kind": "development",
-      "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
-      "date": "2026-11-22T20:17:56.279Z",
-      "status": "IMPLEMENTED",
-      "refs": [
-        {
-          "repo": "portfolio",
-          "commit": "96d9f67702b350928a5666964581facc593765a0"
-        }
-      ],
-      "note": "cap and monitoring agree with and without storage"
-    },
-    {
-      "task": "E2:D6.5",
-      "kind": "development",
-      "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
-      "date": "2026-11-22T20:17:56.279Z",
-      "status": "IMPLEMENTED",
-      "refs": [
-        {
-          "repo": "portfolio",
-          "commit": "f3845068a47b6737b0308cb3c739c8ab7879306d"
-        }
-      ],
-      "note": "AI gateway errors generic (555cb5e); service identity for events"
-    },
-    {
-      "task": "E2:D6.6",
-      "kind": "development",
-      "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
-      "date": "2026-11-22T20:17:56.279Z",
-      "status": "IMPLEMENTED",
-      "refs": [
-        {
-          "repo": "portfolio",
-          "commit": "96d9f67702b350928a5666964581facc593765a0"
-        }
-      ],
-      "note": "outbox, backoff, idempotency, dead-letter visibility in monitoring"
-    },
-    {
-      "task": "E2:D6.7",
-      "kind": "development",
-      "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
-      "date": "2026-11-22T20:17:56.279Z",
-      "status": "IMPLEMENTED",
-      "refs": [
-        {
-          "repo": "portfolio",
-          "commit": "07c66133b35828d13fd48a18f8ce67d177e875e0"
-        }
-      ],
-      "note": "request-scoped content reads; unpublish takes effect on the next request"
-    },
-    {
-      "task": "E2:D6.8",
-      "kind": "development",
-      "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
-      "date": "2026-11-22T20:17:56.279Z",
-      "status": "IMPLEMENTED",
-      "refs": [
-        {
-          "repo": "portfolio",
-          "commit": "96d9f67702b350928a5666964581facc593765a0"
-        }
-      ],
-      "note": "per-profile and isolate usage shown consistently"
-    },
-    {
-      "task": "E2:D6.9",
-      "kind": "development",
-      "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
-      "date": "2026-11-22T20:17:56.279Z",
-      "status": "IMPLEMENTED",
-      "refs": [
-        {
-          "repo": "portfolio",
-          "commit": "07c66133b35828d13fd48a18f8ce67d177e875e0"
-        }
-      ],
-      "note": "duplicate content reads per page view removed"
-    },
-    {
-      "task": "E2:D6.10",
-      "kind": "development",
-      "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
-      "date": "2026-11-22T20:17:56.279Z",
-      "status": "IMPLEMENTED",
-      "refs": [
-        {
-          "repo": "portfolio",
-          "commit": "6b1c82db221a25ef39a4eb8eb2bc5cc0ab6208be"
-        }
-      ],
-      "note": "SSO failure logs use fixed codes; secret-leak guard test"
-    },
-    {
       "task": "E2:D3.13",
       "kind": "development",
       "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
@@ -2083,13 +1771,9 @@
         {
           "repo": "jarvis",
           "commit": "8335c9d060229ca7fc878190358722f166a75a36"
-        },
-        {
-          "repo": "portfolio",
-          "commit": "5848e7c8f3573d5cabf6546ba92a1fc059b291e9"
         }
       ],
-      "note": "correlation-header.v1: JARVIS and Portfolio responses carry X-Request-ID (PRs JARVIS #84, Portfolio #39); contracts linked to dependencies (organization 0fe9bb5)"
+      "note": "correlation-header.v1: JARVIS responses carry X-Request-ID (PR JARVIS #84); contracts linked to dependencies (organization 0fe9bb5)"
     },
     {
       "task": "E3:D2.1",
@@ -2369,59 +2053,6 @@
         {
           "repo": "templates",
           "commit": "6b76e2fcde738faec12b88cca56708342a165892"
-        }
-      ]
-    },
-    {
-      "task": "E3:D6.11",
-      "kind": "development",
-      "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
-      "date": "2026-11-24T18:56:18.918Z",
-      "status": "IMPLEMENTED",
-      "refs": [
-        {
-          "repo": "portfolio",
-          "commit": "bb68130bc66df6888580d70e432df5a032dcbd9a"
-        }
-      ]
-    },
-    {
-      "task": "E3:D6.12",
-      "kind": "development",
-      "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
-      "date": "2026-11-24T18:56:18.918Z",
-      "status": "IMPLEMENTED",
-      "refs": [
-        {
-          "repo": "portfolio",
-          "commit": "95b83d8d779cbe93332b716ac933a9a24b415d7c"
-        }
-      ]
-    },
-    {
-      "task": "E3:D6.14",
-      "kind": "development",
-      "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
-      "date": "2026-11-24T18:56:18.918Z",
-      "status": "IMPLEMENTED",
-      "refs": [
-        {
-          "repo": "portfolio",
-          "commit": "2f8b2afe5bdba5fa425688fd1fa2dce648d6609f"
-        }
-      ],
-      "note": "pull request 43 awaiting owner review"
-    },
-    {
-      "task": "E3:D6.13",
-      "kind": "development",
-      "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
-      "date": "2026-11-24T18:56:18.918Z",
-      "status": "IMPLEMENTED",
-      "refs": [
-        {
-          "repo": "portfolio",
-          "commit": "d85b53881d4db0038130b66e16db99416d91a7aa"
         }
       ]
     },

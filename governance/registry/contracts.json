@@ -1,6 +1,6 @@
 {
   "schema": "asaa.governance.contracts.v1",
-  "description": "Integration contracts between the six ASAA1229 repositories. Each contract names its provider, consumers and the files that must exist (and, for shared copies, be identical) in the consumers.",
+  "description": "Integration contracts between the registered ASAA1229 repositories. Each contract names its provider, consumers and the files that must exist (and, for shared copies, be identical) in the consumers.",
   "contracts": [
     {
       "id": "ecosystem-registry.v1",
@@ -8,8 +8,7 @@
       "canonical": { "project": "asaa", "path": "contracts/ecosystem/v1/ecosystem-registry.json" },
       "copies": [
         { "project": "jarvis", "path": "contracts/asaa-ecosystem/v1/ecosystem-registry.json" },
-        { "project": "templates", "path": "contracts/asaa-ecosystem/v1/ecosystem-registry.json" },
-        { "project": "portfolio", "path": "contracts/asaa-ecosystem/v1/ecosystem-registry.json" }
+        { "project": "templates", "path": "contracts/asaa-ecosystem/v1/ecosystem-registry.json" }
       ]
     },
     {
@@ -18,8 +17,7 @@
       "canonical": { "project": "asaa", "path": "contracts/ecosystem/v1/event-envelope.schema.json" },
       "copies": [
         { "project": "jarvis", "path": "contracts/asaa-ecosystem/v1/event-envelope.schema.json" },
-        { "project": "templates", "path": "contracts/asaa-ecosystem/v1/event-envelope.schema.json" },
-        { "project": "portfolio", "path": "contracts/asaa-ecosystem/v1/event-envelope.schema.json" }
+        { "project": "templates", "path": "contracts/asaa-ecosystem/v1/event-envelope.schema.json" }
       ]
     },
     {
@@ -28,8 +26,7 @@
       "canonical": { "project": "asaa", "path": "contracts/ecosystem/v1/service-manifest.schema.json" },
       "copies": [
         { "project": "jarvis", "path": "contracts/asaa-ecosystem/v1/service-manifest.schema.json" },
-        { "project": "templates", "path": "contracts/asaa-ecosystem/v1/service-manifest.schema.json" },
-        { "project": "portfolio", "path": "contracts/asaa-ecosystem/v1/service-manifest.schema.json" }
+        { "project": "templates", "path": "contracts/asaa-ecosystem/v1/service-manifest.schema.json" }
       ]
     },
     {
@@ -46,8 +43,7 @@
       "implementations": [
         { "project": "asaa", "path": "apps/ap-api/src/asaa_ap/observability.py", "marker": "x-request-id", "role": "accept or generate and echo X-Request-ID on every API response" },
         { "project": "jarvis", "path": "src/server/server.ts", "marker": "x-request-id", "role": "accept or generate and echo X-Request-ID on every API response" },
-        { "project": "templates", "path": "apps/api/src/middleware/security.ts", "marker": "x-request-id", "role": "accept or generate and echo X-Request-ID on every API response" },
-        { "project": "portfolio", "path": "src/server.ts", "marker": "x-request-id", "role": "accept or generate and echo X-Request-ID on every response" }
+        { "project": "templates", "path": "apps/api/src/middleware/security.ts", "marker": "x-request-id", "role": "accept or generate and echo X-Request-ID on every API response" }
       ]
     },
     {

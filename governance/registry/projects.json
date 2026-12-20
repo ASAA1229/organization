@@ -50,16 +50,6 @@
       "baselineProgress": { "percent": 74, "source": "Phase D master development prompt" },
       "responsibilities": ["template-authoring", "generation", "export", "environment-snapshot", "ci-artifact-connectors"],
       "raci": { "accountable": "organization-owner", "responsible": "project-owner", "consulted": ["architecture-security"], "informed": ["repository-admin"] }
-    },
-    {
-      "id": "portfolio",
-      "name": "Portfolio",
-      "kind": "product",
-      "classification": "Professional",
-      "repository": { "slug": "ASAA1229/Portfolio", "localDir": "portfolio" },
-      "baselineProgress": { "percent": 68, "source": "Phase D master development prompt" },
-      "responsibilities": ["profiles", "media-storage", "ai-introduction-chat", "publishing"],
-      "raci": { "accountable": "organization-owner", "responsible": "project-owner", "consulted": ["security-ai-owner"], "informed": ["repository-admin"] }
     }
   ]
 }

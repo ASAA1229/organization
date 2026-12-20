@@ -35,7 +35,6 @@ Workflow names as declared in each repository's `.github/workflows/` on `new` (2
 | ASAA | `npm test`; API tests in `apps/ap-api` | ASAA API quality checks, ASAA Web CI, ASAA PostgreSQL integration, ASAA monitoring rules, ASAA deployment rehearsal, ASAA post-deploy smoke test |
 | JARVIS | `npm run build`, `npm run lint`, `npm test`, `npm run test:browser` | JARVIS CI, JARVIS Android APK |
 | Templates | `npm run validate`, `npm run smoke` | CI |
-| Portfolio | `npm run verify` | Portfolio CI and Artifact Integrity, Verify portfolio |
 
 ## Status and evidence
 

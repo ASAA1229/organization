@@ -74,9 +74,6 @@ jobs:
       - uses: actions/checkout@v5
         continue-on-error: true
         with: { repository: ASAA1229/Templates, ref: new, path: Templates, fetch-depth: 0 }
-      - uses: actions/checkout@v5
-        continue-on-error: true
-        with: { repository: ASAA1229/Portfolio, ref: new, path: portfolio, fetch-depth: 0 }
       - uses: actions/setup-node@v5
         with:
           node-version: 24
