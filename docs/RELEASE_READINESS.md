@@ -35,3 +35,14 @@ Do not treat governance CI success as approval to promote. Reconcile the six-pro
 ## Monitoring addendum — 2026-12-19 (reporting window 2026-12-18)
 
 **Decision remains NO-GO for governance publication/promotion.** PR #38's dashboard/report-build change is merged to `new`, but main remains at `7082006e` and no owner acceptance/promotion is evidenced. The six-project registry omits cloud and Vercel scope; progress data is stale (2026-11-30); 10 risk records lack required owner/scoring/date fields; dependencies remain planned; and the latest governance install reported 6 npm vulnerabilities (including 2 high) without package-level triage. Owner-authorized change control and detailed branch protection remain NOT VERIFIED.
+
+## Monitoring addendum — 2026-12-20 (reporting window 2026-12-19)
+
+**Decision remains NO-GO for governance promotion/publication.** Main governance CI #50472317053 passed on main SHA `2c540d4016`, but new/dev change-control checks failed and documentation validation failed because the generated `reports/DEVELOPMENT_CHECKPOINTS.md` is stale. PR #41 merged despite its missing owner-authorization label and incomplete body sections.
+
+Registry scope remains incomplete: the six-entry `projects.json` omits cloud; Portfolio must remain included per owner instruction but its canonical GitHub repository is now `Guda-Abhishek/Portfolio` outside the ASAA1229 organization. The five Vercel projects are not represented in the registry. Risk ownership/scoring/date fields and progress data remain incomplete. Software deployment is not applicable to this documentation/governance repository; no release or deployment was performed.
+
+## Evidence refinement — 2026-12-20 (branch protection inspection)
+
+- Across ASAA, JARVIS, Templates, Portfolio, organization and Configuration, the GitHub branch-detail API reports `protected=true` on main/dev/new but `required_status_checks.enforcement_level=off` with empty `contexts`/`checks`. Repository rulesets are empty. The full classic branch-protection endpoint returns 403 to this integration, so required review count, admin enforcement and push restrictions remain NOT VERIFIED.
+- cloud’s exact fix/test/new/dev/main branches are all `protected=false`; no repository rulesets exist. This is a confirmed fail-closed CI/review enforcement gap, not just a missing status report.

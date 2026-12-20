@@ -47,3 +47,16 @@ This repository is assessed as the documentation/governance repository. Do not t
 
 - **ORG-PW-09 — Current change:** PR #38 is merged to `new` (2026-12-17 01:52 IST), not open; owner acceptance and any promotion to dev/main remain NOT VERIFIED. Keep the change-control gate owner-controlled.
 - **ORG-PW-10 — Monitoring scope (High, BLOCKED):** reconcile the authoritative registry/reporting scope with all seven repositories plus the Vercel team/projects dashboard. Current `projects.json` lists six repositories and omits cloud; Vercel has five projects not represented in the registry. The monitor covered these scopes, but no JSON registry change was authorized.
+
+## Monitoring addendum — 2026-12-20 (reporting window 2026-12-19)
+
+- **Critical — generated checkpoint consistency (BLOCKED):** `reports/DEVELOPMENT_CHECKPOINTS.md` is stale. Run the existing generator `node scripts/docs/generate-status.mjs`, commit its generated Markdown on `new`, then verify Documentation checks and Organization governance CI. Do not edit the generator script.
+- **Critical — project/Vercel scope registry (BLOCKED):** `projects.json` lists six projects and omits cloud; Portfolio is owner-instructed to remain included but GitHub resolves it to `Guda-Abhishek/Portfolio` outside ASAA1229. Reconcile the seven-project roster and five Vercel team projects through an owner-authorized JSON change. This monitor did not change JSON.
+- **Critical — change control (BLOCKED):** PR #41’s Change control job failed because the promotion lacked `owner-authorized-promotion` and complete required body sections; the PR nevertheless merged. Require a fresh owner-authorized check before future promotions and verify fail-closed enforcement.
+- **High — governance data quality (BLOCKED):** refresh requirements-progress data and complete risk owner, probability, impact, trigger, due-date and residual-risk fields.
+- Current branch evidence: main `2c540d4016` governance CI #50472317053 passed; dev `a8c7094da8` and new `a284290a78` have Change control failures; docs-check runs #50472302141/#50472252569 fail on the stale generated checkpoint. Overall progress remains 45.0%.
+
+## Evidence refinement — 2026-12-20 (branch protection inspection)
+
+- Across ASAA, JARVIS, Templates, Portfolio, organization and Configuration, the GitHub branch-detail API reports `protected=true` on main/dev/new but `required_status_checks.enforcement_level=off` with empty `contexts`/`checks`. Repository rulesets are empty. The full classic branch-protection endpoint returns 403 to this integration, so required review count, admin enforcement and push restrictions remain NOT VERIFIED.
+- cloud’s exact fix/test/new/dev/main branches are all `protected=false`; no repository rulesets exist. This is a confirmed fail-closed CI/review enforcement gap, not just a missing status report.
