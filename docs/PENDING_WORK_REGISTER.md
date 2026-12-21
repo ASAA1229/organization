@@ -60,3 +60,17 @@ This repository is assessed as the documentation/governance repository. Do not t
 
 - Across ASAA, JARVIS, Templates, Portfolio, organization and Configuration, the GitHub branch-detail API reports `protected=true` on main/dev/new but `required_status_checks.enforcement_level=off` with empty `contexts`/`checks`. Repository rulesets are empty. The full classic branch-protection endpoint returns 403 to this integration, so required review count, admin enforcement and push restrictions remain NOT VERIFIED.
 - cloud’s exact fix/test/new/dev/main branches are all `protected=false`; no repository rulesets exist. This is a confirmed fail-closed CI/review enforcement gap, not just a missing status report.
+
+## Monitoring addendum — 2026-12-20
+
+| ID | Priority | Area | Pending work | State | Evidence / acceptance |
+|---|---|---|---|---|---|
+| ORG-PW-11 | Critical | Registry validation | Resolve the unknown dependency reference `DEP-AI-GATEWAY` in risk records ORG-R05 and ORG-R07; rerun governance validation. | BLOCKED | Main governance run #50672551699 fails with these exact validator findings. |
+| ORG-PW-12 | Critical | Generated status documents | Regenerate the authoritative status/checkpoint Markdown using the existing generator; commit generated Markdown on `new`; rerun Documentation checks. | BLOCKED | Runs #50672491518 and #50672534832 report `reports/PROJECT_STATUS.md` and `reports/DEVELOPMENT_CHECKPOINTS.md` stale. |
+| ORG-PW-13 | Critical | Change control | Complete required PR body fields and verify owner-authorization checks fail closed before future promotion. | BLOCKED | PR #42 gate run #50672491540 reports missing purpose, linked requirement, scope, affected components, risk, test evidence, security/privacy, data schema, rollback and documentation sections. Merge enforcement is NOT VERIFIED. |
+| ORG-PW-14 | High | Branch protection | Owner/admin verify required reviews, status contexts, admin enforcement and push restrictions on main/dev/new. | BLOCKED | Repository rulesets are empty; detailed classic branch-protection endpoints are inaccessible; protected flags alone are insufficient evidence. |
+| ORG-PW-15 | High | Project registry and progress | Reconcile the six-repository registry, Vercel project inventory and current progress evidence; refresh requirements-progress and risk/dependency ownership fields. | BLOCKED | cloud is missing; requirements-progress is dated 2026-11-30; owner/scoring/date fields remain incomplete. JSON registry edits are outside this Markdown-only update. |
+| ORG-PW-16 | High | Render monitoring access | Obtain authorized Render dashboard/service access, then verify deploys, logs, health, domains and environment metadata. | BLOCKED | No authenticated Render connector is available; blueprint files are evidence of definitions only. |
+| ORG-PW-17 | Medium | Dependency audit | Run a current package audit, identify advisory/package details and assign remediation. | NOT VERIFIED | The last recorded audit reported six findings (3 low, 1 moderate, 2 high) on 2026-12-15; no fresh audit output is available in this reporting window. |
+
+Current PR #44 governance baseline repair remains open; its CI passes, but owner review and merge are pending.
