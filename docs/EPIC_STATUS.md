@@ -48,3 +48,17 @@ Evidence: PR #39 (docs sync), #40 (new → dev), and #41 (dev → main) merged o
 
 - Across ASAA, JARVIS, Templates, Portfolio, organization and Configuration, the GitHub branch-detail API reports `protected=true` on main/dev/new but `required_status_checks.enforcement_level=off` with empty `contexts`/`checks`. Repository rulesets are empty. The full classic branch-protection endpoint returns 403 to this integration, so required review count, admin enforcement and push restrictions remain NOT VERIFIED.
 - cloud’s exact fix/test/new/dev/main branches are all `protected=false`; no repository rulesets exist. This is a confirmed fail-closed CI/review enforcement gap, not just a missing status report.
+
+## Monitoring addendum — 2026-12-20
+
+Overall governance progress remains **45.0%**; no epic crossed an acceptance threshold during the reporting window.
+
+| Epic | Current state | Evidence / remaining acceptance |
+|---|---|---|
+| ORG-EPIC-01 — Organization overview and operating model | PARTIALLY COMPLETE | Registry/RACI structures exist; accountable owners and decision records remain incomplete. |
+| ORG-EPIC-02 — Project knowledge catalogue | PARTIALLY COMPLETE | Six-repository scope is required; cloud is absent from the authoritative registry and project profiles remain incomplete. |
+| ORG-EPIC-03 — Fresher and contributor onboarding | NOT STARTED | Complete onboarding path is not evidenced in the authoritative inventory. |
+| ORG-EPIC-04 — Policies, standards and governance | PARTIALLY COMPLETE | Policy/change-control structures exist; validator findings and non-fail-closed promotion enforcement remain. |
+| ORG-EPIC-05 — Organization-wide monitoring and reporting | IMPLEMENTED BUT NOT VERIFIED | Current monitor covers six repositories plus Vercel and Render; registry data, generated reports and owner acceptance remain incomplete. |
+
+Current validation evidence: main governance run #50672551699 fails on unknown dependency `DEP-AI-GATEWAY` referenced by ORG-R05/ORG-R07. New/dev generated-document checks fail due stale status/checkpoint outputs. PR #44's governance and documentation checks pass but owner review/merge is not complete.
