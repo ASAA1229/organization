@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert';
 import { extractSection, replaceSection, sectionIsCurrent } from '../../scripts/docs/lib/generated.mjs';
-import { applyGenerated, renderCheckpoints, renderProjectStatus } from '../../scripts/docs/generate-status.mjs';
+import { applyGenerated, checkSection, renderCheckpoints, renderProjectStatus } from '../../scripts/docs/generate-status.mjs';
 import { collectHistory, renderChangelog, versionStamp } from '../../scripts/docs/changelog.mjs';
 import { mkWorkspace, writeFiles, gitInit } from './helpers.mjs';
 import { execFileSync } from 'node:child_process';
@@ -99,4 +99,18 @@ test('runGovernance accepts exit 1 with a JSON body and rejects exit 1 without o
     writeFileSync(script, 'console.error("boom"); process.exit(1);\n');
     assert.throws(() => runGovernance(ws.dir, ws.dir, ['report']));
   } finally { ws.cleanup(); }
+});
+
+// ORG-X-01: the checkpoint section follows the sibling repositories' live branch heads, so drift there is a warning
+// unless --strict; sections from this repository's own registers stay strict.
+test('checkSection: cross-repository sections drift (warning), own sections go stale (error)', () => {
+  const own = { name: 'project-status', title: 'Project Status', intro: 'i' };
+  const cross = { name: 'development-checkpoints', title: 'Development Checkpoints', intro: 'i', crossRepo: true };
+  const doc = (s) => applyGenerated(null, s, 'old body');
+  assert.equal(checkSection(null, own, 'b'), 'missing');
+  assert.equal(checkSection(null, cross, 'b'), 'missing');
+  assert.equal(checkSection(doc(own), own, 'old body'), 'current');
+  assert.equal(checkSection(doc(own), own, 'new body'), 'stale');
+  assert.equal(checkSection(doc(cross), cross, 'new body'), 'drift');
+  assert.equal(checkSection(doc(cross), cross, 'new body', { strict: true }), 'stale');
 });
