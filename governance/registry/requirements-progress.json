@@ -34,111 +34,146 @@
   ],
   "ciSnapshot": {
     "Configuration": {
-      "ASAA Organization Policy CI": {
-        "conclusion": "success",
-        "sha": "b161b9d",
-        "date": "2026-11-30",
-        "runId": 46394595084,
-        "headSha": "b161b9daac8747e02b68068975beaa66737f1c7b"
-      },
       "Organization gates": {
         "conclusion": "failure",
-        "sha": "32228be",
-        "date": "2026-11-24",
-        "runId": 45449918692,
-        "headSha": "32228beafc7f5f55a9c9ac5d8f0adc07ac98c245"
+        "sha": "77d40df",
+        "date": "2026-12-21",
+        "runId": 50754978762,
+        "headSha": "77d40dfa70146c6af63deb170d6b3494e00a480d"
+      },
+      "ASAA Organization Policy CI": {
+        "conclusion": "success",
+        "sha": "77d40df",
+        "date": "2026-12-21",
+        "runId": 50754978021,
+        "headSha": "77d40dfa70146c6af63deb170d6b3494e00a480d"
+      },
+      "Platform CI": {
+        "conclusion": "success",
+        "sha": "77d40df",
+        "date": "2026-12-21",
+        "runId": 50754977995,
+        "headSha": "77d40dfa70146c6af63deb170d6b3494e00a480d"
+      },
+      "Platform live identity tests": {
+        "conclusion": "success",
+        "sha": "46584d0",
+        "date": "2026-12-20",
+        "runId": 50672714696,
+        "headSha": "46584d0026373526e7d591c57cf6aa3114bf8dee"
+      },
+      "Windows agent CI": {
+        "conclusion": "success",
+        "sha": "46584d0",
+        "date": "2026-12-20",
+        "runId": 50672714656,
+        "headSha": "46584d0026373526e7d591c57cf6aa3114bf8dee"
       }
     },
     "organization": {
-      "Organization governance CI": {
+      "Documentation checks": {
         "conclusion": "success",
-        "sha": "41cefc4",
-        "date": "2026-11-30",
-        "runId": 46391804644,
-        "headSha": "41cefc426c05693de8166514b1b0525c6d345fed"
+        "sha": "b9d1365",
+        "date": "2026-12-21",
+        "runId": 50737288140,
+        "headSha": "b9d1365440255834d003db7113b363e2d7db494f"
+      },
+      "Organization governance CI": {
+        "conclusion": "failure",
+        "sha": "b9d1365",
+        "date": "2026-12-21",
+        "runId": 50737288315,
+        "headSha": "b9d1365440255834d003db7113b363e2d7db494f"
       }
     },
     "ASAA": {
+      "ASAA API quality checks": {
+        "conclusion": "success",
+        "sha": "8c8fb50",
+        "date": "2026-12-21",
+        "runId": 50765033212,
+        "headSha": "8c8fb50e1b1c62690a989367276bd31f9719f36f"
+      },
+      "Organization gates": {
+        "conclusion": "failure",
+        "sha": "8c8fb50",
+        "date": "2026-12-21",
+        "runId": 50765033876,
+        "headSha": "8c8fb50e1b1c62690a989367276bd31f9719f36f"
+      },
       "ASAA PostgreSQL integration": {
         "conclusion": "success",
-        "sha": "5b934f1",
-        "date": "2026-11-30",
-        "runId": 46392265806,
-        "headSha": "5b934f1b888a3aa3a0d62b36589c961f5c7be7e5"
+        "sha": "8c8fb50",
+        "date": "2026-12-21",
+        "runId": 50765033233,
+        "headSha": "8c8fb50e1b1c62690a989367276bd31f9719f36f"
       },
       "ASAA Web CI": {
         "conclusion": "success",
-        "sha": "5b934f1",
-        "date": "2026-11-30",
-        "runId": 46392265820,
-        "headSha": "5b934f1b888a3aa3a0d62b36589c961f5c7be7e5"
-      },
-      "ASAA API quality checks": {
-        "conclusion": "success",
-        "sha": "5b934f1",
-        "date": "2026-11-30",
-        "runId": 46392265815,
-        "headSha": "5b934f1b888a3aa3a0d62b36589c961f5c7be7e5"
-      },
-      "ASAA monitoring rules": {
-        "conclusion": "success",
-        "sha": "8172fdb",
-        "date": "2026-11-30",
-        "runId": 46392188004,
-        "headSha": "8172fdb62d2b9ea9d3e0b2e08fb60243ca9ba212"
-      },
-      "Organization gates": {
-        "conclusion": "failure",
-        "sha": "5e2d451",
-        "date": "2026-11-24",
-        "runId": 45487139191,
-        "headSha": "5e2d4513aad58f24ff6adaa30b5e2ad79ed3b516"
+        "sha": "8c8fb50",
+        "date": "2026-12-21",
+        "runId": 50765033135,
+        "headSha": "8c8fb50e1b1c62690a989367276bd31f9719f36f"
       },
       "ASAA deployment rehearsal": {
         "conclusion": "success",
-        "sha": "8e1033f",
-        "date": "2026-11-22",
-        "runId": 45051141404,
-        "headSha": "8e1033ff82421aedabb0c7e66864c3143a00bcea"
+        "sha": "eaae659",
+        "date": "2026-12-13",
+        "runId": 49092116725,
+        "headSha": "eaae659db2fff6f2f879dcfdff4c956a1672d815"
+      },
+      "ASAA monitoring rules": {
+        "conclusion": "success",
+        "sha": "f197275",
+        "date": "2026-12-12",
+        "runId": 48947176525,
+        "headSha": "f19727572afc39cbcbd1497270cde7aeed84654e"
       }
     },
     "JARVIS": {
-      "JARVIS CI": {
-        "conclusion": "success",
-        "sha": "9e28ac9",
-        "date": "2026-11-30",
-        "runId": 46394442255,
-        "headSha": "9e28ac9d7200c45a00369814189379744ac01930"
-      },
       "Organization gates": {
         "conclusion": "failure",
-        "sha": "8f1f88d",
-        "date": "2026-11-24",
-        "runId": 45488055796,
-        "headSha": "8f1f88dac3cf1c118919addebe0d449503caa853"
+        "sha": "77deb57",
+        "date": "2026-12-21",
+        "runId": 50755635455,
+        "headSha": "77deb5726d3c54a37d828492a3059fe5c8d8c84e"
+      },
+      "CodeQL": {
+        "conclusion": "success",
+        "sha": "77deb57",
+        "date": "2026-12-21",
+        "runId": 50755634876,
+        "headSha": "77deb5726d3c54a37d828492a3059fe5c8d8c84e"
+      },
+      "JARVIS CI": {
+        "conclusion": "success",
+        "sha": "77deb57",
+        "date": "2026-12-21",
+        "runId": 50755635102,
+        "headSha": "77deb5726d3c54a37d828492a3059fe5c8d8c84e"
       },
       "JARVIS Android APK": {
         "conclusion": "success",
-        "sha": "644a2da",
-        "date": "2026-11-22",
-        "runId": 45063835614,
-        "headSha": "644a2dab648597479ba706cd40c6042e2834167d"
+        "sha": "d2579f2",
+        "date": "2026-12-19",
+        "runId": 50503719567,
+        "headSha": "d2579f2144f2c36d1c4affc56904421319df58d5"
       }
     },
     "Templates": {
-      "CI": {
-        "conclusion": "success",
-        "sha": "a770600",
-        "date": "2026-11-30",
-        "runId": 46391905354,
-        "headSha": "a770600c5006ba9d7c1183d71c42f55ea76a4da6"
-      },
       "Organization gates": {
         "conclusion": "failure",
-        "sha": "e4a7091",
-        "date": "2026-11-24",
-        "runId": 45449175664,
-        "headSha": "e4a70914c53ce1337f5f03fdc0a7389616597184"
+        "sha": "ff962ee",
+        "date": "2026-12-21",
+        "runId": 50765022326,
+        "headSha": "ff962eee1dd45f494088f4314b201f530da2044a"
+      },
+      "CI": {
+        "conclusion": "success",
+        "sha": "ff962ee",
+        "date": "2026-12-21",
+        "runId": 50765021610,
+        "headSha": "ff962eee1dd45f494088f4314b201f530da2044a"
       }
     }
   },
@@ -2223,24 +2258,24 @@
   ],
   "ciHeads": {
     "Configuration": {
-      "sha": "b161b9daac8747e02b68068975beaa66737f1c7b",
-      "checkedAt": "2026-11-30T19:26:30.425Z"
+      "sha": "77d40dfa70146c6af63deb170d6b3494e00a480d",
+      "checkedAt": "2026-12-21T10:33:07.332Z"
     },
     "organization": {
-      "sha": "41cefc426c05693de8166514b1b0525c6d345fed",
-      "checkedAt": "2026-11-30T19:26:32.944Z"
+      "sha": "b9d1365440255834d003db7113b363e2d7db494f",
+      "checkedAt": "2026-12-21T10:33:08.952Z"
     },
     "ASAA": {
-      "sha": "5b934f1b888a3aa3a0d62b36589c961f5c7be7e5",
-      "checkedAt": "2026-11-30T19:26:35.837Z"
+      "sha": "8c8fb50e1b1c62690a989367276bd31f9719f36f",
+      "checkedAt": "2026-12-21T10:33:10.503Z"
     },
     "JARVIS": {
-      "sha": "9e28ac9d7200c45a00369814189379744ac01930",
-      "checkedAt": "2026-11-30T19:26:39.866Z"
+      "sha": "77deb5726d3c54a37d828492a3059fe5c8d8c84e",
+      "checkedAt": "2026-12-21T10:33:11.977Z"
     },
     "Templates": {
-      "sha": "a770600c5006ba9d7c1183d71c42f55ea76a4da6",
-      "checkedAt": "2026-11-30T19:26:43.222Z"
+      "sha": "ff962eee1dd45f494088f4314b201f530da2044a",
+      "checkedAt": "2026-12-21T10:33:13.694Z"
     }
   }
 }
