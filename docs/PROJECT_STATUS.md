@@ -120,10 +120,12 @@ PR #38 (`fix-dashboard-mobile-ui`, responsive dashboard and non-blocking report 
 **Reporting window:** 2026-12-20 00:00–23:59 IST. **Current snapshot:** 2026-12-21 08:11 IST.
 
 ### Repository activity
+
 - Eight Markdown-only commits advanced `new` during the window, updating the four authoritative tracking files between 08:25 and 08:30 IST. Commit SHAs: `e4e3f45f950d2401dff6a395581832d9faeb7fdb`, `1f8c4eb8d883571ef5cbb51c58e8f2acb48f1c00`, `3373d685fc8482a11294f2a1cc974cef7061d985`, `9e97eb0fe5e7e2af5d8958116a5cadb4a00d1a02`, `acc573474f76001147abf474eb579bff7b14fb76`, `a23214e294d411438db930391edd62c2072fd366`, `e876d8a8387f9eb04e67b6f6693492d17340068c`, `7f7376be4b8a9d883868c35720f3ba3785b94558`.
 - No PR merge, issue change, GitHub release, or software deployment occurred within the window.
 
 ### Six-repository current progress snapshot
+
 | Repository | Evidence-based progress |
 |---|---:|
 | ASAA | 55.0% |
@@ -136,6 +138,7 @@ PR #38 (`fix-dashboard-mobile-ui`, responsive dashboard and non-blocking report 
 The cloud headline's older 38.1%/86-row figure is a stale count; the generated traceability matrix contains 95 rows and the normalized result is 37.6%. This is a denominator correction, not an implementation regression.
 
 ### Current governance and platform evidence
+
 - Current organization heads: main `2a00031b0dd2c2f25b5bc8994f59edc6141f4893`, dev `d2c4379020b866f50276a5227667c1be3e1880d2`, new `704a167503e1df9fbbb5aea61f0eb6a573017907`.
 - Main governance CI #50672551699 failed registry validation: risks ORG-R05 and ORG-R07 reference unknown dependency `DEP-AI-GATEWAY`. New/dev governance runs #50672491540 and #50672534916 failed; detailed root cause for dev is NOT VERIFIED.
 - Documentation checks #50672491518 (new) and #50672534832 (dev) failed because `reports/PROJECT_STATUS.md` and `reports/DEVELOPMENT_CHECKPOINTS.md` are stale. Markdown formatting, links, registry consistency and onboarding checks passed in the new run.
