@@ -2,6 +2,7 @@
 //   UPTIMEROBOT_API_KEY=... node scripts/uptimerobot-report.mjs
 import { appendFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
+import { probe } from './health-probe.mjs';
 
 export const expected = [
   { project: 'ASAA', endpoint: 'Vercel UI', url: 'https://asaa-seven.vercel.app/' },
@@ -61,13 +62,28 @@ function cell(v) {
   return String(v ?? '—').replace(/[|\r\n]/g, ' ').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
-/** Builds the Markdown report and returns it with the number of monitors that are down. */
-export function buildReport(monitors) {
+const isDown = m => ['DOWN', 'LOOKS_DOWN'].includes(String(m.status ?? '').toUpperCase());
+
+/**
+ * UptimeRobot counts a sleeping free-tier Render service as DOWN because it answers 502 while it wakes. Checks each
+ * DOWN monitor directly, waiting for a wake-up, and returns id -> probe result. Only the known production endpoints are
+ * requested; any other DOWN monitor gets no result and stays DOWN.
+ */
+export async function confirmDown(monitors, probeImpl = probe) {
+  const targets = monitors.filter(isDown)
+    .map(m => ({ id: m.id, target: expected.find(e => endpointKey(e.url) === endpointKey(m.url)) }))
+    .filter(t => t.target);
+  return new Map(await Promise.all(targets.map(async t => [t.id, await probeImpl(t.target)])));
+}
+
+/** Builds the Markdown report and returns it with the number of monitors that are down after the direct check. */
+export function buildReport(monitors, checks = new Map()) {
   const exact = expected.map(e => {
     const matches = monitors.filter(m => endpointKey(m.url) === endpointKey(e.url));
     return { ...e, matches };
   });
-  const down = monitors.filter(m => ['DOWN', 'LOOKS_DOWN'].includes(String(m.status ?? '').toUpperCase()));
+  const reported = monitors.filter(isDown);
+  const down = reported.filter(m => !checks.get(m.id)?.ok);
   const paused = monitors.filter(m => String(m.status ?? '').toUpperCase() === 'PAUSED');
   const covered = exact.filter(e => e.matches.length > 0).length;
 
@@ -76,7 +92,8 @@ export function buildReport(monitors) {
     '',
     '- Retrieved monitors: **' + monitors.length + '**',
     '- Exact endpoint coverage: **' + covered + '/' + expected.length + '**',
-    '- DOWN / LOOKS_DOWN: **' + down.length + '**',
+    '- DOWN / LOOKS_DOWN in UptimeRobot: **' + reported.length + '**',
+    '- Still down when checked directly: **' + down.length + '**',
     '- PAUSED: **' + paused.length + '**',
     '- API scope: GET-only; no monitor edits, pauses, creations, or deletions.',
     '',
@@ -88,6 +105,15 @@ export function buildReport(monitors) {
   for (const m of monitors) {
     lines.push('| ' + cell(m.id) + ' | ' + cell(m.friendlyName ?? m.name) + ' | ' +
       cell(m.type) + ' | ' + cell(m.status) + ' | ' + cell(m.interval) + ' | ' + cell(safeUrl(m.url)) + ' |');
+  }
+  if (reported.length) {
+    lines.push('', '## Direct check of monitors reported down', '', '| Name | Direct check | Seconds |', '|---|---|---:|');
+    for (const m of reported) {
+      const c = checks.get(m.id);
+      lines.push('| ' + cell(m.friendlyName ?? m.name) + ' | ' +
+        cell(c ? (c.ok ? 'UP' : 'DOWN') + ' (' + c.detail + ')' : 'Not checked: not a known production endpoint') +
+        ' | ' + cell(c?.seconds.toFixed(1)) + ' |');
+    }
   }
   lines.push('', '## Endpoint coverage', '', '| Project | Endpoint | Exact monitor(s) | Status |', '|---|---|---:|---|');
   for (const e of exact) {
@@ -102,11 +128,12 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   try {
     const key = process.env.UPTIMEROBOT_API_KEY;
     if (!key) throw new Error('Read-only API key is missing.');
-    const { text, down } = buildReport(await fetchPages(key));
+    const monitors = await fetchPages(key);
+    const { text, down } = buildReport(monitors, await confirmDown(monitors));
     if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, text);
     else console.log(text);
     if (down) {
-      console.error(down + ' monitor(s) are DOWN or LOOKS_DOWN. See the report; no monitor settings were changed.');
+      console.error(down + ' monitor(s) are down in UptimeRobot and did not pass a direct check. See the report; no monitor settings were changed.');
       process.exitCode = 1;
     }
   } catch (error) {
