@@ -1,0 +1,42 @@
+name: UptimeRobot read-only coverage report
+
+on:
+  schedule:
+    # Approximately 08:00 IST (02:30 UTC); GitHub scheduled execution may be delayed.
+    - cron: '30 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  uptime-report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check whether the read-only API key is configured
+        id: credential
+        env:
+          UPTIMEROBOT_API_KEY: ${{ secrets.UPTIMEROBOT_API_KEY }}
+        run: |
+          if [ -n "$UPTIMEROBOT_API_KEY" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Report missing owner setup
+        if: steps.credential.outputs.configured == 'false'
+        run: |
+          echo "::notice::UptimeRobot is not connected. Add a read-only UPTIMEROBOT_API_KEY GitHub Actions secret; never paste it into chat or repository files."
+
+      - name: Fetch monitors and generate endpoint coverage report (GET-only)
+        if: steps.credential.outputs.configured == 'true'
+        env:
+          UPTIMEROBOT_API_KEY: ${{ secrets.UPTIMEROBOT_API_KEY }}
+        run: |
+          node scripts/uptimerobot-report.mjs
