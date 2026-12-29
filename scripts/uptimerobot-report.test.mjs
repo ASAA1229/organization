@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildReport, endpointKey, expected, fetchPages } from './uptimerobot-report.mjs';
+import { buildReport, confirmDown, endpointKey, expected, fetchPages } from './uptimerobot-report.mjs';
 
 const reply = (body, status = 200) => new Response(JSON.stringify(body), { status });
 
@@ -25,4 +25,30 @@ test('pagination is followed, but never to another host', async () => {
 });
 test('an API error is reported without the key', async () => {
   await assert.rejects(fetchPages('super-secret', async () => reply({}, 401)), (e) => /HTTP 401/.test(e.message) && !e.message.includes('super-secret'));
+});
+test('a sleeping service that answers the direct check does not fail the report', async () => {
+  const monitors = [{ id: 7, friendlyName: 'api', status: 'DOWN', url: expected[5].url }];
+  const checks = await confirmDown(monitors, async (e) => ({ ...e, ok: true, attempts: 3, seconds: 48, detail: 'HTTP 200' }));
+  const { text, down } = buildReport(monitors, checks);
+  assert.equal(down, 0);
+  assert.match(text, /in UptimeRobot: \*\*1\*\*/);
+  assert.match(text, /\| api \| UP \(HTTP 200\) \| 48\.0 \|/);
+});
+test('a service that also fails the direct check stays down', async () => {
+  const monitors = [{ id: 7, friendlyName: 'api', status: 'LOOKS_DOWN', url: expected[5].url }];
+  const checks = await confirmDown(monitors, async (e) => ({ ...e, ok: false, attempts: 9, seconds: 180, detail: 'HTTP 502' }));
+  assert.equal(buildReport(monitors, checks).down, 1);
+});
+test('only down monitors of known endpoints are requested; unknown ones stay down', async () => {
+  const asked = [];
+  const monitors = [
+    { id: 1, status: 'UP', url: expected[0].url },
+    { id: 2, status: 'DOWN', url: 'https://other.example/?secret=1' },
+  ];
+  const checks = await confirmDown(monitors, async (e) => { asked.push(e.url); return { ok: true }; });
+  const { text, down } = buildReport(monitors, checks);
+  assert.deepEqual(asked, []);
+  assert.equal(down, 1);
+  assert.match(text, /Not checked/);
+  assert.ok(!text.includes('secret'));
 });
