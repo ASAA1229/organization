@@ -5,20 +5,33 @@
 **Working branch:** new
 **Evidence head before this documentation update:** 3e4b8eb6d356ce5d5554607e3dd45ad1e1f68a05
 
-## Testing status — 2026-12-29
+## Testing status — 2026-12-30
 
 This is the current status. Older sections below are kept as history. Results come from the organization-wide test audit of 2026-12-29 and the CI runs named here.
 
 | Measure | Result |
 |---|---|
-| Version on `main` | `af0c8b68` |
+| Release on `main` | `48ad4f06` (2026-12-29); later commits change documentation only |
 | Live on | Nothing to deploy; workflows only |
 | Automated tests | 89 passed, 0 failed, 1 skipped |
 | Coverage | Lines 84% (measured before the newest tests) |
-| CI | Governance CI 52553658925, UptimeRobot report 52554686575: all passed |
+| CI | Governance CI 52563269603, UptimeRobot report 52554686575: all passed |
 | Features | No capability register; see the five epics below |
 
-### All six repositories
+### Releases on `main`
+
+| Repository | Release | Date | Tests at the release | Runs on |
+|---|---|---|---|---|
+| ASAA | `072e60ad` | 2026-12-30 | 1,225 passed, 31 skipped | Render, Vercel |
+| cloud | `1dbb7129` | 2026-12-30 | 174 passed, 5 skipped | Render, Vercel |
+| JARVIS | `b2094f12` | 2026-12-29 | 1,309 passed, 2 skipped | Oracle server |
+| Configuration | `9fcda549` | 2026-12-29 | 406 passed, 66 skipped in Platform CI | Oracle server, Vercel |
+| Templates | `8b6db16b` | 2026-12-29 | 577 passed, 2 skipped | Render, Vercel |
+| organization | `48ad4f06` | 2026-12-29 | 89 passed, 1 skipped | Nothing to deploy |
+
+No test failed. These counts come from different runs than the audit below, so the two tables should not be compared row by row.
+
+### Test audit of 2026-12-29, all six repositories
 
 | Repository | Tests passed | Skipped | Required checks passed | Still open |
 |---|---:|---:|---:|---|
