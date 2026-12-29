@@ -1,0 +1,22 @@
+name: Production health
+
+on:
+  schedule:
+    - cron: '20 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    name: Probe every production endpoint (retries through free-tier cold starts)
+    # A failed scheduled run is e-mailed by GitHub, which makes this the outage alert for the sleeping Render APIs.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node scripts/health-probe.mjs
