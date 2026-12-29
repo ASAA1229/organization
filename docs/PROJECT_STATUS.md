@@ -5,6 +5,59 @@
 **Working branch:** new
 **Evidence head before this documentation update:** 3e4b8eb6d356ce5d5554607e3dd45ad1e1f68a05
 
+## Testing status — 2026-12-29
+
+This is the current status. Older sections below are kept as history. Results come from the organization-wide test audit of 2026-12-29 and the CI runs named here.
+
+| Measure | Result |
+|---|---|
+| Version on `main` | `af0c8b68` |
+| Live on | Nothing to deploy; workflows only |
+| Automated tests | 89 passed, 0 failed, 1 skipped |
+| Coverage | Lines 84% (measured before the newest tests) |
+| CI | Governance CI 52553658925, UptimeRobot report 52554686575: all passed |
+| Features | No capability register; see the five epics below |
+
+### All six repositories
+
+| Repository | Tests passed | Skipped | Required checks passed | Still open |
+|---|---:|---:|---:|---|
+| ASAA | 1,138 | 29 | 8 of 10 | signed-in workflows, code scanning |
+| JARVIS | 1,299 | 3 | 8 of 10 | end-to-end device runs, signed-in acceptance |
+| Templates | 577 | 2 | 8 of 10 | signed-in acceptance, code scanning |
+| Configuration | 473 | 47 | 6 of 10 | live identity tests, code scanning, load, employee portal |
+| cloud | 142 | 5 | 8 of 10 | signed-in acceptance, load |
+| organization | 89 | 1 | 4 of 5 | code scanning |
+| **Total** | **3,718** | **87** | **42 of 55** | 10 pending, 3 blocked, 0 failed |
+
+A blocked check needs the owner to sign in. Details are in `docs/PROJECT_STATUS.md` of each repository. This table is about testing, not about how much of each product is built.
+
+### Finalised
+
+On `main`, covered by checks, and confirmed working where it runs.
+
+- UptimeRobot report runs from `main` and checks a service directly before calling it down.
+- Registry, governance data and Markdown checks pass on `main`.
+- cloud is in the project registry, which now lists the six active repositories.
+
+### Implemented and tested
+
+On `main` with passing automated tests. Not yet confirmed by use on the live system.
+
+- Health probe and UptimeRobot report scripts.
+- Two high-severity advisories in the Markdown linter are fixed.
+
+### Implemented, testing pending
+
+- Owner review of the evidence records.
+- Four low-severity advisories that have no fix yet.
+- Dependabot alerts and code scanning: both are off, an owner setting.
+
+### Not implemented or not complete
+
+- Risk owners, scoring and dates in the risk register.
+- Shared contract copies outside cloud still list Portfolio.
+
 ## Purpose and boundary
 
 This is the organization knowledge and governance repository, not a product coding project. It owns the organization/project catalogue, policies, ownership and change-control registers, onboarding documentation, cross-project health and reporting. Governance scripts and tests are assessed only as controls for those responsibilities, not as a product application.
