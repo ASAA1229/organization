@@ -24,6 +24,6 @@
     "docs:progress": "node scripts/docs/progress.mjs"
   },
   "devDependencies": {
-    "markdownlint-cli2": "^0.18.1"
+    "markdownlint-cli2": "^0.25.0"
   }
 }
