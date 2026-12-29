@@ -4,9 +4,9 @@
 **Evidence head:** new / 3e4b8eb6d356ce5d5554607e3dd45ad1e1f68a05  
 **Overall assessment:** **NO-GO for governance promotion/publication until registry scope and owner change-control are reconciled.** Software deployment is not applicable.
 
-## Update — 2026-12-29
+## Update — 2026-12-30
 
-**Not a full GO:** risk ownership is incomplete. Version `af0c8b68` was promoted to `main` with owner approval. Automated tests: 89 passed, 0 failed, 1 skipped. What is finalised, tested and still pending is listed in [PROJECT_STATUS.md](PROJECT_STATUS.md#testing-status--2026-12-29). Where the gate table below differs, this update is newer.
+**Not a full GO:** risk ownership is incomplete. Version `48ad4f06` was promoted to `main` with owner approval. Automated tests: 89 passed, 0 failed, 1 skipped. What is finalised, tested and still pending is listed in [PROJECT_STATUS.md](PROJECT_STATUS.md#testing-status--2026-12-30). Where the gate table below differs, this update is newer.
 
 | Gate | State | Evidence |
 |---|---|---|
