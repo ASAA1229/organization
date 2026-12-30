@@ -27,7 +27,7 @@ test('an API error is reported without the key', async () => {
   await assert.rejects(fetchPages('super-secret', async () => reply({}, 401)), (e) => /HTTP 401/.test(e.message) && !e.message.includes('super-secret'));
 });
 test('a sleeping service that answers the direct check does not fail the report', async () => {
-  const monitors = [{ id: 7, friendlyName: 'api', status: 'DOWN', url: expected[5].url }];
+  const monitors = [{ id: 7, friendlyName: 'api', status: 'DOWN', url: expected.find((e) => e.url.includes('onrender.com')).url }];
   const checks = await confirmDown(monitors, async (e) => ({ ...e, ok: true, attempts: 3, seconds: 48, detail: 'HTTP 200' }));
   const { text, down } = buildReport(monitors, checks);
   assert.equal(down, 0);
@@ -35,7 +35,7 @@ test('a sleeping service that answers the direct check does not fail the report'
   assert.match(text, /\| api \| UP \(HTTP 200\) \| 48\.0 \|/);
 });
 test('a service that also fails the direct check stays down', async () => {
-  const monitors = [{ id: 7, friendlyName: 'api', status: 'LOOKS_DOWN', url: expected[5].url }];
+  const monitors = [{ id: 7, friendlyName: 'api', status: 'LOOKS_DOWN', url: expected.find((e) => e.url.includes('onrender.com')).url }];
   const checks = await confirmDown(monitors, async (e) => ({ ...e, ok: false, attempts: 9, seconds: 180, detail: 'HTTP 502' }));
   assert.equal(buildReport(monitors, checks).down, 1);
 });
