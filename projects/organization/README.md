@@ -29,16 +29,15 @@ Accountable: organization-owner. Responsible: project-owner (no named holder). C
 
 | Direction | Dependency | Counterpart | Status |
 |---|---|---|---|
-| provides | DEP-SERVICE-MANIFEST | ASAA, JARVIS, Templates | active-in-code |
-| provides | DEP-SHARED-ASSETS | Templates | candidate |
-| provides | DEP-CI-ARTIFACTS | ASAA, JARVIS, Templates | planned |
-| provides | DEP-GOVERNANCE-REPORT | Configuration, ASAA, JARVIS, Templates | active-in-code |
+| provides | DEP-SERVICE-MANIFEST | ASAA, JARVIS | active-in-code |
+| provides | DEP-CI-ARTIFACTS | ASAA, JARVIS | planned |
+| provides | DEP-GOVERNANCE-REPORT | Configuration, ASAA, JARVIS | active-in-code |
 
 It also provides the reusable change-control workflow that every repository's `Organization gates` workflow calls. It reads other repositories' clones and the GitHub API read-only; it never writes to them.
 
 ## Known limitations
 
-- The `cloud` repository is not registered.
+- The `cloud` repository is registered but has no profile, baseline or dependency entries.
 - `requirements-progress.json` is dated 2026-11-30.
 - Role holders other than the organization owner are unassigned.
 - No cross-repository live integration test exists.

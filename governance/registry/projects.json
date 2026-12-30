@@ -132,37 +132,6 @@
       }
     },
     {
-      "id": "templates",
-      "name": "Templates",
-      "kind": "product",
-      "classification": "Professional",
-      "repository": {
-        "slug": "ASAA1229/Templates",
-        "localDir": "Templates"
-      },
-      "baselineProgress": {
-        "percent": 74,
-        "source": "Phase D master development prompt"
-      },
-      "responsibilities": [
-        "template-authoring",
-        "generation",
-        "export",
-        "environment-snapshot",
-        "ci-artifact-connectors"
-      ],
-      "raci": {
-        "accountable": "organization-owner",
-        "responsible": "project-owner",
-        "consulted": [
-          "architecture-security"
-        ],
-        "informed": [
-          "repository-admin"
-        ]
-      }
-    },
-    {
       "id": "cloud",
       "name": "cloud",
       "kind": "shared-foundation",

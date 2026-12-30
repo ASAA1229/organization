@@ -10,12 +10,11 @@ Which repository is the system of record for each data domain, as recorded in `g
 |---|---|---|---|
 | people | ASAA | yes | none recorded |
 | finance | ASAA | no | none recorded |
-| ecosystem-events | ASAA | no | produced by JARVIS, Templates |
+| ecosystem-events | ASAA | no | produced by JARVIS |
 | identities | Configuration | yes | consumed by ASAA, JARVIS |
 | devices | JARVIS | yes | none recorded |
-| templates-catalog | Templates | no | none recorded |
 | dependency-policy | Configuration | no | consumed by organization |
-| governance-registry | organization | no | consumed by Configuration, ASAA, JARVIS, Templates |
+| governance-registry | organization | no | consumed by Configuration, ASAA, JARVIS |
 
 ## Open decisions
 
@@ -23,4 +22,4 @@ For every domain the registry leaves the owner and the classification and correc
 
 ## Identity clients
 
-`governance/registry/identity.json` lists the clients in Configuration's realm and the setting each project reads: ASAA (`asaa-portal`, `asaa-api-docs`, `asaa-api`, `asaa-identity-sync`), JARVIS (`jarvis-companion`, `jarvis-events`), Templates (`templates-web`, `templates-events`). `node scripts/governance.mjs identity` compares them with each project's example configuration.
+`governance/registry/identity.json` lists the clients in Configuration's realm and the setting each project reads: ASAA (`asaa-portal`, `asaa-api-docs`, `asaa-api`, `asaa-identity-sync`) and JARVIS (`jarvis-companion`, `jarvis-events`). `node scripts/governance.mjs identity` compares them with each project's example configuration.

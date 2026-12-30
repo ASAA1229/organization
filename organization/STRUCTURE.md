@@ -14,6 +14,7 @@ Directory map of the organization repository as it exists on `new` (2026-12-19).
 | `.github/workflows/docs-refresh.yml` | Weekly CI evidence refresh; opens a pull request into `new` when output changes |
 | `governance/registry/` | Registry JSON files (one schema each, `asaa.governance.*.v1`) |
 | `governance/evidence/evidence.json` | Evidence records written by `node scripts/governance.mjs evidence add` |
+| `governance/evidence/retired/` | Closed records of terminated projects, kept unchanged; not loaded by the tooling |
 | `governance/secret-scan-allowlist.json` | Reviewed exceptions for the secret scanner |
 | `governance/*.md` | Policies, decisions and standards |
 | `scripts/governance.mjs` | Governance CLI (report, health, checkpoints, model, ownership, inventory, compliance, secrets, risks, progress, trace, contracts, identity, data-domains, graph, shared-tooling, change-control, pr-check, evidence) |

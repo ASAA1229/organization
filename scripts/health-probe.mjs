@@ -7,11 +7,9 @@ import { pathToFileURL } from 'node:url';
 export const ENDPOINTS = [
   { project: 'ASAA', name: 'web', url: 'https://asaa-seven.vercel.app/' },
   { project: 'JARVIS', name: 'companion web', url: 'https://jarvis-companion-topaz.vercel.app/' },
-  { project: 'Templates', name: 'web', url: 'https://templates-web-wine.vercel.app/' },
   { project: 'Configuration', name: 'web', url: 'https://configuration-web-sigma.vercel.app/portal/' },
   { project: 'cloud', name: 'console', url: 'https://cloud-dashboard-black.vercel.app/' },
   { project: 'ASAA', name: 'API readiness', url: 'https://asaa-api.onrender.com/ready' },
-  { project: 'Templates', name: 'API readiness', url: 'https://asaa-templates-api.onrender.com/api/health/ready' },
   { project: 'cloud', name: 'API readiness', url: 'https://asaa-cloud.onrender.com/actuator/health/readiness' },
   { project: 'Configuration', name: 'server', url: 'https://configuration-web-sigma.vercel.app/api/v1/health' },
   { project: 'JARVIS', name: 'core', url: 'https://jarvis.129-203-101-218.sslip.io/companion' },

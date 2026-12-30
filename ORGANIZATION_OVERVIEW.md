@@ -14,13 +14,12 @@ The authoritative project list is `governance/registry/projects.json`. It regist
 | Configuration | shared foundation | policy, dependency approval, data locality, environment configuration, identity configuration | [profile](projects/Configuration/README.md) |
 | ASAA | product | enterprise platform, identity lifecycle, workforce, finance workflows, reporting, ecosystem events | [profile](projects/ASAA/README.md) |
 | JARVIS | product | assistant, agent automation, voice, device sessions, AI gateway, CI artifact interfaces | [profile](projects/JARVIS/README.md) |
-| Templates | product | template authoring, generation, export, environment snapshot, CI artifact connectors | [profile](projects/Templates/README.md) |
-
-The GitHub organization also has a `cloud` repository. It is **not** in the registry yet, so the governance engine does not inventory, score or report it. Adding it needs a registry change through a pull request into `new` (pending work ORG-PW-01 in [docs/PENDING_WORK_REGISTER.md](docs/PENDING_WORK_REGISTER.md)).
+| cloud | shared foundation | cloud control plane, resource catalogue and lifecycle, identity and access, audit and quotas, provider abstraction, observability, local simulator | none yet |
 
 ## Changes
 
 - Portfolio removed from the organisation on 2026-12-20 by owner directive.
+- Templates terminated on 2026-12-30 by owner directive. Its closed records are in `governance/evidence/retired/templates.json`.
 
 ## Operating model in brief
 
