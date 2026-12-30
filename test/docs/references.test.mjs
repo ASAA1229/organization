@@ -18,7 +18,7 @@ test('required structure: missing files and project profiles are reported', asyn
   assert.ok(!rules(r, 'required-missing').some((f) => f.file === 'README.md'));
   const profile = rules(r, 'project-profile-missing').map((f) => f.file);
   assert.ok(profile.includes('projects/JARVIS/README.md'));
-  assert.ok(profile.includes('projects/Templates'));
+  assert.ok(profile.includes('projects/Configuration'));
   assert.ok(!profile.includes('projects/ASAA/README.md'));
 });
 

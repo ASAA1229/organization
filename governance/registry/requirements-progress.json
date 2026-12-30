@@ -13,7 +13,6 @@
   "previousEstimates": {
     "ASAA": 59,
     "JARVIS": 61,
-    "Templates": 69,
     "organization": 35,
     "Configuration": 15
   },
@@ -21,14 +20,12 @@
   "changeReasons": {
     "ASAA": "HR, payroll, leave, AP/procurement, reports and PostgreSQL migration tests (PRs 25-38) are merged with API, Web and PostgreSQL CI green; release, live integration and Configuration paths remain open.",
     "JARVIS": "Studio, VS Code and browser editions, RAG, language, research, memory layers, approvals and multi-LLM (PRs 89-107) are merged with CI green; device acceptance, live integration and owner GO remain open.",
-    "Templates": "Little changed in verified evidence since the earlier estimate: SSO and hardening merged, CI green, but certification, multi-stack, UAT and release are still open.",
     "organization": "Earlier figure predates the governance model, checkpoints, registers, dashboard and docs set; branch protection, named owners, integration tests and owner acceptance are still open.",
     "Configuration": "Earlier figure covered policy checks only; the endpoint platform (core, server, web, Windows agent; PRs 21-30) is merged, but only the policy checks run in CI and nothing is accepted."
   },
   "repositories": [
     "ASAA",
     "JARVIS",
-    "Templates",
     "organization",
     "Configuration"
   ],
@@ -123,22 +120,6 @@
         "date": "2026-11-22",
         "runId": 45063835614,
         "headSha": "644a2dab648597479ba706cd40c6042e2834167d"
-      }
-    },
-    "Templates": {
-      "CI": {
-        "conclusion": "success",
-        "sha": "a770600",
-        "date": "2026-11-30",
-        "runId": 46391905354,
-        "headSha": "a770600c5006ba9d7c1183d71c42f55ea76a4da6"
-      },
-      "Organization gates": {
-        "conclusion": "failure",
-        "sha": "e4a7091",
-        "date": "2026-11-24",
-        "runId": 45449175664,
-        "headSha": "e4a70914c53ce1337f5f03fdc0a7389616597184"
       }
     }
   },
@@ -596,7 +577,7 @@
       "repo": "ASAA",
       "area": "Ecosystem",
       "dimension": "integration",
-      "title": "Live cross-project run with JARVIS and Templates producing events into ASAA",
+      "title": "Live cross-project run with JARVIS producing events into ASAA",
       "weight": 3,
       "state": "not-implemented",
       "evidence": []
@@ -1103,7 +1084,7 @@
       "repo": "JARVIS",
       "area": "Ecosystem",
       "dimension": "integration",
-      "title": "Live cross-project run (ASAA and Templates against a running JARVIS)",
+      "title": "Live cross-project run (ASAA against a running JARVIS)",
       "weight": 3,
       "state": "not-implemented",
       "evidence": []
@@ -1141,418 +1122,6 @@
       "weight": 3,
       "state": "not-implemented",
       "evidence": []
-    },
-    {
-      "id": "TPL-D01",
-      "repo": "Templates",
-      "area": "Identity and access",
-      "dimension": "development",
-      "title": "Authentication, sessions, MFA and authorization matrix",
-      "weight": 4,
-      "state": "tested",
-      "evidence": [
-        "pr:Templates#20",
-        "test:Templates:apps/api/test/auth.test.ts",
-        "test:Templates:apps/api/test/mfa.test.ts",
-        "test:Templates:apps/api/test/authorization-matrix.test.ts",
-        "ci:Templates:CI"
-      ]
-    },
-    {
-      "id": "TPL-D02",
-      "repo": "Templates",
-      "area": "Projects",
-      "dimension": "development",
-      "title": "Projects, requirements, dashboard and permission-aware search",
-      "weight": 4,
-      "state": "tested",
-      "evidence": [
-        "test:Templates:apps/api/test/domain.test.ts",
-        "test:Templates:apps/api/test/search.test.ts",
-        "ci:Templates:CI"
-      ]
-    },
-    {
-      "id": "TPL-D03",
-      "repo": "Templates",
-      "area": "Catalog and library",
-      "dimension": "development",
-      "title": "Private catalog, manifest-driven template library, taxonomy and authoring",
-      "weight": 4,
-      "state": "tested",
-      "evidence": [
-        "pr:Templates#12",
-        "test:Templates:apps/api/test/template-library-batch.test.ts",
-        "test:Templates:apps/api/test/template-lifecycle.test.ts",
-        "ci:Templates:CI"
-      ]
-    },
-    {
-      "id": "TPL-D04",
-      "repo": "Templates",
-      "area": "Generation",
-      "dimension": "development",
-      "title": "Blueprint preview, generation and export with provenance",
-      "weight": 4,
-      "state": "tested",
-      "evidence": [
-        "test:Templates:apps/api/test/generation.test.ts",
-        "test:Templates:apps/api/test/generation-engine.test.ts",
-        "test:Templates:apps/api/test/export.test.ts",
-        "ci:Templates:CI"
-      ]
-    },
-    {
-      "id": "TPL-D05",
-      "repo": "Templates",
-      "area": "Generation",
-      "dimension": "development",
-      "title": "Broader multi-stack generation",
-      "weight": 3,
-      "state": "partial",
-      "fraction": 0.4,
-      "evidence": [
-        "test:Templates:apps/api/test/generator-adapters.test.ts"
-      ],
-      "note": "README lists broader multi-stack generation as open."
-    },
-    {
-      "id": "TPL-D06",
-      "repo": "Templates",
-      "area": "Generation",
-      "dimension": "development",
-      "title": "Template certification",
-      "weight": 3,
-      "state": "partial",
-      "fraction": 0.6,
-      "evidence": [
-        "test:Templates:apps/api/test/certification.test.ts",
-        "file:Templates:apps/api/src/cli/certify-templates.ts"
-      ],
-      "note": "README lists certification as subject to verification gates."
-    },
-    {
-      "id": "TPL-D07",
-      "repo": "Templates",
-      "area": "Workspace",
-      "dimension": "development",
-      "title": "Local Git and environment workspace",
-      "weight": 3,
-      "state": "tested",
-      "evidence": [
-        "test:Templates:apps/api/test/workspace.test.ts",
-        "test:Templates:apps/api/test/workspace-files.test.ts",
-        "ci:Templates:CI"
-      ]
-    },
-    {
-      "id": "TPL-D08",
-      "repo": "Templates",
-      "area": "Workspace",
-      "dimension": "development",
-      "title": "Isolated execution jobs",
-      "weight": 3,
-      "state": "tested",
-      "evidence": [
-        "pr:Templates#18",
-        "test:Templates:apps/api/test/execution-jobs.test.ts",
-        "test:Templates:apps/api/test/execution.test.ts",
-        "ci:Templates:CI"
-      ]
-    },
-    {
-      "id": "TPL-D09",
-      "repo": "Templates",
-      "area": "Delivery",
-      "dimension": "development",
-      "title": "Delivery requests, connectors and repository provisioning",
-      "weight": 3,
-      "state": "partial",
-      "fraction": 0.6,
-      "evidence": [
-        "test:Templates:apps/api/test/connectors.test.ts",
-        "file:Templates:apps/api/src/modules/delivery/delivery.ts"
-      ],
-      "note": "Mock connectors; complete repository provisioning remains open."
-    },
-    {
-      "id": "TPL-D10",
-      "repo": "Templates",
-      "area": "Collaboration",
-      "dimension": "development",
-      "title": "Project sharing, comments and presence",
-      "weight": 2,
-      "state": "tested",
-      "evidence": [
-        "test:Templates:apps/api/test/collaboration.test.ts",
-        "test:Templates:apps/api/test/project-sharing.test.ts",
-        "ci:Templates:CI"
-      ]
-    },
-    {
-      "id": "TPL-D11",
-      "repo": "Templates",
-      "area": "Web application",
-      "dimension": "development",
-      "title": "React web application journeys (library, generation, workspace, tools)",
-      "weight": 4,
-      "state": "tested",
-      "evidence": [
-        "test:Templates:apps/web/e2e/journey.spec.ts",
-        "test:Templates:apps/web/e2e/generation.spec.ts",
-        "ci:Templates:CI"
-      ]
-    },
-    {
-      "id": "TPL-T01",
-      "repo": "Templates",
-      "area": "API tests",
-      "dimension": "testing",
-      "title": "API test suite (37 files) via npm run validate in CI",
-      "weight": 5,
-      "state": "tested",
-      "evidence": [
-        "test:Templates:apps/api/test/health.test.ts",
-        "ci:Templates:CI"
-      ]
-    },
-    {
-      "id": "TPL-T02",
-      "repo": "Templates",
-      "area": "Browser tests",
-      "dimension": "testing",
-      "title": "Playwright E2E (11 specs) in CI",
-      "weight": 4,
-      "state": "tested",
-      "evidence": [
-        "test:Templates:apps/web/e2e/workspace.spec.ts",
-        "test:Templates:apps/web/e2e/zz-release-lifecycle.spec.ts",
-        "ci:Templates:CI"
-      ]
-    },
-    {
-      "id": "TPL-T03",
-      "repo": "Templates",
-      "area": "Browser tests",
-      "dimension": "testing",
-      "title": "Accessibility, reflow and responsive specs",
-      "weight": 2,
-      "state": "tested",
-      "evidence": [
-        "test:Templates:apps/web/e2e/accessibility.spec.ts",
-        "test:Templates:apps/web/e2e/reflow.spec.ts",
-        "ci:Templates:CI"
-      ]
-    },
-    {
-      "id": "TPL-T04",
-      "repo": "Templates",
-      "area": "Security tests",
-      "dimension": "testing",
-      "title": "Security hardening and rate-limit tests",
-      "weight": 3,
-      "state": "tested",
-      "evidence": [
-        "test:Templates:apps/api/test/security-hardening.test.ts",
-        "test:Templates:apps/api/test/rate-limit.test.ts",
-        "ci:Templates:CI"
-      ]
-    },
-    {
-      "id": "TPL-T05",
-      "repo": "Templates",
-      "area": "Security tests",
-      "dimension": "testing",
-      "title": "Exhaustive endpoint-level authorization verification",
-      "weight": 3,
-      "state": "partial",
-      "fraction": 0.5,
-      "evidence": [
-        "test:Templates:apps/api/test/authorization-matrix.test.ts"
-      ],
-      "note": "README lists complete endpoint-level verification as open."
-    },
-    {
-      "id": "TPL-T06",
-      "repo": "Templates",
-      "area": "Acceptance",
-      "dimension": "testing",
-      "title": "Owner user-acceptance testing",
-      "weight": 3,
-      "state": "not-implemented",
-      "evidence": []
-    },
-    {
-      "id": "TPL-O01",
-      "repo": "Templates",
-      "area": "CI",
-      "dimension": "devops",
-      "title": "CI: audit, migrate, validate, smoke, certify, E2E, generated-file validation",
-      "weight": 5,
-      "state": "tested",
-      "evidence": [
-        "file:Templates:.github/workflows/ci.yml",
-        "ci:Templates:CI"
-      ]
-    },
-    {
-      "id": "TPL-O02",
-      "repo": "Templates",
-      "area": "CI",
-      "dimension": "devops",
-      "title": "Dependency audit and SBOM verification",
-      "weight": 2,
-      "state": "tested",
-      "evidence": [
-        "file:Templates:scripts/sbom-verify.mjs",
-        "file:Templates:scripts/lockfile-sbom.mjs",
-        "ci:Templates:CI"
-      ]
-    },
-    {
-      "id": "TPL-O03",
-      "repo": "Templates",
-      "area": "Deployment",
-      "dimension": "devops",
-      "title": "Local production deploy, rollback and restore drill",
-      "weight": 3,
-      "state": "implemented-untested",
-      "evidence": [
-        "file:Templates:deploy/local-prod/deploy.ps1",
-        "file:Templates:deploy/local-prod/restore-drill.ps1"
-      ]
-    },
-    {
-      "id": "TPL-O04",
-      "repo": "Templates",
-      "area": "Deployment",
-      "dimension": "devops",
-      "title": "Free-tier deployment descriptors",
-      "weight": 1,
-      "state": "implemented-untested",
-      "evidence": [
-        "file:Templates:deploy/free-tier/render.yaml"
-      ]
-    },
-    {
-      "id": "TPL-O05",
-      "repo": "Templates",
-      "area": "Operations",
-      "dimension": "devops",
-      "title": "Database backup, verify and restore-check",
-      "weight": 2,
-      "state": "tested",
-      "evidence": [
-        "file:Templates:scripts/db-backup.mjs",
-        "test:Templates:apps/api/test/backup-restore.test.ts",
-        "ci:Templates:CI"
-      ]
-    },
-    {
-      "id": "TPL-O06",
-      "repo": "Templates",
-      "area": "Operations",
-      "dimension": "devops",
-      "title": "Production operations runbook and monitoring",
-      "weight": 3,
-      "state": "partial",
-      "fraction": 0.3,
-      "evidence": [
-        "file:Templates:docs/OPERATIONS.md"
-      ]
-    },
-    {
-      "id": "TPL-I01",
-      "repo": "Templates",
-      "area": "Ecosystem",
-      "dimension": "integration",
-      "title": "ASAA event producer with durable outbox and service manifest",
-      "weight": 4,
-      "state": "tested",
-      "evidence": [
-        "file:Templates:apps/api/src/modules/integration/events.ts",
-        "test:Templates:apps/api/test/asaa-events.test.ts",
-        "test:Templates:apps/api/test/service-manifest.test.ts",
-        "ci:Templates:CI"
-      ]
-    },
-    {
-      "id": "TPL-I02",
-      "repo": "Templates",
-      "area": "Ecosystem",
-      "dimension": "integration",
-      "title": "JARVIS as AI provider",
-      "weight": 3,
-      "state": "tested",
-      "evidence": [
-        "file:Templates:apps/api/src/modules/ai/jarvis.ts",
-        "test:Templates:apps/api/test/ai.test.ts",
-        "ci:Templates:CI"
-      ]
-    },
-    {
-      "id": "TPL-I03",
-      "repo": "Templates",
-      "area": "Ecosystem",
-      "dimension": "integration",
-      "title": "Optional single sign-on through the shared realm (templates-web)",
-      "weight": 3,
-      "state": "tested",
-      "evidence": [
-        "file:Templates:apps/api/src/modules/auth/oidc.ts",
-        "test:Templates:apps/api/test/sso.test.ts",
-        "pr:Templates#18",
-        "ci:Templates:CI"
-      ]
-    },
-    {
-      "id": "TPL-I04",
-      "repo": "Templates",
-      "area": "Ecosystem",
-      "dimension": "integration",
-      "title": "Live cross-project run against ASAA, JARVIS and the shared realm",
-      "weight": 3,
-      "state": "not-implemented",
-      "evidence": []
-    },
-    {
-      "id": "TPL-R01",
-      "repo": "Templates",
-      "area": "Release",
-      "dimension": "release",
-      "title": "Owner acceptance and release decision",
-      "weight": 5,
-      "state": "not-implemented",
-      "evidence": []
-    },
-    {
-      "id": "TPL-R02",
-      "repo": "Templates",
-      "area": "Release",
-      "dimension": "release",
-      "title": "End-to-end authentication verification and MFA policy",
-      "weight": 3,
-      "state": "partial",
-      "fraction": 0.5,
-      "evidence": [
-        "test:Templates:apps/api/test/mfa.test.ts",
-        "test:Templates:apps/api/test/sso.test.ts"
-      ],
-      "note": "README lists end-to-end verification and MFA policy as open."
-    },
-    {
-      "id": "TPL-R03",
-      "repo": "Templates",
-      "area": "Release",
-      "dimension": "release",
-      "title": "Template release lifecycle (publish, diff, update plan)",
-      "weight": 2,
-      "state": "tested",
-      "evidence": [
-        "test:Templates:apps/web/e2e/zz-release-lifecycle.spec.ts",
-        "test:Templates:apps/api/test/template-update.test.ts",
-        "ci:Templates:CI"
-      ]
     },
     {
       "id": "CFG-D01",
@@ -1811,7 +1380,7 @@
       "repo": "Configuration",
       "area": "Ecosystem",
       "dimension": "integration",
-      "title": "Shared Keycloak realm clients for ASAA, JARVIS and Templates (portal, API, events, identity sync)",
+      "title": "Shared Keycloak realm clients for ASAA and JARVIS (portal, API, events, identity sync)",
       "weight": 4,
       "state": "implemented-untested",
       "evidence": [
@@ -2161,7 +1730,7 @@
       "repo": "organization",
       "area": "Integration tests",
       "dimension": "testing",
-      "title": "Cross-repository integration test run (ASAA, JARVIS, Templates, Configuration together)",
+      "title": "Cross-repository integration test run (ASAA, JARVIS, Configuration together)",
       "weight": 3,
       "state": "not-implemented",
       "evidence": []
@@ -2237,10 +1806,6 @@
     "JARVIS": {
       "sha": "9e28ac9d7200c45a00369814189379744ac01930",
       "checkedAt": "2026-11-30T19:26:39.866Z"
-    },
-    "Templates": {
-      "sha": "a770600c5006ba9d7c1183d71c42f55ea76a4da6",
-      "checkedAt": "2026-11-30T19:26:43.222Z"
     }
   }
 }

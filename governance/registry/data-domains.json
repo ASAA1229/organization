@@ -18,7 +18,7 @@
     {
       "id": "ecosystem-events", "title": "Ingested ecosystem audit events", "systemOfRecord": "asaa",
       "evidence": [{ "project": "asaa", "path": "apps/ap-api/src/asaa_integration/models.py" }],
-      "consumers": [], "producers": ["jarvis", "templates"],
+      "consumers": [], "producers": ["jarvis"],
       "synchronization": "asaa.event.v1 envelopes POSTed by each producer (DEP-EVENTS); producers keep their own audit store",
       "personalData": false, "owner": null, "classification": null,
       "retention": "180 days, configurable (owner-approved 2026-11-18, ASAA apps/ap-api/src/asaa_ap/config.py integration_event_retention_days)",
@@ -38,12 +38,6 @@
       "personalData": true, "owner": null, "classification": null, "retention": null, "correctionDeletion": null
     },
     {
-      "id": "templates-catalog", "title": "Templates, releases and delivery ledger", "systemOfRecord": "templates",
-      "evidence": [{ "project": "templates", "path": "apps/api/prisma/schema.prisma" }],
-      "consumers": [], "synchronization": "none: exports and hand-offs are recorded in the Templates delivery ledger",
-      "personalData": false, "owner": null, "classification": null, "retention": null, "correctionDeletion": null
-    },
-    {
       "id": "dependency-policy", "title": "Dependency, image and configuration policy records", "systemOfRecord": "configuration",
       "evidence": [{ "project": "configuration", "path": "policy/install-import-approvals.json" }],
       "consumers": ["organization"], "synchronization": "asaa.configuration.policy-report.v1 consumed by the governance report (DEP-POLICY-GATE)",
@@ -52,7 +46,7 @@
     {
       "id": "governance-registry", "title": "Projects, risks, dependencies, backlog and evidence", "systemOfRecord": "organization",
       "evidence": [{ "project": "organization", "path": "governance/registry/projects.json" }],
-      "consumers": ["configuration", "asaa", "jarvis", "templates"], "synchronization": "asaa.governance.report.v1 (DEP-GOVERNANCE-REPORT)",
+      "consumers": ["configuration", "asaa", "jarvis"], "synchronization": "asaa.governance.report.v1 (DEP-GOVERNANCE-REPORT)",
       "personalData": false, "owner": null, "classification": null, "retention": null, "correctionDeletion": null
     }
   ]

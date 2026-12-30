@@ -1,0 +1,1433 @@
+{
+  "schema": "asaa.governance.retired-project.v1",
+  "project": "templates",
+  "retiredOn": "2026-12-30",
+  "reason": "Terminated by the owner. Closed historical records, copied unchanged from the governance registry and evidence log. Not loaded by the governance tooling: the repository is being deleted, so its commits can no longer be verified.",
+  "projectEntry": {
+    "id": "templates",
+    "name": "Templates",
+    "kind": "product",
+    "classification": "Professional",
+    "repository": {
+      "slug": "ASAA1229/Templates",
+      "localDir": "Templates"
+    },
+    "baselineProgress": {
+      "percent": 74,
+      "source": "Phase D master development prompt"
+    },
+    "responsibilities": [
+      "template-authoring",
+      "generation",
+      "export",
+      "environment-snapshot",
+      "ci-artifact-connectors"
+    ],
+    "raci": {
+      "accountable": "organization-owner",
+      "responsible": "project-owner",
+      "consulted": [
+        "architecture-security"
+      ],
+      "informed": [
+        "repository-admin"
+      ]
+    }
+  },
+  "milestones": [
+    {
+      "id": "D3",
+      "title": "Templates",
+      "projects": [
+        "templates"
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "E:D5",
+      "title": "Phase E: Templates",
+      "projects": [
+        "templates"
+      ],
+      "priority": "P1",
+      "checklist": "phase-e"
+    },
+    {
+      "id": "E2:D5",
+      "title": "Phase E2: Templates",
+      "projects": [
+        "templates"
+      ],
+      "priority": "P1",
+      "checklist": "phase-e2"
+    },
+    {
+      "id": "E3:D5",
+      "title": "Phase E3: Templates authentication and web hardening",
+      "projects": [
+        "templates"
+      ],
+      "priority": "P1",
+      "checklist": "phase-e3"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "D3.1",
+      "project": "templates",
+      "title": "Template authoring architecture"
+    },
+    {
+      "id": "D3.2",
+      "project": "templates",
+      "title": "Visual editing and configuration workflows"
+    },
+    {
+      "id": "D3.3",
+      "project": "templates",
+      "title": "Advanced source-code editing and configuration"
+    },
+    {
+      "id": "D3.4",
+      "project": "templates",
+      "title": "AI-assisted template creation"
+    },
+    {
+      "id": "D3.5",
+      "project": "templates",
+      "title": "JARVIS mini-features integration"
+    },
+    {
+      "id": "D3.6",
+      "project": "templates",
+      "title": "Template catalogue and taxonomy management"
+    },
+    {
+      "id": "D3.7",
+      "project": "templates",
+      "title": "Sector-specific template organization and administration"
+    },
+    {
+      "id": "D3.8",
+      "project": "templates",
+      "title": "Template generation and customization workflows"
+    },
+    {
+      "id": "D3.9",
+      "project": "templates",
+      "title": "Generated-project structure and configuration"
+    },
+    {
+      "id": "D3.10",
+      "project": "templates",
+      "title": "Template versioning and lifecycle management"
+    },
+    {
+      "id": "D3.11",
+      "project": "templates",
+      "title": "Collaboration and shared-workspace functionality"
+    },
+    {
+      "id": "D3.12",
+      "project": "templates",
+      "title": "ZIP export workflows"
+    },
+    {
+      "id": "D3.13",
+      "project": "templates",
+      "title": "GitHub repository creation and handoff interfaces"
+    },
+    {
+      "id": "D3.14",
+      "project": "templates",
+      "title": "Deployment workflow integrations"
+    },
+    {
+      "id": "D3.15",
+      "project": "templates",
+      "title": "Isolated execution and resource control"
+    },
+    {
+      "id": "D3.16",
+      "project": "templates",
+      "title": "Execution cancellation and cleanup"
+    },
+    {
+      "id": "D3.17",
+      "project": "templates",
+      "title": "Environment Snapshot feature"
+    },
+    {
+      "id": "D3.18",
+      "project": "templates",
+      "title": "Linux/AIX snapshot collection and output generation"
+    },
+    {
+      "id": "D3.19",
+      "project": "templates",
+      "title": "TXT/JSON reporting and CMM ICG/ACQ/ISS mapping"
+    },
+    {
+      "id": "D3.20",
+      "project": "templates",
+      "title": "Connector architecture for CI/CD and artifact systems"
+    },
+    {
+      "id": "D3.21",
+      "project": "templates",
+      "title": "Operational monitoring and asset management"
+    },
+    {
+      "id": "E:D5.1",
+      "project": "templates",
+      "title": "Authoring-to-generation workflow",
+      "checklist": "phase-e"
+    },
+    {
+      "id": "E:D5.2",
+      "project": "templates",
+      "title": "Catalog, taxonomy and sector management integration",
+      "checklist": "phase-e"
+    },
+    {
+      "id": "E:D5.3",
+      "project": "templates",
+      "title": "Visual and source-code customization workflows",
+      "checklist": "phase-e"
+    },
+    {
+      "id": "E:D5.4",
+      "project": "templates",
+      "title": "AI-assisted creation and JARVIS mini-feature integration",
+      "checklist": "phase-e"
+    },
+    {
+      "id": "E:D5.5",
+      "project": "templates",
+      "title": "Template versioning, release and lifecycle integration",
+      "checklist": "phase-e"
+    },
+    {
+      "id": "E:D5.6",
+      "project": "templates",
+      "title": "Collaboration and workspace workflows",
+      "checklist": "phase-e"
+    },
+    {
+      "id": "E:D5.7",
+      "project": "templates",
+      "title": "ZIP export and GitHub handoff integration",
+      "checklist": "phase-e"
+    },
+    {
+      "id": "E:D5.8",
+      "project": "templates",
+      "title": "Connector revocation and credential protection enforced throughout",
+      "checklist": "phase-e"
+    },
+    {
+      "id": "E:D5.9",
+      "project": "templates",
+      "title": "Isolated execution, resource control and cleanup",
+      "checklist": "phase-e"
+    },
+    {
+      "id": "E:D5.10",
+      "project": "templates",
+      "title": "Deployment-provider interfaces and authorization handling",
+      "checklist": "phase-e"
+    },
+    {
+      "id": "E:D5.11",
+      "project": "templates",
+      "title": "Generated projects have consistent structure and reusable foundations",
+      "checklist": "phase-e"
+    },
+    {
+      "id": "E:D5.12",
+      "project": "templates",
+      "title": "Env Snapshot reconciled against the approved feature scope",
+      "checklist": "phase-e"
+    },
+    {
+      "id": "E:D5.13",
+      "project": "templates",
+      "title": "Template assets, operations and delivery management integration",
+      "checklist": "phase-e"
+    },
+    {
+      "id": "E:D5.14",
+      "project": "templates",
+      "title": "Employee and management access controls consistently enforced",
+      "checklist": "phase-e"
+    },
+    {
+      "id": "E2:D0.2",
+      "project": "organization",
+      "title": "Resolve the templates-web identity-consumer gap",
+      "checklist": "phase-e2"
+    },
+    {
+      "id": "E2:D5.1",
+      "project": "templates",
+      "title": "Authoring-to-generation workflow reconciled with the approved lifecycle",
+      "checklist": "phase-e2"
+    },
+    {
+      "id": "E2:D5.2",
+      "project": "templates",
+      "title": "Taxonomy, sector and management workflows",
+      "checklist": "phase-e2"
+    },
+    {
+      "id": "E2:D5.3",
+      "project": "templates",
+      "title": "Visual editor, source editor and generated-project customization",
+      "checklist": "phase-e2"
+    },
+    {
+      "id": "E2:D5.4",
+      "project": "templates",
+      "title": "AI-assisted generation and optional JARVIS mini-features",
+      "checklist": "phase-e2"
+    },
+    {
+      "id": "E2:D5.5",
+      "project": "templates",
+      "title": "Version comparison, release and lifecycle handling",
+      "checklist": "phase-e2"
+    },
+    {
+      "id": "E2:D5.6",
+      "project": "templates",
+      "title": "Collaboration and workspace gaps",
+      "checklist": "phase-e2"
+    },
+    {
+      "id": "E2:D5.7",
+      "project": "templates",
+      "title": "ZIP export, GitHub handoff and deployment-provider contracts",
+      "checklist": "phase-e2"
+    },
+    {
+      "id": "E2:D5.8",
+      "project": "templates",
+      "title": "Secret and credential files excluded from every export and handoff path",
+      "checklist": "phase-e2"
+    },
+    {
+      "id": "E2:D5.9",
+      "project": "templates",
+      "title": "Isolated execution resource, network and filesystem controls",
+      "checklist": "phase-e2"
+    },
+    {
+      "id": "E2:D5.10",
+      "project": "templates",
+      "title": "Generated-project structure and template compatibility",
+      "checklist": "phase-e2"
+    },
+    {
+      "id": "E2:D5.11",
+      "project": "templates",
+      "title": "Environment Snapshot reviewed against its approved scope",
+      "checklist": "phase-e2"
+    },
+    {
+      "id": "E2:D5.12",
+      "project": "templates",
+      "title": "Employee and management permissions across authoring, review and delivery",
+      "checklist": "phase-e2"
+    },
+    {
+      "id": "E3:D5.13",
+      "project": "templates",
+      "title": "Development-only demo account seed",
+      "epic": "Templates authentication",
+      "priority": "P1",
+      "dependsOn": [],
+      "requirements": [
+        "organization rule: dummy data labelled TEMPORARY / TEST DATA and limited to development and test"
+      ],
+      "completionCriteria": "seed creates a demo account only in development or test",
+      "checklist": "phase-e3"
+    },
+    {
+      "id": "E3:D5.14",
+      "project": "templates",
+      "title": "Authentication and web server hardening",
+      "epic": "Templates security",
+      "priority": "P0",
+      "dependsOn": [],
+      "requirements": [
+        "organization security baseline: authentication, least privilege, no committed secrets"
+      ],
+      "completionCriteria": "scrypt cost, session rotation, rate limiter and Secure cookie; web server and static-host headers; ZIP reader bounds",
+      "checklist": "phase-e3"
+    },
+    {
+      "id": "E3:D5.15",
+      "project": "templates",
+      "title": "Label demo seed account TEMPORARY / TEST DATA",
+      "epic": "Templates authentication",
+      "priority": "P1",
+      "dependsOn": [
+        "E3:D5.13"
+      ],
+      "requirements": [
+        "organization rule: dummy data labelled TEMPORARY / TEST DATA and limited to development and test"
+      ],
+      "completionCriteria": "demo account labelled; seed requires an explicit dev/test environment",
+      "checklist": "phase-e3"
+    },
+    {
+      "id": "E3:D5.16",
+      "project": "templates",
+      "title": "Post-merge review fixes (SSO auto-link, seed ownership, traversal tests, hash upgrade)",
+      "epic": "Templates security",
+      "priority": "P0",
+      "dependsOn": [
+        "E3:D5.14"
+      ],
+      "requirements": [
+        "organization security baseline: authentication, least privilege, no committed secrets"
+      ],
+      "completionCriteria": "SSO auto-link refused for OWNER and ADMIN and audited; seed never modifies accounts it did not create; traversal and legacy-hash tests",
+      "checklist": "phase-e3"
+    },
+    {
+      "id": "E3:D5.17",
+      "project": "templates",
+      "title": "Apply formatting so CI format checks pass",
+      "epic": "Templates quality",
+      "priority": "P2",
+      "dependsOn": [],
+      "requirements": [
+        "CI format gate passes"
+      ],
+      "completionCriteria": "prettier check passes on new",
+      "checklist": "phase-e3"
+    },
+    {
+      "id": "E3:D5.18",
+      "project": "templates",
+      "title": "Fix SSO, rate-limit and end-to-end test harness failures",
+      "epic": "Templates quality",
+      "priority": "P1",
+      "dependsOn": [
+        "E3:D5.14",
+        "E3:D5.16"
+      ],
+      "requirements": [
+        "CI test gate passes"
+      ],
+      "completionCriteria": "SSO, security-hardening and browser end-to-end suites pass in CI without weakening MFA, auto-link refusal or rate limiting",
+      "checklist": "phase-e3"
+    }
+  ],
+  "evidence": [
+    {
+      "task": "E:D5.1",
+      "kind": "development",
+      "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
+      "date": "2026-11-22T17:02:16.972Z",
+      "status": "IMPLEMENTED",
+      "refs": [
+        {
+          "repo": "templates",
+          "commit": "465414ad2b8ecb123918480f43c9ad2dc194c3b5"
+        }
+      ],
+      "note": "reviewed lightly in E2"
+    },
+    {
+      "task": "E:D5.2",
+      "kind": "development",
+      "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
+      "date": "2026-11-22T17:02:16.972Z",
+      "status": "IMPLEMENTED",
+      "refs": [
+        {
+          "repo": "templates",
+          "commit": "3eb5a6bad02b15941604a7751cec1441132796c5"
+        }
+      ],
+      "note": "reviewed lightly in E2"
+    },
+    {
+      "task": "E:D5.3",
+      "kind": "development",
+      "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
+      "date": "2026-11-22T17:02:16.972Z",
+      "status": "IMPLEMENTED",
+      "refs": [
+        {
+          "repo": "templates",
+          "commit": "465414ad2b8ecb123918480f43c9ad2dc194c3b5"
+        }
+      ],
+      "note": "reviewed lightly in E2"
+    },
+    {
+      "task": "E:D5.4",
+      "kind": "development",
+      "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
+      "date": "2026-11-22T17:02:16.972Z",
+      "status": "IMPLEMENTED",
+      "refs": [
+        {
+          "repo": "templates",
+          "commit": "465414ad2b8ecb123918480f43c9ad2dc194c3b5"
+        }
+      ],
+      "note": "JARVIS client off by default; reviewed lightly in E2"
+    },
+    {
+      "task": "E:D5.5",
+      "kind": "development",
+      "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
+      "date": "2026-11-22T17:02:16.972Z",
+      "status": "IMPLEMENTED",
+      "refs": [
+        {
+          "repo": "templates",
+          "commit": "167c99334c8ab12e39264552e42ae92d4d69952f"
+        }
+      ],
+      "note": "reviewed lightly in E2"
+    },
+    {
+      "task": "E:D5.6",
+      "kind": "development",
+      "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
+      "date": "2026-11-22T17:02:16.972Z",
+      "status": "IMPLEMENTED",
+      "refs": [
+        {
+          "repo": "templates",
+          "commit": "8d929a1023092af3718ec26f61dce74bb1d1fcad"
+        }
+      ],
+      "note": "reviewed lightly in E2"
+    },
+    {
+      "task": "E:D5.7",
+      "kind": "development",
+      "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
+      "date": "2026-11-22T17:02:16.972Z",
+      "status": "IMPLEMENTED",
+      "refs": [
+        {
+          "repo": "templates",
+          "commit": "cdba277d560528947ce27149aa9c770f601604bb"
+        }
+      ],
+      "note": "approval-gated; ledgered abed088"
+    },
+    {
+      "task": "E:D5.8",
+      "kind": "development",
+      "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
+      "date": "2026-11-22T17:02:16.972Z",
+      "status": "IMPLEMENTED",
+      "refs": [
+        {
+          "repo": "templates",
+          "commit": "6667e509142539b2cd4fb67d559a2f3870ad23b6"
+        }
+      ],
+      "note": "contribution and authoring use the shared secret-file policy; durable revocation 3de44cf"
+    },
+    {
+      "task": "E:D5.9",
+      "kind": "development",
+      "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
+      "date": "2026-11-22T17:02:16.972Z",
+      "status": "IMPLEMENTED",
+      "refs": [
+        {
+          "repo": "templates",
+          "commit": "abed088639de0a9686306c8fb58208926499bf3b"
+        }
+      ],
+      "note": "limits, abort, cleanup verified in E"
+    },
+    {
+      "task": "E:D5.10",
+      "kind": "development",
+      "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
+      "date": "2026-11-22T17:02:16.972Z",
+      "status": "IMPLEMENTED",
+      "refs": [
+        {
+          "repo": "templates",
+          "commit": "cdba277d560528947ce27149aa9c770f601604bb"
+        }
+      ],
+      "note": "management authorization and ledger; live providers and topology are owner decisions"
+    },
+    {
+      "task": "E:D5.11",
+      "kind": "development",
+      "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
+      "date": "2026-11-22T17:02:16.972Z",
+      "status": "IMPLEMENTED",
+      "refs": [
+        {
+          "repo": "templates",
+          "commit": "ad88748a84e92918f72d5d12b5143fb6ff60360a"
+        }
+      ],
+      "note": "reviewed lightly in E2"
+    },
+    {
+      "task": "E:D5.12",
+      "kind": "development",
+      "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
+      "date": "2026-11-22T17:02:16.972Z",
+      "status": "IMPLEMENTED",
+      "refs": [
+        {
+          "repo": "templates",
+          "commit": "6361215b360cf40f34f48fc8d07834064f4d7b13"
+        }
+      ],
+      "note": "all approved Env Snapshot capabilities exist; native Linux/AIX execution deferred to testing"
+    },
+    {
+      "task": "E:D5.13",
+      "kind": "development",
+      "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
+      "date": "2026-11-22T17:02:16.972Z",
+      "status": "IMPLEMENTED",
+      "refs": [
+        {
+          "repo": "templates",
+          "commit": "c7b2f838ae6f3d7b16ee008a04c31befccba7f87"
+        }
+      ],
+      "note": "reviewed lightly in E2"
+    },
+    {
+      "task": "E:D5.14",
+      "kind": "development",
+      "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
+      "date": "2026-11-22T17:02:16.972Z",
+      "status": "IMPLEMENTED",
+      "refs": [
+        {
+          "repo": "templates",
+          "commit": "6f357cf06c4ecfab8ac35eabe431e5bdde34f024"
+        }
+      ],
+      "note": "every router authorizes; authorization matrix test exists"
+    },
+    {
+      "task": "E2:D0.2",
+      "kind": "development",
+      "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
+      "date": "2026-11-22T20:17:56.279Z",
+      "status": "IMPLEMENTED",
+      "refs": [
+        {
+          "repo": "templates",
+          "commit": "0449172e739dff93b7f7de7694a6334b81a5a74c"
+        }
+      ],
+      "note": "optional templates-web SSO (existing accounts only, no roles from token); identity register maps the consumer"
+    },
+    {
+      "task": "E2:D5.1",
+      "kind": "development",
+      "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
+      "date": "2026-11-22T20:17:56.279Z",
+      "status": "IMPLEMENTED",
+      "refs": [
+        {
+          "repo": "templates",
+          "commit": "465414ad2b8ecb123918480f43c9ad2dc194c3b5"
+        }
+      ],
+      "note": "static flow review found no break"
+    },
+    {
+      "task": "E2:D5.2",
+      "kind": "development",
+      "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
+      "date": "2026-11-22T20:17:56.279Z",
+      "status": "IMPLEMENTED",
+      "refs": [
+        {
+          "repo": "templates",
+          "commit": "3eb5a6bad02b15941604a7751cec1441132796c5"
+        }
+      ],
+      "note": "static flow review found no break"
+    },
+    {
+      "task": "E2:D5.3",
+      "kind": "development",
+      "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
+      "date": "2026-11-22T20:17:56.279Z",
+      "status": "IMPLEMENTED",
+      "refs": [
+        {
+          "repo": "templates",
+          "commit": "465414ad2b8ecb123918480f43c9ad2dc194c3b5"
+        }
+      ],
+      "note": "static flow review found no break"
+    },
+    {
+      "task": "E2:D5.4",
+      "kind": "development",
+      "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
+      "date": "2026-11-22T20:17:56.279Z",
+      "status": "IMPLEMENTED",
+      "refs": [
+        {
+          "repo": "templates",
+          "commit": "465414ad2b8ecb123918480f43c9ad2dc194c3b5"
+        }
+      ],
+      "note": "JARVIS mini-features off by default"
+    },
+    {
+      "task": "E2:D5.5",
+      "kind": "development",
+      "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
+      "date": "2026-11-22T20:17:56.279Z",
+      "status": "IMPLEMENTED",
+      "refs": [
+        {
+          "repo": "templates",
+          "commit": "167c99334c8ab12e39264552e42ae92d4d69952f"
+        }
+      ],
+      "note": "static flow review found no break"
+    },
+    {
+      "task": "E2:D5.6",
+      "kind": "development",
+      "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
+      "date": "2026-11-22T20:17:56.279Z",
+      "status": "IMPLEMENTED",
+      "refs": [
+        {
+          "repo": "templates",
+          "commit": "8d929a1023092af3718ec26f61dce74bb1d1fcad"
+        }
+      ],
+      "note": "static flow review found no break"
+    },
+    {
+      "task": "E2:D5.7",
+      "kind": "development",
+      "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
+      "date": "2026-11-22T20:17:56.279Z",
+      "status": "IMPLEMENTED",
+      "refs": [
+        {
+          "repo": "templates",
+          "commit": "cdba277d560528947ce27149aa9c770f601604bb"
+        }
+      ],
+      "note": "approval-gated, ledgered hand-off"
+    },
+    {
+      "task": "E2:D5.8",
+      "kind": "development",
+      "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
+      "date": "2026-11-22T20:17:56.279Z",
+      "status": "IMPLEMENTED",
+      "refs": [
+        {
+          "repo": "templates",
+          "commit": "6667e509142539b2cd4fb67d559a2f3870ad23b6"
+        }
+      ],
+      "note": "shared secret-file policy on every export and hand-off path"
+    },
+    {
+      "task": "E2:D5.9",
+      "kind": "development",
+      "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
+      "date": "2026-11-22T20:17:56.279Z",
+      "status": "IMPLEMENTED",
+      "refs": [
+        {
+          "repo": "templates",
+          "commit": "b5b9f0ad8ba0e9796025384d047c064777c3cce0"
+        }
+      ],
+      "note": "container hardening; process fallback under the Node permission model; fail closed in staging/production"
+    },
+    {
+      "task": "E2:D5.10",
+      "kind": "development",
+      "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
+      "date": "2026-11-22T20:17:56.279Z",
+      "status": "IMPLEMENTED",
+      "refs": [
+        {
+          "repo": "templates",
+          "commit": "0cb4573316b422082ae2f46c7017da9eb58d4d57"
+        }
+      ],
+      "note": "compatibility requirements validated at library load"
+    },
+    {
+      "task": "E2:D5.11",
+      "kind": "development",
+      "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
+      "date": "2026-11-22T20:17:56.279Z",
+      "status": "IMPLEMENTED",
+      "refs": [
+        {
+          "repo": "templates",
+          "commit": "6361215b360cf40f34f48fc8d07834064f4d7b13"
+        }
+      ],
+      "note": "all approved Env Snapshot capabilities exist; native Linux/AIX execution deferred to testing"
+    },
+    {
+      "task": "E2:D5.12",
+      "kind": "development",
+      "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
+      "date": "2026-11-22T20:17:56.279Z",
+      "status": "IMPLEMENTED",
+      "refs": [
+        {
+          "repo": "templates",
+          "commit": "6f357cf06c4ecfab8ac35eabe431e5bdde34f024"
+        }
+      ],
+      "note": "every router authorizes; SSO keeps roles in Templates"
+    },
+    {
+      "task": "E3:D5.13",
+      "kind": "development",
+      "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
+      "date": "2026-11-24T18:56:18.918Z",
+      "status": "IMPLEMENTED",
+      "refs": [
+        {
+          "repo": "templates",
+          "commit": "bd4b28dff59c3b245141037dbf9db36f8d5958c7"
+        }
+      ]
+    },
+    {
+      "task": "E3:D5.14",
+      "kind": "development",
+      "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
+      "date": "2026-11-24T18:56:18.918Z",
+      "status": "IMPLEMENTED",
+      "refs": [
+        {
+          "repo": "templates",
+          "commit": "547df79f625d13a181bf7d8b054e49a8144c58d5"
+        },
+        {
+          "repo": "templates",
+          "commit": "48d84e143388283f76f654d69ccc713dd99407dc"
+        },
+        {
+          "repo": "templates",
+          "commit": "1938586708a99fdba4738836c2d64e2780a8e59a"
+        }
+      ]
+    },
+    {
+      "task": "E3:D5.15",
+      "kind": "development",
+      "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
+      "date": "2026-11-24T18:56:18.918Z",
+      "status": "IMPLEMENTED",
+      "refs": [
+        {
+          "repo": "templates",
+          "commit": "8ade46d05530269759a632c6404cb025aa871b80"
+        }
+      ]
+    },
+    {
+      "task": "E3:D5.16",
+      "kind": "development",
+      "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
+      "date": "2026-11-24T18:56:18.918Z",
+      "status": "IMPLEMENTED",
+      "refs": [
+        {
+          "repo": "templates",
+          "commit": "ff5738aeebd0b85adb06cc54061d73954a526ef0"
+        },
+        {
+          "repo": "templates",
+          "commit": "b69f6baf42b9b78a77118259f9dd23d0526a8d3d"
+        },
+        {
+          "repo": "templates",
+          "commit": "f627a341892e3019cebab9f5a3fe488a66ae5a61"
+        },
+        {
+          "repo": "templates",
+          "commit": "8bdfd4402ea5f4d6ad27f19ce064e571a5035a37"
+        }
+      ]
+    },
+    {
+      "task": "E3:D5.17",
+      "kind": "development",
+      "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
+      "date": "2026-11-24T18:56:18.918Z",
+      "status": "IMPLEMENTED",
+      "refs": [
+        {
+          "repo": "templates",
+          "commit": "6b76e2fcde738faec12b88cca56708342a165892"
+        }
+      ]
+    },
+    {
+      "task": "E3:D5.18",
+      "kind": "development",
+      "by": "development-agent (Claude Opus 5.5), not owner-reviewed",
+      "date": "2026-11-24T20:23:23.393Z",
+      "status": "IMPLEMENTED",
+      "refs": [
+        {
+          "repo": "templates",
+          "commit": "c0d90ce9d87539b373cab2c292e3b06700245019"
+        },
+        {
+          "repo": "templates",
+          "commit": "59d860b097c65aeff785220788c4512dd1dfc23f"
+        },
+        {
+          "repo": "templates",
+          "commit": "4ea9ccd6e1175c8654060e701f003e3e48c26a52"
+        }
+      ],
+      "note": "pull request 22; CI run 45470779113 green; test-only changes"
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "DEP-JARVIS-TEMPLATES",
+      "contractIds": [
+        "ai-gateway.v1"
+      ],
+      "provider": "jarvis",
+      "consumers": [
+        "templates"
+      ],
+      "contract": "JARVIS mini-features (summarize, classify, review-assist) through a disabled-by-default client: GET /v1/health, POST /v1/chat/completions with the site key (JARVIS_FEATURES_ENABLED=false by default)",
+      "owner": "security-ai-owner",
+      "status": "active-in-code",
+      "evidence": [
+        {
+          "project": "templates",
+          "path": "apps/api/src/integrations/jarvis.ts"
+        }
+      ],
+      "fallback": "Templates works without JARVIS",
+      "failureImpact": "AI-assisted template features unavailable"
+    },
+    {
+      "id": "DEP-SHARED-ASSETS",
+      "contractIds": [],
+      "provider": "organization",
+      "consumers": [
+        "templates"
+      ],
+      "contract": "Storage, rights, access, retention for shared assets/media",
+      "owner": null,
+      "status": "candidate",
+      "evidence": [],
+      "fallback": null,
+      "failureImpact": "inconsistent asset rights and retention"
+    }
+  ],
+  "identityClients": [
+    {
+      "clientId": "templates-web",
+      "project": "templates",
+      "kind": "user-login",
+      "consumer": {
+        "project": "templates",
+        "path": "apps/api/.env.example",
+        "key": "TEMPLATES_OIDC_CLIENT_ID"
+      }
+    },
+    {
+      "clientId": "templates-events",
+      "project": "templates",
+      "kind": "service-account",
+      "consumer": {
+        "project": "templates",
+        "path": "apps/api/.env.example",
+        "key": "ASAA_EVENTS_CLIENT_ID"
+      }
+    }
+  ],
+  "dataDomains": [
+    {
+      "id": "templates-catalog",
+      "title": "Templates, releases and delivery ledger",
+      "systemOfRecord": "templates",
+      "evidence": [
+        {
+          "project": "templates",
+          "path": "apps/api/prisma/schema.prisma"
+        }
+      ],
+      "consumers": [],
+      "synchronization": "none: exports and hand-offs are recorded in the Templates delivery ledger",
+      "personalData": false,
+      "owner": null,
+      "classification": null,
+      "retention": null,
+      "correctionDeletion": null
+    }
+  ],
+  "requirementsProgress": {
+    "asOf": "2026-11-30",
+    "previousEstimate": 69,
+    "changeReason": "Little changed in verified evidence since the earlier estimate: SSO and hardening merged, CI green, but certification, multi-stack, UAT and release are still open.",
+    "ciSnapshot": {
+      "CI": {
+        "conclusion": "success",
+        "sha": "a770600",
+        "date": "2026-11-30",
+        "runId": 46391905354,
+        "headSha": "a770600c5006ba9d7c1183d71c42f55ea76a4da6"
+      },
+      "Organization gates": {
+        "conclusion": "failure",
+        "sha": "e4a7091",
+        "date": "2026-11-24",
+        "runId": 45449175664,
+        "headSha": "e4a70914c53ce1337f5f03fdc0a7389616597184"
+      }
+    },
+    "ciHead": {
+      "sha": "a770600c5006ba9d7c1183d71c42f55ea76a4da6",
+      "checkedAt": "2026-11-30T19:26:43.222Z"
+    },
+    "requirements": [
+      {
+        "id": "TPL-D01",
+        "repo": "Templates",
+        "area": "Identity and access",
+        "dimension": "development",
+        "title": "Authentication, sessions, MFA and authorization matrix",
+        "weight": 4,
+        "state": "tested",
+        "evidence": [
+          "pr:Templates#20",
+          "test:Templates:apps/api/test/auth.test.ts",
+          "test:Templates:apps/api/test/mfa.test.ts",
+          "test:Templates:apps/api/test/authorization-matrix.test.ts",
+          "ci:Templates:CI"
+        ]
+      },
+      {
+        "id": "TPL-D02",
+        "repo": "Templates",
+        "area": "Projects",
+        "dimension": "development",
+        "title": "Projects, requirements, dashboard and permission-aware search",
+        "weight": 4,
+        "state": "tested",
+        "evidence": [
+          "test:Templates:apps/api/test/domain.test.ts",
+          "test:Templates:apps/api/test/search.test.ts",
+          "ci:Templates:CI"
+        ]
+      },
+      {
+        "id": "TPL-D03",
+        "repo": "Templates",
+        "area": "Catalog and library",
+        "dimension": "development",
+        "title": "Private catalog, manifest-driven template library, taxonomy and authoring",
+        "weight": 4,
+        "state": "tested",
+        "evidence": [
+          "pr:Templates#12",
+          "test:Templates:apps/api/test/template-library-batch.test.ts",
+          "test:Templates:apps/api/test/template-lifecycle.test.ts",
+          "ci:Templates:CI"
+        ]
+      },
+      {
+        "id": "TPL-D04",
+        "repo": "Templates",
+        "area": "Generation",
+        "dimension": "development",
+        "title": "Blueprint preview, generation and export with provenance",
+        "weight": 4,
+        "state": "tested",
+        "evidence": [
+          "test:Templates:apps/api/test/generation.test.ts",
+          "test:Templates:apps/api/test/generation-engine.test.ts",
+          "test:Templates:apps/api/test/export.test.ts",
+          "ci:Templates:CI"
+        ]
+      },
+      {
+        "id": "TPL-D05",
+        "repo": "Templates",
+        "area": "Generation",
+        "dimension": "development",
+        "title": "Broader multi-stack generation",
+        "weight": 3,
+        "state": "partial",
+        "fraction": 0.4,
+        "evidence": [
+          "test:Templates:apps/api/test/generator-adapters.test.ts"
+        ],
+        "note": "README lists broader multi-stack generation as open."
+      },
+      {
+        "id": "TPL-D06",
+        "repo": "Templates",
+        "area": "Generation",
+        "dimension": "development",
+        "title": "Template certification",
+        "weight": 3,
+        "state": "partial",
+        "fraction": 0.6,
+        "evidence": [
+          "test:Templates:apps/api/test/certification.test.ts",
+          "file:Templates:apps/api/src/cli/certify-templates.ts"
+        ],
+        "note": "README lists certification as subject to verification gates."
+      },
+      {
+        "id": "TPL-D07",
+        "repo": "Templates",
+        "area": "Workspace",
+        "dimension": "development",
+        "title": "Local Git and environment workspace",
+        "weight": 3,
+        "state": "tested",
+        "evidence": [
+          "test:Templates:apps/api/test/workspace.test.ts",
+          "test:Templates:apps/api/test/workspace-files.test.ts",
+          "ci:Templates:CI"
+        ]
+      },
+      {
+        "id": "TPL-D08",
+        "repo": "Templates",
+        "area": "Workspace",
+        "dimension": "development",
+        "title": "Isolated execution jobs",
+        "weight": 3,
+        "state": "tested",
+        "evidence": [
+          "pr:Templates#18",
+          "test:Templates:apps/api/test/execution-jobs.test.ts",
+          "test:Templates:apps/api/test/execution.test.ts",
+          "ci:Templates:CI"
+        ]
+      },
+      {
+        "id": "TPL-D09",
+        "repo": "Templates",
+        "area": "Delivery",
+        "dimension": "development",
+        "title": "Delivery requests, connectors and repository provisioning",
+        "weight": 3,
+        "state": "partial",
+        "fraction": 0.6,
+        "evidence": [
+          "test:Templates:apps/api/test/connectors.test.ts",
+          "file:Templates:apps/api/src/modules/delivery/delivery.ts"
+        ],
+        "note": "Mock connectors; complete repository provisioning remains open."
+      },
+      {
+        "id": "TPL-D10",
+        "repo": "Templates",
+        "area": "Collaboration",
+        "dimension": "development",
+        "title": "Project sharing, comments and presence",
+        "weight": 2,
+        "state": "tested",
+        "evidence": [
+          "test:Templates:apps/api/test/collaboration.test.ts",
+          "test:Templates:apps/api/test/project-sharing.test.ts",
+          "ci:Templates:CI"
+        ]
+      },
+      {
+        "id": "TPL-D11",
+        "repo": "Templates",
+        "area": "Web application",
+        "dimension": "development",
+        "title": "React web application journeys (library, generation, workspace, tools)",
+        "weight": 4,
+        "state": "tested",
+        "evidence": [
+          "test:Templates:apps/web/e2e/journey.spec.ts",
+          "test:Templates:apps/web/e2e/generation.spec.ts",
+          "ci:Templates:CI"
+        ]
+      },
+      {
+        "id": "TPL-T01",
+        "repo": "Templates",
+        "area": "API tests",
+        "dimension": "testing",
+        "title": "API test suite (37 files) via npm run validate in CI",
+        "weight": 5,
+        "state": "tested",
+        "evidence": [
+          "test:Templates:apps/api/test/health.test.ts",
+          "ci:Templates:CI"
+        ]
+      },
+      {
+        "id": "TPL-T02",
+        "repo": "Templates",
+        "area": "Browser tests",
+        "dimension": "testing",
+        "title": "Playwright E2E (11 specs) in CI",
+        "weight": 4,
+        "state": "tested",
+        "evidence": [
+          "test:Templates:apps/web/e2e/workspace.spec.ts",
+          "test:Templates:apps/web/e2e/zz-release-lifecycle.spec.ts",
+          "ci:Templates:CI"
+        ]
+      },
+      {
+        "id": "TPL-T03",
+        "repo": "Templates",
+        "area": "Browser tests",
+        "dimension": "testing",
+        "title": "Accessibility, reflow and responsive specs",
+        "weight": 2,
+        "state": "tested",
+        "evidence": [
+          "test:Templates:apps/web/e2e/accessibility.spec.ts",
+          "test:Templates:apps/web/e2e/reflow.spec.ts",
+          "ci:Templates:CI"
+        ]
+      },
+      {
+        "id": "TPL-T04",
+        "repo": "Templates",
+        "area": "Security tests",
+        "dimension": "testing",
+        "title": "Security hardening and rate-limit tests",
+        "weight": 3,
+        "state": "tested",
+        "evidence": [
+          "test:Templates:apps/api/test/security-hardening.test.ts",
+          "test:Templates:apps/api/test/rate-limit.test.ts",
+          "ci:Templates:CI"
+        ]
+      },
+      {
+        "id": "TPL-T05",
+        "repo": "Templates",
+        "area": "Security tests",
+        "dimension": "testing",
+        "title": "Exhaustive endpoint-level authorization verification",
+        "weight": 3,
+        "state": "partial",
+        "fraction": 0.5,
+        "evidence": [
+          "test:Templates:apps/api/test/authorization-matrix.test.ts"
+        ],
+        "note": "README lists complete endpoint-level verification as open."
+      },
+      {
+        "id": "TPL-T06",
+        "repo": "Templates",
+        "area": "Acceptance",
+        "dimension": "testing",
+        "title": "Owner user-acceptance testing",
+        "weight": 3,
+        "state": "not-implemented",
+        "evidence": []
+      },
+      {
+        "id": "TPL-O01",
+        "repo": "Templates",
+        "area": "CI",
+        "dimension": "devops",
+        "title": "CI: audit, migrate, validate, smoke, certify, E2E, generated-file validation",
+        "weight": 5,
+        "state": "tested",
+        "evidence": [
+          "file:Templates:.github/workflows/ci.yml",
+          "ci:Templates:CI"
+        ]
+      },
+      {
+        "id": "TPL-O02",
+        "repo": "Templates",
+        "area": "CI",
+        "dimension": "devops",
+        "title": "Dependency audit and SBOM verification",
+        "weight": 2,
+        "state": "tested",
+        "evidence": [
+          "file:Templates:scripts/sbom-verify.mjs",
+          "file:Templates:scripts/lockfile-sbom.mjs",
+          "ci:Templates:CI"
+        ]
+      },
+      {
+        "id": "TPL-O03",
+        "repo": "Templates",
+        "area": "Deployment",
+        "dimension": "devops",
+        "title": "Local production deploy, rollback and restore drill",
+        "weight": 3,
+        "state": "implemented-untested",
+        "evidence": [
+          "file:Templates:deploy/local-prod/deploy.ps1",
+          "file:Templates:deploy/local-prod/restore-drill.ps1"
+        ]
+      },
+      {
+        "id": "TPL-O04",
+        "repo": "Templates",
+        "area": "Deployment",
+        "dimension": "devops",
+        "title": "Free-tier deployment descriptors",
+        "weight": 1,
+        "state": "implemented-untested",
+        "evidence": [
+          "file:Templates:deploy/free-tier/render.yaml"
+        ]
+      },
+      {
+        "id": "TPL-O05",
+        "repo": "Templates",
+        "area": "Operations",
+        "dimension": "devops",
+        "title": "Database backup, verify and restore-check",
+        "weight": 2,
+        "state": "tested",
+        "evidence": [
+          "file:Templates:scripts/db-backup.mjs",
+          "test:Templates:apps/api/test/backup-restore.test.ts",
+          "ci:Templates:CI"
+        ]
+      },
+      {
+        "id": "TPL-O06",
+        "repo": "Templates",
+        "area": "Operations",
+        "dimension": "devops",
+        "title": "Production operations runbook and monitoring",
+        "weight": 3,
+        "state": "partial",
+        "fraction": 0.3,
+        "evidence": [
+          "file:Templates:docs/OPERATIONS.md"
+        ]
+      },
+      {
+        "id": "TPL-I01",
+        "repo": "Templates",
+        "area": "Ecosystem",
+        "dimension": "integration",
+        "title": "ASAA event producer with durable outbox and service manifest",
+        "weight": 4,
+        "state": "tested",
+        "evidence": [
+          "file:Templates:apps/api/src/modules/integration/events.ts",
+          "test:Templates:apps/api/test/asaa-events.test.ts",
+          "test:Templates:apps/api/test/service-manifest.test.ts",
+          "ci:Templates:CI"
+        ]
+      },
+      {
+        "id": "TPL-I02",
+        "repo": "Templates",
+        "area": "Ecosystem",
+        "dimension": "integration",
+        "title": "JARVIS as AI provider",
+        "weight": 3,
+        "state": "tested",
+        "evidence": [
+          "file:Templates:apps/api/src/modules/ai/jarvis.ts",
+          "test:Templates:apps/api/test/ai.test.ts",
+          "ci:Templates:CI"
+        ]
+      },
+      {
+        "id": "TPL-I03",
+        "repo": "Templates",
+        "area": "Ecosystem",
+        "dimension": "integration",
+        "title": "Optional single sign-on through the shared realm (templates-web)",
+        "weight": 3,
+        "state": "tested",
+        "evidence": [
+          "file:Templates:apps/api/src/modules/auth/oidc.ts",
+          "test:Templates:apps/api/test/sso.test.ts",
+          "pr:Templates#18",
+          "ci:Templates:CI"
+        ]
+      },
+      {
+        "id": "TPL-I04",
+        "repo": "Templates",
+        "area": "Ecosystem",
+        "dimension": "integration",
+        "title": "Live cross-project run against ASAA, JARVIS and the shared realm",
+        "weight": 3,
+        "state": "not-implemented",
+        "evidence": []
+      },
+      {
+        "id": "TPL-R01",
+        "repo": "Templates",
+        "area": "Release",
+        "dimension": "release",
+        "title": "Owner acceptance and release decision",
+        "weight": 5,
+        "state": "not-implemented",
+        "evidence": []
+      },
+      {
+        "id": "TPL-R02",
+        "repo": "Templates",
+        "area": "Release",
+        "dimension": "release",
+        "title": "End-to-end authentication verification and MFA policy",
+        "weight": 3,
+        "state": "partial",
+        "fraction": 0.5,
+        "evidence": [
+          "test:Templates:apps/api/test/mfa.test.ts",
+          "test:Templates:apps/api/test/sso.test.ts"
+        ],
+        "note": "README lists end-to-end verification and MFA policy as open."
+      },
+      {
+        "id": "TPL-R03",
+        "repo": "Templates",
+        "area": "Release",
+        "dimension": "release",
+        "title": "Template release lifecycle (publish, diff, update plan)",
+        "weight": 2,
+        "state": "tested",
+        "evidence": [
+          "test:Templates:apps/web/e2e/zz-release-lifecycle.spec.ts",
+          "test:Templates:apps/api/test/template-update.test.ts",
+          "ci:Templates:CI"
+        ]
+      }
+    ]
+  }
+}

@@ -26,8 +26,9 @@ This is the current status. Older sections below are kept as history. Results co
 | cloud | `7196fe27` | 2026-12-30 | 186 passed, 0 skipped | Render, Vercel |
 | JARVIS | `8bae7430` | 2026-12-30 | 1,318 passed, 2 skipped | Oracle server |
 | Configuration | `5a0a065b` | 2026-12-30 | 434 passed, 66 skipped in Platform CI | Oracle server, Vercel |
-| Templates | `da6ac6d0` | 2026-12-30 | 626 passed, 1 skipped | Render, Vercel |
 | organization | `48ad4f06` | 2026-12-29 | 89 passed, 1 skipped | Nothing to deploy |
+
+Templates was terminated by the owner on 2026-12-30 and is no longer listed here. The audit table below is from the day before and still includes it.
 
 No test failed. These counts come from different runs than the audit below, so the two tables should not be compared row by row.
 
@@ -51,7 +52,7 @@ On `main`, covered by checks, and confirmed working where it runs.
 
 - UptimeRobot report runs from `main` and checks a service directly before calling it down.
 - Registry, governance data and Markdown checks pass on `main`.
-- cloud is in the project registry, which now lists the six active repositories.
+- cloud is in the project registry, which now lists the five active repositories.
 
 ### Implemented and tested
 
@@ -69,7 +70,8 @@ On `main` with passing automated tests. Not yet confirmed by use on the live sys
 ### Not implemented or not complete
 
 - Risk owners, scoring and dates in the risk register.
-- Shared contract copies outside cloud still list Portfolio.
+- Shared ecosystem registry copies in ASAA, JARVIS, Configuration and cloud still list Templates.
+- Configuration's identity realm still has the two Templates clients.
 
 ## Purpose and boundary
 
