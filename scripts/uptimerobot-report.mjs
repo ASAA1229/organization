@@ -7,11 +7,9 @@ import { probe } from './health-probe.mjs';
 export const expected = [
   { project: 'ASAA', endpoint: 'Vercel UI', url: 'https://asaa-seven.vercel.app/' },
   { project: 'JARVIS', endpoint: 'Vercel UI', url: 'https://jarvis-companion-topaz.vercel.app/' },
-  { project: 'Templates', endpoint: 'Vercel UI', url: 'https://templates-web-wine.vercel.app/' },
   { project: 'Configuration', endpoint: 'Vercel UI', url: 'https://configuration-web-sigma.vercel.app/' },
   { project: 'cloud', endpoint: 'Vercel UI', url: 'https://cloud-dashboard-black.vercel.app/' },
   { project: 'ASAA', endpoint: 'Render API readiness', url: 'https://asaa-api.onrender.com/ready' },
-  { project: 'Templates', endpoint: 'Render API readiness', url: 'https://asaa-templates-api.onrender.com/api/health' },
   { project: 'cloud', endpoint: 'Render API readiness', url: 'https://asaa-cloud.onrender.com/actuator/health/readiness' }
 ];
 

@@ -33,7 +33,7 @@ test('the report names every endpoint and its state', async () => {
   assert.match(text, /X \| api \| UP \(HTTP 200\)/);
   assert.match(text, /X \| api \| DOWN \(HTTP 500\)/);
 });
-test('all five product repositories are covered over https', () => {
-  assert.deepEqual([...new Set(ENDPOINTS.map((e) => e.project))].sort(), ['ASAA', 'Configuration', 'JARVIS', 'Templates', 'cloud']);
+test('all four product repositories are covered over https', () => {
+  assert.deepEqual([...new Set(ENDPOINTS.map((e) => e.project))].sort(), ['ASAA', 'Configuration', 'JARVIS', 'cloud']);
   for (const e of ENDPOINTS) assert.equal(new URL(e.url).protocol, 'https:');
 });
