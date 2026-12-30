@@ -22,11 +22,11 @@ This is the current status. Older sections below are kept as history. Results co
 
 | Repository | Release | Date | Tests at the release | Runs on |
 |---|---|---|---|---|
-| ASAA | `cdc12b03` | 2026-12-30 | 1,369 passed, 63 skipped | Render, Vercel |
-| cloud | `1dbb7129` | 2026-12-30 | 174 passed, 5 skipped | Render, Vercel |
-| JARVIS | `b2094f12` | 2026-12-29 | 1,309 passed, 2 skipped | Oracle server |
-| Configuration | `9fcda549` | 2026-12-29 | 406 passed, 66 skipped in Platform CI | Oracle server, Vercel |
-| Templates | `8b6db16b` | 2026-12-29 | 577 passed, 2 skipped | Render, Vercel |
+| ASAA | `8921aaa2` | 2026-12-30 | 1,409 passed, 97 skipped | Render, Vercel |
+| cloud | `7196fe27` | 2026-12-30 | 186 passed, 0 skipped | Render, Vercel |
+| JARVIS | `8bae7430` | 2026-12-30 | 1,318 passed, 2 skipped | Oracle server |
+| Configuration | `5a0a065b` | 2026-12-30 | 434 passed, 66 skipped in Platform CI | Oracle server, Vercel |
+| Templates | `da6ac6d0` | 2026-12-30 | 626 passed, 1 skipped | Render, Vercel |
 | organization | `48ad4f06` | 2026-12-29 | 89 passed, 1 skipped | Nothing to deploy |
 
 No test failed. These counts come from different runs than the audit below, so the two tables should not be compared row by row.
